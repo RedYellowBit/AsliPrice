@@ -12,7 +12,7 @@ Compare two shopping screenshots for the same purchase. Type a rupee amount or t
 
 The winner has the lowest checkout cost. A discount applies only when you meet the spend rule and other conditions. The calculator rounds to paise, applies the cap and adds fixed fees. It also compares against paying without an offer. Cashback never reduces today's bill, even if labelled instant. The app shows potential cashback separately. An uncertain reward can stay blank.
 
-For eligible offers, enter the minimum and fee explicitly. Enter zero only when verified. A percentage benefit needs a cap or explicit confirmation that it has none. Uncertain eligibility and unresolved extraction questions block a winner. Use a clearer image for ambiguous terms. OCR and model output can miss fine print. Verify dates, cards, codes, claim steps and restrictions against the original image. Use one benefit per image. Stacked deals, tiered discounts, changing fees and the value of reward points are outside this calculator.
+For eligible offers, enter the minimum and fee explicitly. Enter zero only when verified. A known percentage benefit needs a cap or explicit confirmation that it has none. Uncertain eligibility, conflicting thresholds and detected tier schedules block a winner. When only cashback size is uncertain, checkout can proceed without assigning the reward a value. Verify dates, cards, codes, claim steps and restrictions against the original image. Use a single benefit and a single applicable tier. Stacked deals, changing fees and the value of reward points are outside this calculator.
 
 ## How it works
 
@@ -35,7 +35,9 @@ Use Node.js 26. Run `npm ci`, copy `.env.example` to `.env`, and set `SARVAM_API
 
 ## Verification · December 25, 2026
 
-The final production build and 10 offline tests passed. The live example flow returned ₹150 net savings for B and a ₹60 advantage. The browser test checked horizontal fit at 320, 390 and 1280 pixels, interrupted both uploads, retried with the images retained and verified that an unanswered fee blocked comparison. A live Hindi voice request returned the expected 116. Browser emulation does not cover physical devices.
+The [updated benchmark](evaluation-v2/README.md) compares the fixes to the [frozen baseline](https://github.com/RedYellowBit/AsliPrice/tree/benchmark-v1/evaluation). Run the original evaluation scripts only in a checkout of that tag. The current build passed 32 offline tests. All 15 original pair decisions matched on replay. Five of seven fresh pairs matched, with two unresolved comparisons.
+
+The earlier live example flow returned ₹150 net savings for B and a ₹60 advantage. The browser test checked horizontal fit at 320, 390 and 1280 pixels, interrupted both uploads, retried with the images retained and verified that an unanswered fee blocked comparison. A live Hindi voice request returned the expected 116. Browser emulation does not cover physical devices.
 
 ### Earlier retailer and language checks
 

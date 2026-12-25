@@ -1,0 +1,70 @@
+{
+  "original": {
+    "pages": 30,
+    "input": 8275,
+    "cached": 5824,
+    "output": 1612,
+    "inr": 15.066266,
+    "imageMedianMs": 2326,
+    "imageP95Ms": 2543,
+    "pairMedianMs": 2886,
+    "before": {
+      "exact": "26/26",
+      "marker": "13/30",
+      "nonempty": "15/30",
+      "checkout": "24/25",
+      "reward": "5/6",
+      "review": "3/4",
+      "reviewByOffer": "3/5",
+      "decision": "10/11",
+      "overall": "13/15",
+      "localMedianMicroseconds": 2.7
+    },
+    "after": {
+      "exact": "26/26",
+      "marker": "29/30",
+      "nonempty": "30/30",
+      "checkout": "25/25",
+      "reward": "6/6",
+      "review": "4/4",
+      "reviewByOffer": "5/5",
+      "decision": "11/11",
+      "overall": "15/15",
+      "localMedianMicroseconds": 14.8
+    }
+  },
+  "fresh": {
+    "pages": 15,
+    "input": 4141,
+    "cached": 2880,
+    "output": 1011,
+    "inr": 7.5386050000000004,
+    "imageMedianMs": 2343,
+    "imageP95Ms": 2537,
+    "pairMedianMs": 2356,
+    "before": {
+      "exact": "11/13",
+      "marker": "6/15",
+      "nonempty": "7/15",
+      "checkout": "10/13",
+      "reward": "3/4",
+      "review": "1/1",
+      "reviewByOffer": "2/2",
+      "decision": "4/6",
+      "overall": "5/7",
+      "localMedianMicroseconds": 2.6
+    },
+    "after": {
+      "exact": "11/13",
+      "marker": "15/15",
+      "nonempty": "15/15",
+      "checkout": "10/13",
+      "reward": "3/4",
+      "review": "1/1",
+      "reviewByOffer": "2/2",
+      "decision": "4/6",
+      "overall": "5/7",
+      "localMedianMicroseconds": 16.8
+    }
+  }
+}
