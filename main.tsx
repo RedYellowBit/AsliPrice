@@ -103,7 +103,7 @@ function Terms({
         min="0"
         step="0.01"
         value={o[key] ?? ""}
-        placeholder={key === "value" ? "Required" : "Not shown"}
+        placeholder={key === "value" && !o.cashback ? "Required" : "Not shown"}
         onChange={(e) =>
           edit({ [key]: e.target.value === "" ? null : Number(e.target.value) })
         }
@@ -119,9 +119,25 @@ function Terms({
         <summary>Original terms</summary>
         <p>{o.source}</p>
       </details>
+      <label className="benefit">
+        How do you get the benefit?
+        <select
+          value={o.cashback ? "later" : "now"}
+          onChange={(e) => edit({ cashback: e.target.value === "later" })}
+        >
+          <option value="now">Instant discount</option>
+          <option value="later">Cashback</option>
+        </select>
+      </label>
+      {o.cashback && (
+        <p className="notice">
+          Pay the full amount now. Leave the reward blank if it varies. Check
+          claim steps and expiry.
+        </p>
+      )}
       <div className="fields">
         <label>
-          Discount type
+          Benefit type
           <select
             value={o.kind}
             onChange={(e) => edit({ kind: e.target.value as Offer["kind"] })}
@@ -130,7 +146,11 @@ function Terms({
             <option value="flat">Flat</option>
           </select>
         </label>
-        {field("value", o.kind === "flat" ? "Discount ₹" : "Discount %")}
+        {field(
+          "value",
+          (o.cashback ? "Reward " : "Discount ") +
+            (o.kind === "flat" ? "₹" : "%"),
+        )}
         {field("cap", "Cap ₹")}
         {field("fee", "Extra fee ₹")}
         {field("minimum", "Min. spend ₹")}
@@ -147,8 +167,8 @@ function Terms({
       </div>
       {o.question && (
         <p className="warn">
-          {o.question} Correct the fields above before comparing. Only immediate
-          discounts with fixed fees are supported.
+          {o.question} Check the fields above. Compare one benefit with fixed
+          fees per offer.
         </p>
       )}
       <p>{o.eligibility}</p>
@@ -173,15 +193,18 @@ function Results({ offers, amount }: { offers: Review[]; amount: number }) {
   return (
     <>
       <div className="winner" role="status">
-        <small>ON {rupees(Math.round(amount * 100))}</small>
+        <small>AT CHECKOUT · {rupees(Math.round(amount * 100))}</small>
         <h2>
           {!best
-            ? "Neither offer saves money"
+            ? "No instant savings"
             : a === b
               ? "Both offers save the same"
               : "Offer " + (a > b ? "A" : "B") + " wins"}
         </h2>
         <strong>You save {rupees(best)}</strong>
+        {offers.some((o) => o.cashback) && (
+          <p>Ranked by checkout cost. Cashback is shown separately.</p>
+        )}
         {best > 0 && a !== b && rows.every(Boolean) && (
           <p>{rupees(Math.abs(a - b))} better than the other offer</p>
         )}
@@ -195,16 +218,24 @@ function Results({ offers, amount }: { offers: Review[]; amount: number }) {
             {r ? (
               <>
                 {[
-                  ["Discount", r.discount],
+                  ["Instant discount", r.discount],
                   ["Extra fee", r.fee],
                   ["Net savings", r.saved],
-                  ["You pay", r.total],
+                  ["You pay today", r.total],
                 ].map(([k, v]) => (
                   <div className="line" key={k}>
                     {k}
                     <strong>{rupees(Number(v))}</strong>
                   </div>
                 ))}
+                {offers[i].cashback && (
+                  <p className="notice">
+                    Potential cashback ·{" "}
+                    {r.cashback === null ? "Amount varies" : rupees(r.cashback)}
+                    <br />
+                    Subject to reward conditions.
+                  </p>
+                )}
               </>
             ) : (
               <p>
@@ -411,9 +442,9 @@ function App() {
                           if (
                             f &&
                             (!["image/png", "image/jpeg"].includes(f.type) ||
-                              f.size > 6291456)
+                              f.size > 4194304)
                           )
-                            return fail("Choose a PNG or JPG under 6 MB.");
+                            return fail("Choose a PNG or JPG under 4 MB.");
                           setFiles(files.map((x, j) => (j === i ? f : x)));
                         }}
                       />
@@ -431,7 +462,7 @@ function App() {
                     mean no limit. Blank fees and minimums mean ₹0.
                   </label>
                 ) : (
-                  <small className="hint">JPG or PNG · Up to 6 MB each</small>
+                  <small className="hint">JPG or PNG · Up to 4 MB each</small>
                 )}
               </fieldset>
               {error && (

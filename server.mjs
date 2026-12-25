@@ -1,14 +1,27 @@
 import express from "express";
+import { normalize } from "./terms.mjs";
 import sharp from "sharp";
 import { z } from "zod";
 import { createHash } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 
-const key = process.env.SARVAM_API_KEY;
+const key = process.env.SARVAM_API_KEY?.trim();
 if (!key) throw Error("Set SARVAM_API_KEY in .env");
 const app = express();
 app.disable("x-powered-by");
 const cache = new Map();
+const clients = new Map();
+setInterval(() => clients.clear(), 60000).unref();
+app.use((req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  res.set("Permissions-Policy", "microphone=(self)");
+  if (!process.argv.includes("--dev"))
+    res.set(
+      "Content-Security-Policy",
+      "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+    );
+  next();
+});
 let requests = 0,
   daily = 0;
 setInterval(() => (requests = 0), 60000).unref();
@@ -102,21 +115,10 @@ async function extract(bytes) {
     const fields = await interpret(
       `Read ONE Indian shopping offer. Extract:
 {"kind":"percent" or "flat","value":number,"cap":number,"minimum":number,"exclusive":boolean,"fee":number,"eligibility":string,"question":string}.
-Value is discount rate (10 for 10%) or flat INR. cap is maximum discount in INR. minimum is purchase threshold, exclusive true only for strictly above. fee is extra fixed INR cost. Use null for unstated or uncertain numbers, zero only when explicit. Never calculate. For eligibility copy an exact substring with any card, date, coupon or other restrictions, otherwise use "". Ask a specific question if multiple offers, ambiguous terms, cashback, variable charges or unsupported conditions, otherwise empty string. No markdown.`,
+Value is discount or cashback rate (10 for 10%) or flat INR. cap is maximum benefit in INR. For a variable "up to" amount without a rate use kind flat, cap only, value null. minimum is purchase threshold, exclusive true only for strictly above. fee is extra fixed INR cost. Use null for unstated numbers. Never calculate. For eligibility copy an exact substring with card, date, coupon or other restrictions, otherwise use "". Ask a specific question if multiple offers, ambiguous terms, variable charges or unsupported conditions, otherwise empty string. No markdown.`,
       source,
     );
-    const offer = terms.parse(fields);
-    if (!source.includes(offer.eligibility)) offer.eligibility = "";
-    if (offer.kind === "flat" && offer.cap === offer.value) offer.cap = null;
-    if (!/\b(fees?|charges?|surcharge|cost)\b/i.test(source) && !offer.fee)
-      offer.fee = null;
-    if (
-      /\b(over|above|more than|greater than)\s*(?:rs\.?|₹|inr)?\s*\d/i.test(
-        source,
-      )
-    )
-      offer.exclusive = true;
-    return { ...offer, source };
+    return normalize(terms.parse(fields), source);
   }
   throw Error("Document timeout");
 }
@@ -148,11 +150,14 @@ app.use(
       (req.get("sec-fetch-site") && req.get("sec-fetch-site") !== "same-origin")
     )
       return res.sendStatus(403);
-    if (++requests > 20)
+    const ip = (process.env.VERCEL && req.get("x-real-ip")) || req.ip;
+    const count = (clients.get(ip) || 0) + 1;
+    if (count > 12 || ++requests > 20)
       return res.status(429).send("Please wait one minute and try again.");
+    clients.set(ip, count);
     next();
   },
-  express.raw({ type: () => true, limit: "6mb" }),
+  express.raw({ type: () => true, limit: "4mb" }),
 );
 
 app.post("/api/:action", async (req, res) => {
@@ -173,6 +178,7 @@ app.post("/api/:action", async (req, res) => {
   if (action !== "offer" || !["image/png", "image/jpeg"].includes(type))
     return res.status(400).send("Unsupported file type.");
   const id = createHash("sha256").update(req.body).digest("hex");
+  if (cache.get(id)?.until < Date.now()) cache.delete(id);
   if (!cache.has(id)) {
     if (daily >= 100) return res.status(429).send("Daily limit reached.");
     daily++;
@@ -196,7 +202,7 @@ app.use("/api", (err, req, res, next) => {
     .status(err.status === 413 ? 413 : 502)
     .send(
       err.status === 413
-        ? "Upload a file under 6 MB."
+        ? "Upload a file under 4 MB."
         : req.path === "/voice"
           ? "Could not read the amount. Try again or type it."
           : "Could not read this offer. Try a clear, cropped screenshot or retry later.",
@@ -208,6 +214,8 @@ if (process.argv.includes("--dev")) {
     (await createServer({ server: { middlewareMode: true } })).middlewares,
   );
 } else app.use(express.static("dist"));
-app.listen(process.env.PORT || 5173, process.env.HOST || "127.0.0.1", () =>
-  console.log("AsliPrice ready"),
-);
+export default app;
+if (!process.env.VERCEL)
+  app.listen(process.env.PORT || 5173, process.env.HOST || "127.0.0.1", () =>
+    console.log("AsliPrice ready"),
+  );

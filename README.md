@@ -1,15 +1,56 @@
 # AsliPrice
 
-Compare two immediate discounts on the same purchase. Sarvam Document AI reads the screenshots, Sarvam 105B extracts terms, and Saaras v4 handles optional voice input in English, Hindi and Telugu. Review the OCR and correct any missing terms before comparing. Enter a single fixed extra fee per offer. Deferred cashback and tiered deals need separate review.
+[Open the app](https://asliprice.vercel.app) · Sarvam AI Year-End Hackathon 2026 · Save More Money
 
-## Local setup
+Compare two shopping screenshots for the same purchase. Type a rupee amount or tap the microphone and speak in English, Hindi or Telugu. Upload one JPG or PNG per offer, up to 4 MB each. Check the original text, correct the fields, and confirm whether you qualify for each offer.
 
-Use Node.js 26 and run `npm ci`. Copy `.env.example` to `.env` if needed and set SARVAM_API_KEY. Keep it server-side.
+## What you pay
 
-- Run `npm run dev` and open http://127.0.0.1:5173.
-- For production run `npm run build` then `npm start`. Set HOST and PORT for your platform. Microphone access requires localhost or HTTPS.
-- Run `npm test` for offline calculation checks. With the server running and Chrome installed, `node smoke.mjs` runs a mobile-width comparison using two synthetic screenshots and real paid Sarvam requests.
+The winner has the lowest checkout cost. A discount applies only when you meet the spend rule and other conditions. The calculator rounds to paise, applies the cap and adds fixed fees. It also compares against paying without an offer. Cashback never reduces today's bill, even if labelled instant. The app shows potential cashback separately. An uncertain reward can stay blank.
 
-Amounts are rounded to paise. Caps apply before fees. The comparison excludes ineligible offers and recommends skipping both if neither beats the original price.
+The review step assumes no cap and zero fees or minimums for blank fields after confirmation. Verify dates, cards, codes, claim steps and restrictions against the image. OCR can miss fine print. Use one benefit per image. Stacked deals, tiered discounts, changing fees and the value of reward points are outside this calculator.
 
-Crop private details before uploading. Sarvam receives the inputs. Parsed results are cached in memory for 15 minutes by screenshot hash. The server accepts 20 API requests per minute and 100 uncached uploads per 24 hours per process. Restarts reset these counters. They are not a hard account spending limit.
+## How it works
+
+React and TypeScript run in the browser. Express calls only Sarvam from the server.
+
+- [Document AI Parse](https://docs.sarvam.ai/api-reference/doc-ai/job/parse) reads the image as text blocks after Sharp resizes and re-encodes it.
+- [Sarvam 105B](https://docs.sarvam.ai/api/token-factory/chat-completions) returns JSON through v2 chat completions. Zod validates the offer, then explicit wording helps resolve flat values and thresholds. `money.ts` handles all price arithmetic.
+- [Saaras v4](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) translates the recorded amount. 105B extracts one numeric amount for review.
+
+Crop personal information before uploading. Sarvam receives image and audio inputs. The app keeps parsed screenshots in memory by hash for 15 minutes. It limits uploads per server instance to 12 requests per IP and 20 total per minute, plus 100 uncached submissions per 24-hour window. Cold starts reset counters and different instances do not share them. These controls cannot enforce a global credit ceiling.
+
+## Setup
+
+Use Node.js 26. Run `npm ci`, copy `.env.example` to `.env`, and set `SARVAM_API_KEY` locally. Never expose it through a Vite variable. Run `npm run dev` and open http://127.0.0.1:5173. Microphone permission requires localhost or HTTPS.
+
+- `npm test` runs offline regression checks.
+- `npm run build` type-checks and bundles the client. `npm start` serves it with the API.
+- `node smoke.mjs` runs an optional Chrome test against the running local server. It uses two synthetic screenshots and makes billable Sarvam calls on a cold cache.
+- For Vercel use the Vite preset, set the key as a sensitive production variable, and deploy with `vercel --prod`. The function in `api/` serves the Express endpoints. The original deployment used the CLI.
+
+## Verification · December 25, 2026
+
+Eleven offer excerpts from retailer HTML were rendered in Chrome with simplified styling and submitted as screenshots to live Document AI and 105B. These are historical test cases, not claims of current availability. The table records the checked terms after normalization.
+
+| Retailer and offer | Benefit | Spend rule |
+| --- | --- | --- |
+| [Nykaa Beauty/Fashion · IndusInd debit](https://www.nykaa.com/indusind-bank-offer/lp) | 10% off, ₹500 cap | ≥ ₹4,000 |
+| [Nykaa Man · IndusInd debit](https://www.nykaa.com/indusind-bank-offer/lp) | 10% off, ₹500 cap | ≥ ₹2,000 |
+| [Nykaa · ICICI credit](https://www.nykaa.com/icici-bank-offer/lp) | ₹400 off | ≥ ₹4,000 |
+| [Nykaa · HDFC](https://www.nykaa.com/hdfc-bank-offes/lp) | 10% off, ₹500 cap | > ₹4,000 |
+| [Nykaa · IDFC FIRST](https://www.nykaa.com/idfc-bank-offer/lp) | 10% off, ₹500 cap | ≥ ₹4,000 |
+| [JioMart · IDBI non-EMI](https://www.jiomart.com/page/idbi-bank-card-offers) | 15% off, ₹150 cap | ≥ ₹599 |
+| [JioMart · BHIM all users](https://www.jiomart.com/page/bhim-app-offer-1st-31st-dec-2026) | Variable cashback up to ₹50 | ≥ ₹99 |
+| [JioMart · BHIM first UPI](https://www.jiomart.com/page/bhim-app-offer-1st-31st-dec-2026) | ₹20 cashback | ≥ ₹99 |
+| [JioMart · BHIM first RuPay credit UPI](https://www.jiomart.com/page/bhim-app-offer-1st-31st-dec-2026) | ₹50 cashback | ≥ ₹299 |
+| [JioMart · MobiKwik new UPI user](https://www.jiomart.com/page/mobikwik-upi-offer-8th-31st-dec-2026) | ₹100 scratch-card cashback | Not shown in crop |
+| [JioMart · POP UPI](https://www.jiomart.com/page/pop-rupay-cc-new-user-offer-1st-31st-dec-2026) | 5% cashback using coins | ≥ ₹199 |
+
+Four flat values initially came back as caps and one inclusive threshold was read as exclusive. Replaying all 11 captured results after correcting those rules matched the benefit types, values, caps and spend rules above. Eligibility summaries were sometimes empty. Users must check the original terms.
+
+Seven offline tests and the production build passed. Chrome mobile emulation at 360 and 390 px passed locally and on Vercel. With a ₹5,000 test amount and eligibility assumed, the ICICI offer cost ₹4,600 at checkout. The BHIM RuPay example cost ₹5,000 with ₹50 potential cashback. These examples test calculation across offer types, not cross-store availability.
+
+Prerecorded number excerpts from [FLEURS](https://huggingface.co/datasets/google/fleurs) validation audio (Hindi row 26, Telugu row 46) passed through Chrome's microphone interface and the live speech pipeline. Hindi returned 116 and Telugu returned 108. These checks cover isolated numbers, not noisy rooms, full conversations or physical phones.
+
+Local abuse checks returned 403 for a missing application header and 429 on the 13th same-client request. A local scan for the configured key and common credential patterns found no matches in source, prior Git history or built assets.

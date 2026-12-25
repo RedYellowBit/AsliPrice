@@ -340,7 +340,70 @@ details p {
     transform: rotate(360deg);
   }
 }
+.benefit {
+  margin-top: 16px;
+}
+.notice {
+  border-radius: 10px;
+  padding: 12px;
+  color: #70400a;
+  background: #fff2d8;
+  border: 1px solid #f4dcaf;
+}
+.terms summary {
+  font-weight: 600;
+  padding: 6px 0;
+}
+.terms details p {
+  border-left: 3px solid var(--border);
+  padding-left: 10px;
+}
+.primary,
+.drop {
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
+}
+:focus-visible {
+  outline: 3px solid #7658f4;
+  outline-offset: 2px;
+}
+.line {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.amount button,
+.amount select {
+  min-height: 44px;
+  min-width: 44px;
+}
 @media (max-width: 620px) {
+  .fields input,
+  .terms select {
+    font-size: 16px;
+    height: 45px;
+  }
+  .terms {
+    padding: 14px;
+  }
+  .grid:has(.terms) {
+    gap: 24px;
+  }
+  .grid:has(.terms) h3 {
+    font-size: 18px;
+  }
+  .upload h3 button {
+    min-height: 40px;
+    min-width: 40px;
+  }
+  .upload h3 {
+    min-height: 40px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .check {
+    align-items: start;
+  }
   header {
     padding: 15px 4%;
   }

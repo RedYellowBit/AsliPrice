@@ -38,7 +38,9 @@ try {
   await page.locator(".check,.warn").first().waitFor({ timeout: 65000 });
   console.log(offers);
   await checkWidth();
-  for (const select of await page.locator(".terms > label select").all())
+  for (const select of await page
+    .locator(".terms > label:not(.benefit) select")
+    .all())
     await select.selectOption("yes");
   await page.getByRole("checkbox").check();
   await page.getByText("Compare offers").click();

@@ -1,4 +1,5 @@
 export type Offer = {
+  cashback: boolean;
   kind: "percent" | "flat";
   value: number | null;
   minimum: number | null;
@@ -21,9 +22,9 @@ export function calculate(amount: number, o: Offer, eligible: boolean) {
   if (
     !valid(amount) ||
     !amount ||
-    !o.value ||
-    !valid(o.value) ||
-    (o.kind === "percent" && o.value > 100) ||
+    (!o.cashback && !o.value) ||
+    (o.value !== null &&
+      (!valid(o.value) || (o.kind === "percent" && o.value > 100))) ||
     [o.minimum, o.fee, o.cap].some((x) => x !== null && !valid(x))
   )
     throw Error(
@@ -35,8 +36,15 @@ export function calculate(amount: number, o: Offer, eligible: boolean) {
   const raw =
     o.kind === "flat"
       ? paise(o.value)
-      : Math.round((base * paise(o.value)) / 10000);
-  const discount = Math.min(base, raw, o.cap === null ? base : paise(o.cap));
+      : Number((BigInt(base) * BigInt(paise(o.value)) + 5000n) / 10000n);
+  const benefit = Math.min(base, raw, o.cap === null ? base : paise(o.cap));
+  const discount = o.cashback ? 0 : benefit;
   const fee = paise(o.fee);
-  return { discount, fee, saved: discount - fee, total: base - discount + fee };
+  return {
+    discount,
+    fee,
+    saved: discount - fee,
+    total: base - discount + fee,
+    cashback: o.cashback && o.value !== null ? benefit : null,
+  };
 }
