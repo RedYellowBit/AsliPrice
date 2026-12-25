@@ -1,0 +1,104 @@
+[
+  {
+    "id": 1,
+    "url": "https://paytm.com/offer/bus-tickets/busoffer",
+    "start": "Promocode: BUSOFFER",
+    "end": "Cashback will be credited"
+  },
+  {
+    "id": 2,
+    "url": "https://paytm.com/offer/bus-tickets/freebus",
+    "start": "Promocode: FREEBUS",
+    "end": "To avail the off"
+  },
+  {
+    "id": 3,
+    "url": "https://paytm.com/offer/lfr-bus-offer-tnc",
+    "start": "User gets flat ₹125",
+    "end": "Cancelled orders"
+  },
+  {
+    "id": 4,
+    "url": "https://paytm.com/offer/bus-tickets/sugama400",
+    "start": "Promocode: SUGAMA400",
+    "end": "Cashback will be credited"
+  },
+  {
+    "id": 5,
+    "url": "https://www.reliancedigital.in/page/axis-bank-terms-and-conditions-oct-24",
+    "start": "Upto Rs. 10000 Instant",
+    "end": "The Offer will be made available"
+  },
+  {
+    "id": 6,
+    "url": "https://www.reliancedigital.in/page/hdfc-offer-on-select-products-tc-sep-2025",
+    "start": "Up to Rs. 15,000 Instant",
+    "end": "on Reliance Digital website"
+  },
+  {
+    "id": 7,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Credit Cards EMI IDFC3EMI",
+    "end": "International Flights"
+  },
+  {
+    "id": 8,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Debit Card EMTYESDC",
+    "end": "International Flights"
+  },
+  {
+    "id": 9,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Credit Card EMI AXISEMI",
+    "end": "Domestic Flights",
+    "row": "International Flights",
+    "stop": "Domestic Hotels"
+  },
+  {
+    "id": 10,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Debit Card EMTDBSDC",
+    "end": "Domestic Flights",
+    "row": "International Flights",
+    "stop": "Domestic Hotels"
+  },
+  {
+    "id": 11,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Punjab National Bank Credit Cards EMTPNBCC",
+    "end": "Domestic Flights",
+    "row": "Hotels (Domestic",
+    "stop": "Bus | Flat"
+  },
+  {
+    "id": 12,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Debit Card EMTDBSDC",
+    "end": "Domestic Flights",
+    "row": "Domestic Hotels",
+    "stop": "International Hotels"
+  },
+  {
+    "id": 13,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Punjab National Bank Credit Cards EMTPNBCC",
+    "end": "Domestic Flights",
+    "row": "Bus | Flat",
+    "stop": "Debit Card EMTYESDC"
+  },
+  {
+    "id": 14,
+    "url": "https://www.easemytrip.com/deals/bbb-sale/",
+    "start": "Co-Brand Credit Card PNBEMT",
+    "end": "Domestic Flight",
+    "row": "Buses Flat",
+    "stop": "Bank Name"
+  },
+  {
+    "id": 15,
+    "url": "https://www.jiomart.com/page/paytm-upi-rupay-cc-offer-1st-31st-dec-2026",
+    "start": "T&Cs for Paytm UPI RuPay",
+    "end": "Not applicable on any other"
+  }
+]
