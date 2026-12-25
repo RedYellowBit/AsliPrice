@@ -20,8 +20,19 @@ async function request(route: string, body: Blob) {
     method: "POST",
     headers: { "x-asliprice": "1" },
     body,
+    signal: AbortSignal.timeout(90000),
+  }).catch(() => {
+    throw Error(
+      "Connection lost or request timed out. Check your connection and retry.",
+    );
   });
-  if (!r.ok) throw Error(await r.text());
+  if (r.status === 429) throw Error("Request limit reached. Try again later.");
+  if (!r.ok || !r.headers.get("content-type")?.includes("application/json"))
+    throw Error(
+      route.startsWith("voice")
+        ? "Could not read the amount. Try again or type it."
+        : "Could not read both offers. Check the images and retry.",
+    );
   return r.json();
 }
 function Upload({
@@ -86,6 +97,13 @@ function Upload({
   );
 }
 type Review = Offer & { eligible: string };
+function evaluate(amount: number, o: Review) {
+  return calculate(
+    amount,
+    o,
+    o.eligible === "yes" ? true : o.eligible === "no" ? false : null,
+  );
+}
 function Terms({
   o,
   edit,
@@ -103,9 +121,20 @@ function Terms({
         min="0"
         step="0.01"
         value={o[key] ?? ""}
-        placeholder={key === "value" && !o.cashback ? "Required" : "Not shown"}
+        placeholder={
+          key === "cap" && o.uncapped
+            ? "No cap"
+            : key === "value" && o.cashback
+              ? "Variable"
+              : key === "cap" && o.kind === "flat"
+                ? "Optional"
+                : "Required"
+        }
         onChange={(e) =>
-          edit({ [key]: e.target.value === "" ? null : Number(e.target.value) })
+          edit({
+            [key]: e.target.value === "" ? null : Number(e.target.value),
+            ...(key === "cap" && { uncapped: false }),
+          })
         }
       />
     </label>
@@ -123,7 +152,13 @@ function Terms({
         How do you get the benefit?
         <select
           value={o.cashback ? "later" : "now"}
-          onChange={(e) => edit({ cashback: e.target.value === "later" })}
+          onChange={(e) =>
+            edit({
+              cashback: e.target.value === "later",
+              value: null,
+              uncapped: false,
+            })
+          }
         >
           <option value="now">Instant discount</option>
           <option value="later">Cashback</option>
@@ -140,7 +175,13 @@ function Terms({
           Benefit type
           <select
             value={o.kind}
-            onChange={(e) => edit({ kind: e.target.value as Offer["kind"] })}
+            onChange={(e) =>
+              edit({
+                kind: e.target.value as Offer["kind"],
+                value: null,
+                uncapped: false,
+              })
+            }
           >
             <option value="percent">Percent</option>
             <option value="flat">Flat</option>
@@ -165,10 +206,25 @@ function Terms({
           </select>
         </label>
       </div>
+      {o.kind === "percent" && o.cap === null && (
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={!!o.uncapped}
+            onChange={(e) => edit({ uncapped: e.target.checked })}
+          />
+          I verified there is no cap
+        </label>
+      )}
+      {(o.minimum === null || o.fee === null) && (
+        <p className="notice">
+          Check the missing fee or minimum. Enter 0 only if none applies.
+        </p>
+      )}
       {o.question && (
         <p className="warn">
-          {o.question} Check the fields above. Compare one benefit with fixed
-          fees per offer.
+          {o.question} Start over with a clearer image of one offer before using
+          it.
         </p>
       )}
       <p>{o.eligibility}</p>
@@ -181,13 +237,14 @@ function Terms({
           <option value="">Choose eligibility</option>
           <option value="yes">Yes / no restrictions</option>
           <option value="no">No</option>
+          <option value="unknown">Unsure — check terms</option>
         </select>
       </label>
     </section>
   );
 }
 function Results({ offers, amount }: { offers: Review[]; amount: number }) {
-  const rows = offers.map((o) => calculate(amount, o, o.eligible === "yes"));
+  const rows = offers.map((o) => evaluate(amount, o));
   const [a, b] = rows.map((r) => r?.saved ?? -Infinity);
   const best = Math.max(a, b, 0);
   return (
@@ -196,12 +253,18 @@ function Results({ offers, amount }: { offers: Review[]; amount: number }) {
         <small>AT CHECKOUT · {rupees(Math.round(amount * 100))}</small>
         <h2>
           {!best
-            ? "No instant savings"
+            ? rows.every((r) => !r)
+              ? "Neither offer applies"
+              : "No instant savings"
             : a === b
               ? "Both offers save the same"
               : "Offer " + (a > b ? "A" : "B") + " wins"}
         </h2>
-        <strong>You save {rupees(best)}</strong>
+        <strong>
+          {best > 0
+            ? "You save " + rupees(best)
+            : "Pay " + rupees(Math.round(amount * 100)) + " without an offer"}
+        </strong>
         {offers.some((o) => o.cashback) && (
           <p>Ranked by checkout cost. Cashback is shown separately.</p>
         )}
@@ -268,10 +331,40 @@ function App() {
     [error, fail] = useState(""),
     [confirmed, confirm] = useState(false);
   const recorder = useRef<MediaRecorder | null>(null);
+  function changeAmount(value: string) {
+    setAmount(value);
+    confirm(false);
+    setOffers((previous) => previous.map((o) => ({ ...o, eligible: "" })));
+    fail("");
+  }
+  async function examples() {
+    fail("");
+    working("Loading examples…");
+    try {
+      const pair = await Promise.all(
+        ["A", "B"].map(async (id) => {
+          const r = await fetch("/example-" + id + ".png", {
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!r.ok) throw Error();
+          return new File([await r.blob()], "Example offer " + id + ".png", {
+            type: "image/png",
+          });
+        }),
+      );
+      setFiles(pair);
+      setHeard("");
+      changeAmount("1000");
+    } catch {
+      fail("Could not load examples. Retry or upload your own screenshots.");
+    } finally {
+      working("");
+    }
+  }
   const price = Number(amount.replaceAll(",", "").trim());
   async function speak() {
     if (recorder.current) {
-      recorder.current.stop();
+      if (recorder.current.state === "recording") recorder.current.stop();
       return;
     }
     fail("");
@@ -294,7 +387,7 @@ function App() {
             new Blob(chunks, { type: rec.mimeType }),
           );
           setHeard(data.transcript);
-          setAmount(data.amount ? String(data.amount) : "");
+          changeAmount(data.amount ? String(data.amount) : "");
           if (!data.amount) fail("Please type a single purchase amount.");
         } catch (e) {
           fail((e as Error).message);
@@ -303,6 +396,7 @@ function App() {
         }
       };
       rec.start();
+      changeAmount("");
       working("Tap to stop");
       setTimeout(() => {
         if (rec.state === "recording") rec.stop();
@@ -336,12 +430,12 @@ function App() {
         working("");
       }
     } else {
-      if (!confirmed || offers.some((o) => !o.eligible))
+      if (!confirmed || offers.some((o) => !["yes", "no"].includes(o.eligible)))
         return fail(
           "Choose eligibility for both offers and confirm the terms.",
         );
       try {
-        offers.forEach((o) => calculate(price, o, true));
+        offers.forEach((o) => evaluate(price, o));
         finish(true);
       } catch (e) {
         return fail((e as Error).message);
@@ -389,6 +483,11 @@ function App() {
             </>
           ) : (
             <>
+              {recorder.current && (
+                <button className="examples" onClick={speak}>
+                  <Square size={15} /> Stop recording
+                </button>
+              )}
               <fieldset disabled={!!busy}>
                 <label htmlFor="amount">Purchase amount</label>
                 <div className="amount">
@@ -398,7 +497,10 @@ function App() {
                     inputMode="decimal"
                     placeholder="Enter amount"
                     value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
+                    onChange={(e) => {
+                      setHeard("");
+                      changeAmount(e.target.value);
+                    }}
                   />
                   <select
                     aria-label="Voice language"
@@ -424,6 +526,7 @@ function App() {
                         o={offers[i]}
                         i={i}
                         edit={(patch) => {
+                          fail("");
                           confirm(false);
                           setOffers(
                             offers.map((o, j) =>
@@ -438,6 +541,7 @@ function App() {
                         file={file}
                         i={i}
                         set={(f) => {
+                          if (busy) return;
                           fail("");
                           if (
                             f &&
@@ -458,11 +562,18 @@ function App() {
                       checked={confirmed}
                       onChange={(e) => confirm(e.target.checked)}
                     />
-                    I checked both offers and resolved any questions. Blank caps
-                    mean no limit. Blank fees and minimums mean ₹0.
+                    I verified the amounts, dates and conditions for each
+                    eligible offer.
                   </label>
                 ) : (
-                  <small className="hint">JPG or PNG · Up to 4 MB each</small>
+                  <>
+                    <small className="hint">JPG or PNG · Up to 4 MB each</small>
+                    {!files.some(Boolean) && (
+                      <button className="examples" onClick={examples}>
+                        Try two example offers · ₹1,000
+                      </button>
+                    )}
+                  </>
                 )}
               </fieldset>
               {error && (
@@ -472,6 +583,7 @@ function App() {
               )}
               <button
                 className="primary"
+                aria-live="polite"
                 disabled={!!busy && !recorder.current}
                 onClick={recorder.current ? speak : submit}
               >

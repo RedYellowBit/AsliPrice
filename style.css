@@ -112,6 +112,15 @@ button:disabled {
   opacity: 0.7;
   cursor: wait;
 }
+.examples {
+  min-height: 44px;
+  margin: 6px auto -10px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .amount,
 .fields input,
 .terms select {

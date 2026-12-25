@@ -17,12 +17,26 @@ export function normalize(offer, source) {
     offer.kind = "flat";
     offer.value = Number(flat[1].replaceAll(",", ""));
   }
-  if (cashback && /up\s*to/i.test(source) && offer.kind === "flat") {
+  if (/up\s*to/i.test(source) && offer.kind === "flat") {
     offer.cap ??= offer.value;
     offer.value = null;
   }
+  if (/up\s*to\s*[\d.]+\s*%/i.test(source)) offer.value = null;
+  if (cashback && /\b(?:discount|off)\b/i.test(source))
+    offer.question =
+      "This image mentions cashback and a discount. Crop it to one benefit.";
+  if (
+    /\d+(?:\.\d+)?\s*%\s*(?:processing |convenience |service )?(?:fee|charge)/i.test(
+      source,
+    )
+  )
+    offer.question = "This fee varies. Only fixed fees are supported.";
   if (offer.kind === "flat" && offer.cap === offer.value) offer.cap = null;
   if (!/\b(fees?|charges?|surcharge|cost)\b/i.test(source) && !offer.fee)
     offer.fee = null;
+  const fee = source.match(
+    /\bextra fee\s*:?\s*(?:₹|rs\.?|inr)\s*([\d,]+(?:\.\d+)?)/i,
+  );
+  if (fee) offer.fee = Number(fee[1].replaceAll(",", ""));
   return { ...offer, source, cashback };
 }

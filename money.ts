@@ -5,6 +5,7 @@ export type Offer = {
   minimum: number | null;
   exclusive: boolean;
   cap: number | null;
+  uncapped?: boolean;
   fee: number | null;
   eligibility: string;
   question: string;
@@ -18,7 +19,20 @@ export const valid = (n: number) =>
   n <= 1e8 &&
   Math.abs(n * 100 - Math.round(n * 100)) < 0.00001;
 const paise = (n: number | null) => Math.round((n ?? 0) * 100);
-export function calculate(amount: number, o: Offer, eligible: boolean) {
+export function calculate(amount: number, o: Offer, eligible: boolean | null) {
+  if (eligible === false) return null;
+  if (eligible !== true)
+    throw Error("Confirm eligibility for both offers before comparing.");
+  if (o.question?.trim())
+    throw Error(
+      "Unresolved terms. Use a clearer screenshot of a single offer.",
+    );
+  if (o.minimum == null || o.fee == null)
+    throw Error(
+      "Verify the minimum spend and fee. Enter 0 only if none applies.",
+    );
+  if (o.kind === "percent" && o.cap == null && !o.uncapped)
+    throw Error("Enter the maximum benefit or confirm there is no cap.");
   if (
     !valid(amount) ||
     !amount ||
@@ -32,7 +46,7 @@ export function calculate(amount: number, o: Offer, eligible: boolean) {
     );
   const base = paise(amount),
     min = paise(o.minimum);
-  if (!eligible || base < min || (base === min && o.exclusive)) return null;
+  if (base < min || (base === min && o.exclusive)) return null;
   const raw =
     o.kind === "flat"
       ? paise(o.value)

@@ -49,6 +49,37 @@ test("reject bad data", () => {
   for (const value of [null, -5, 0, 110, 1.333])
     assert.throws(() => calculate(500, { ...deal, value }, true));
 });
+test("unknown inputs cannot produce a winner", () => {
+  for (const field of ["cap", "fee", "minimum"])
+    assert.throws(() => calculate(1000, { ...deal, [field]: null }, true));
+  assert.throws(() => calculate(1000, deal, null));
+  assert.throws(() =>
+    calculate(1000, { ...deal, question: "Which tier?" }, true),
+  );
+  assert.equal(
+    calculate(1000, { ...deal, cap: null, uncapped: true }, true).saved,
+    9500,
+  );
+  assert.equal(calculate(1000, { ...deal, value: null }, false), null);
+});
+test("variable discounts, mixed benefits and percentage fees need clarification", () => {
+  for (const source of [
+    "Up to 10% off",
+    "10% off with 5% cashback",
+    "10% discount plus 3% processing fee",
+  ]) {
+    assert.throws(() => calculate(1000, normalize({ ...deal }, source), true));
+  }
+  assert.equal(
+    normalize({ ...deal, kind: "flat" }, "Up to ₹50 off").value,
+    null,
+  );
+});
+test("example checkout savings account for the cap and extra fee", () => {
+  const a = calculate(1000, { ...deal, value: 20, cap: 100, fee: 10 }, true);
+  const b = calculate(1000, { ...deal, value: 15, cap: 200, fee: 0 }, true);
+  assert.deepEqual([a.total, b.total, b.saved - a.saved], [91000, 85000, 6000]);
+});
 test("explicit flat amount and inclusive wording override model errors", () => {
   const o = normalize(
     { ...deal, kind: "flat", value: null, cap: 400, exclusive: true },

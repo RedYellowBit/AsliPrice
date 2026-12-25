@@ -1,6 +1,10 @@
 # AsliPrice
 
-[Open the app](https://asliprice.vercel.app) · Sarvam AI Year-End Hackathon 2026 · Save More Money
+[Open the app](https://asliprice.vercel.app) · [Submission and 60-second demo](SUBMISSION.md) · [Public repository](https://github.com/RedYellowBit/AsliPrice)
+
+Sarvam AI Year-End Hackathon 2026 · Save More Money
+
+Tap **Try two example offers** and then **Read offers** to send two labelled practice screenshots through the live extraction pipeline. At ₹1,000 the 20% offer costs ₹910 after its cap and fee. The 15% offer costs ₹850. Both examples are fictional and open to everyone.
 
 Compare two shopping screenshots for the same purchase. Type a rupee amount or tap the microphone and speak in English, Hindi or Telugu. Upload one JPG or PNG per offer, up to 4 MB each. Check the original text, correct the fields, and confirm whether you qualify for each offer.
 
@@ -8,7 +12,7 @@ Compare two shopping screenshots for the same purchase. Type a rupee amount or t
 
 The winner has the lowest checkout cost. A discount applies only when you meet the spend rule and other conditions. The calculator rounds to paise, applies the cap and adds fixed fees. It also compares against paying without an offer. Cashback never reduces today's bill, even if labelled instant. The app shows potential cashback separately. An uncertain reward can stay blank.
 
-The review step assumes no cap and zero fees or minimums for blank fields after confirmation. Verify dates, cards, codes, claim steps and restrictions against the image. OCR can miss fine print. Use one benefit per image. Stacked deals, tiered discounts, changing fees and the value of reward points are outside this calculator.
+For eligible offers, enter the minimum and fee explicitly. Enter zero only when verified. A percentage benefit needs a cap or explicit confirmation that it has none. Uncertain eligibility and unresolved extraction questions block a winner. Use a clearer image for ambiguous terms. OCR and model output can miss fine print. Verify dates, cards, codes, claim steps and restrictions against the original image. Use one benefit per image. Stacked deals, tiered discounts, changing fees and the value of reward points are outside this calculator.
 
 ## How it works
 
@@ -26,10 +30,14 @@ Use Node.js 26. Run `npm ci`, copy `.env.example` to `.env`, and set `SARVAM_API
 
 - `npm test` runs offline regression checks.
 - `npm run build` type-checks and bundles the client. `npm start` serves it with the API.
-- `node smoke.mjs` runs an optional Chrome test against the running local server. It uses two synthetic screenshots and makes billable Sarvam calls on a cold cache.
+- `node smoke.mjs` runs an optional Chrome test against the running local server. It uses the two example screenshots and makes billable Sarvam calls on a cold cache. Set `OFFLINE_ONLY=1` for layout and interrupted-request checks without Sarvam calls. Set `APP_URL` to test a deployment.
 - For Vercel use the Vite preset, set the key as a sensitive production variable, and deploy with `vercel --prod`. The function in `api/` serves the Express endpoints. The original deployment used the CLI.
 
 ## Verification · December 25, 2026
+
+The final production build and 10 offline tests passed. The live example flow returned ₹150 net savings for B and a ₹60 advantage. The browser test checked horizontal fit at 320, 390 and 1280 pixels, interrupted both uploads, retried with the images retained and verified that an unanswered fee blocked comparison. A live Hindi voice request returned the expected 116. Browser emulation does not cover physical devices.
+
+### Earlier retailer and language checks
 
 Eleven offer excerpts from retailer HTML were rendered in Chrome with simplified styling and submitted as screenshots to live Document AI and 105B. These are historical test cases, not claims of current availability. The table records the checked terms after normalization.
 
@@ -49,7 +57,7 @@ Eleven offer excerpts from retailer HTML were rendered in Chrome with simplified
 
 Four flat values initially came back as caps and one inclusive threshold was read as exclusive. Replaying all 11 captured results after correcting those rules matched the benefit types, values, caps and spend rules above. Eligibility summaries were sometimes empty. Users must check the original terms.
 
-Seven offline tests and the production build passed. Chrome mobile emulation at 360 and 390 px passed locally and on Vercel. With a ₹5,000 test amount and eligibility assumed, the ICICI offer cost ₹4,600 at checkout. The BHIM RuPay example cost ₹5,000 with ₹50 potential cashback. These examples test calculation across offer types, not cross-store availability.
+Chrome mobile emulation at 360 and 390 px passed locally and on Vercel. With a ₹5,000 test amount, eligibility assumed and zero fees, the ICICI offer cost ₹4,600 at checkout. The BHIM RuPay example cost ₹5,000 with ₹50 potential cashback. These examples test calculation across offer types, not cross-store availability.
 
 Prerecorded number excerpts from [FLEURS](https://huggingface.co/datasets/google/fleurs) validation audio (Hindi row 26, Telugu row 46) passed through Chrome's microphone interface and the live speech pipeline. Hindi returned 116 and Telugu returned 108. These checks cover isolated numbers, not noisy rooms, full conversations or physical phones.
 
