@@ -1,0 +1,642 @@
+[
+  {
+    "ids": [
+      21,
+      22
+    ],
+    "utc": "2026-12-25T06:05:38.542Z",
+    "offers": [
+      {
+        "id": 21,
+        "status": 200,
+        "elapsed": 2525,
+        "body": {
+          "kind": "percent",
+          "value": 10,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "NUEGO TRAVEL FIRST CLASS\n10% OFF*\nOn Bus Bookings\nCODE NUEGOAB\nThe image depicts a modern electric bus with the branding \"NUEGO\" prominently displayed on its side. The bus features a sleek design with a combination of white and teal colors. The front of the bus has a large windshield and side mirrors, indicating it is designed for passenger transport. The word \"ELECTRIC\" is visible on the side, signifying that the bus is powered by electricity. The overall appearance suggests that this is a contemporary, eco-friendly public transportation vehicle.\n*T&C Apply",
+          "cashback": false
+        }
+      },
+      {
+        "id": 22,
+        "status": 200,
+        "elapsed": 2543,
+        "body": {
+          "kind": "percent",
+          "value": 15,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "CODE: FLIX15",
+          "question": "",
+          "source": "FLIXBUS\nGet 15% OFF\non your bus booking\nCODE: FLIX15\nThe image shows a green bus with the word \"FLIXBUS\" written on its side. The bus has a modern design with large windows and a sleek front. The windshield wipers are visible, and the bus appears to be in motion on a road. The overall appearance suggests that it is a commercial vehicle used for public transportation.\n*T&C Apply",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 356
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 429
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 42
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 48,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 42
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 42,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 234,
+        "usage": {
+          "prompt_tokens": 326,
+          "completion_tokens": 43,
+          "total_tokens": 369,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "NUEGO TRAVEL FIRST CLASS\n10% OFF*\nOn Bus Bookings\nCODE NUEGOAB\nThe image depicts a modern electric bus with the branding \"NUEGO\" prominently displayed on its side. The bus features a sleek design with a combination of white and teal colors. The front of the bus has a large windshield and side mirrors, indicating it is designed for passenger transport. The word \"ELECTRIC\" is visible on the side, signifying that the bus is powered by electricity. The overall appearance suggests that this is a contemporary, eco-friendly public transportation vehicle.\n*T&C Apply",
+        "output": "{\"kind\":\"percent\",\"value\":10,\"cap\":null,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"On Bus Bookings CODE NUEGOAB\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 187,
+        "usage": {
+          "prompt_tokens": 298,
+          "completion_tokens": 41,
+          "total_tokens": 339,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "FLIXBUS\nGet 15% OFF\non your bus booking\nCODE: FLIX15\nThe image shows a green bus with the word \"FLIXBUS\" written on its side. The bus has a modern design with large windows and a sleek front. The windshield wipers are visible, and the bus appears to be in motion on a road. The overall appearance suggests that it is a commercial vehicle used for public transportation.\n*T&C Apply",
+        "output": "{\"kind\":\"percent\",\"value\":15,\"cap\":null,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"CODE: FLIX15\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2966,
+    "ui": "AT CHECKOUT · ₹1,000\nOffer A wins\nYou save ₹100\nA\nOffer A\nInstant discount\n₹100\nExtra fee\n₹0\nNet savings\n₹100\nYou pay today\n₹900\nOriginal terms\n\nNUEGO TRAVEL FIRST CLASS\n10% OFF*\nOn Bus Bookings\nCODE NUEGOAB\nThe image depicts a modern electric bus with the branding \"NUEGO\" prominently displayed on its side. The bus features a sleek design with a combination of white and teal colors. The front of the bus has a large windshield and side mirrors, indicating it is designed for passenger transport. The word \"ELECTRIC\" is visible on the side, signifying that the bus is powered by electricity. The overall appearance suggests that this is a contemporary, eco-friendly public transportation vehicle.\n*T&C Apply\n\nB\nOffer B\n\nNot eligible\n\nOriginal terms\n\nFLIXBUS\nGet 15% OFF\non your bus booking\nCODE: FLIX15\nThe image shows a green bus with the word \"FLIXBUS\" written on its side. The bus has a modern design with large windows and a sleek front. The windshield wipers are visible, and the bus appears to be in motion on a road. The overall appearance suggests that it is a commercial vehicle used for public transportation.\n*T&C Apply\n\nEdit comparison",
+    "winner": "A"
+  },
+  {
+    "ids": [
+      23,
+      24
+    ],
+    "utc": "2026-12-25T06:05:41.888Z",
+    "offers": [
+      {
+        "id": 23,
+        "status": 200,
+        "elapsed": 2296,
+        "body": {
+          "kind": "flat",
+          "value": 200,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "SBI card\nFLAT\n₹200\nINSTANT DISCOUNT' WITH SBI CREDIT CARD\nCode : SBICAB\nValid on Thursday & Friday every week\n'T&C Apply\nThe image is a cartoon illustration of a man giving a thumbs up. He is holding two credit cards in his left hand. The man is wearing a blue shirt and has a cheerful expression on his face. The background is a light blue grid pattern.",
+          "cashback": false
+        }
+      },
+      {
+        "id": 24,
+        "status": 200,
+        "elapsed": 2294,
+        "body": {
+          "kind": "percent",
+          "value": 10,
+          "cap": 100,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "Code : UPIMBK",
+          "question": "",
+          "source": "MobiKwik\nUPI\nUNIFIED PAYMENTS INTERFACE\n10% Upto ₹100*\n\ninstant discount\nCode : UPIMBK\nThe image shows a person holding a smartphone, displaying a mobile banking app interface. The app has various options such as UPI transfers, QR codes, quick transfers, bank transfers, and more. The screen shows a list of transactions, including a money transfer from July 25 to July 26, with amounts of ₹1.05. The person appears to be pleased with the app's functionality, as indicated by their smile and raised fist. The background is a simple, light blue color.",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 161
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 176
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 41
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 41
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 43,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 40,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 203,
+        "usage": {
+          "prompt_tokens": 340,
+          "completion_tokens": 42,
+          "total_tokens": 382,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "MobiKwik\nUPI\nUNIFIED PAYMENTS INTERFACE\n10% Upto ₹100*\n\ninstant discount\nCode : UPIMBK\nThe image shows a person holding a smartphone, displaying a mobile banking app interface. The app has various options such as UPI transfers, QR codes, quick transfers, bank transfers, and more. The screen shows a list of transactions, including a money transfer from July 25 to July 26, with amounts of ₹1.05. The person appears to be pleased with the app's functionality, as indicated by their smile and raised fist. The background is a simple, light blue color.",
+        "output": "{\"kind\":\"percent\",\"value\":10,\"cap\":100,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"Code : UPIMBK\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 221,
+        "usage": {
+          "prompt_tokens": 293,
+          "completion_tokens": 58,
+          "total_tokens": 351,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "SBI card\nFLAT\n₹200\nINSTANT DISCOUNT' WITH SBI CREDIT CARD\nCode : SBICAB\nValid on Thursday & Friday every week\n'T&C Apply\nThe image is a cartoon illustration of a man giving a thumbs up. He is holding two credit cards in his left hand. The man is wearing a blue shirt and has a cheerful expression on his face. The background is a light blue grid pattern.",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":200,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"FLAT INSTANT DISCOUNT' WITH SBI CREDIT CARD Code : SBICAB Valid on Thursday & Friday every week\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2386,
+    "ui": "AT CHECKOUT · ₹1,800\nOffer A wins\nYou save ₹200\n\n₹100 better than the other offer\n\nA\nOffer A\nInstant discount\n₹200\nExtra fee\n₹0\nNet savings\n₹200\nYou pay today\n₹1,600\nOriginal terms\n\nSBI card\nFLAT\n₹200\nINSTANT DISCOUNT' WITH SBI CREDIT CARD\nCode : SBICAB\nValid on Thursday & Friday every week\n'T&C Apply\nThe image is a cartoon illustration of a man giving a thumbs up. He is holding two credit cards in his left hand. The man is wearing a blue shirt and has a cheerful expression on his face. The background is a light blue grid pattern.\n\nB\nOffer B\nInstant discount\n₹100\nExtra fee\n₹0\nNet savings\n₹100\nYou pay today\n₹1,700\nOriginal terms\n\nMobiKwik\nUPI\nUNIFIED PAYMENTS INTERFACE\n10% Upto ₹100*\n\ninstant discount\nCode : UPIMBK\nThe image shows a person holding a smartphone, displaying a mobile banking app interface. The app has various options such as UPI transfers, QR codes, quick transfers, bank transfers, and more. The screen shows a list of transactions, including a money transfer from July 25 to July 26, with amounts of ₹1.05. The person appears to be pleased with the app's functionality, as indicated by their smile and raised fist. The background is a simple, light blue color.\n\nEdit comparison",
+    "winner": "A"
+  },
+  {
+    "ids": [
+      25,
+      26
+    ],
+    "utc": "2026-12-25T06:05:44.471Z",
+    "offers": [
+      {
+        "id": 25,
+        "status": 200,
+        "elapsed": 2241,
+        "body": {
+          "kind": "flat",
+          "value": 25,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "first-ever UPI payment using Super.money",
+          "question": "",
+          "source": "super.\nmoney\nGet Flat\n₹25 Cashback*\non your first-ever UPI payment using Super.money.\nThe image shows a smartphone displaying a promotional advertisement for a cashback offer. The phone screen shows the \"super money\" app with a banner that reads \"Yay! ₹25 Cashback\" and a note stating \"Credited to your SuperMoney UPI.\" The background of the image features a blue ribbon design, and at the bottom, there is a text that says \"T&C Apply*.\"",
+          "cashback": true
+        }
+      },
+      {
+        "id": 26,
+        "status": 200,
+        "elapsed": 2272,
+        "body": {
+          "kind": "flat",
+          "value": null,
+          "cap": 100,
+          "minimum": 199,
+          "fee": null,
+          "exclusive": true,
+          "eligibility": "via BHIM Payment App",
+          "question": "",
+          "source": "BHIM\nBHARAT INTERFACE FOR MONEY\nBharat ka apna — payments app\nGet up to\n₹100\nCashback*\non transactions of ₹199 above via BHIM Payment App.\nThe image features a smiling man holding up a smartphone displaying an advertisement. The advertisement on the phone shows a green checkmark and the text \"₹100 Cashback Credited!\" indicating a cashback offer. The man is wearing a red shirt and pointing towards the phone with his right hand. The background includes colorful graphics, such as coins and a flag, suggesting a financial or promotional context. The text \"T&C Apply*\" is visible at the bottom right corner, indicating terms and conditions apply. The overall image appears to be an advertisement promoting a cashback offer.",
+          "cashback": true
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 149
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 178
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 47
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 43
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 44,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 43,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 168,
+        "usage": {
+          "prompt_tokens": 309,
+          "completion_tokens": 44,
+          "total_tokens": 353,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "super.\nmoney\nGet Flat\n₹25 Cashback*\non your first-ever UPI payment using Super.money.\nThe image shows a smartphone displaying a promotional advertisement for a cashback offer. The phone screen shows the \"super money\" app with a banner that reads \"Yay! ₹25 Cashback\" and a note stating \"Credited to your SuperMoney UPI.\" The background of the image features a blue ribbon design, and at the bottom, there is a text that says \"T&C Apply*.\"",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":25,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"first-ever UPI payment using Super.money\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 175,
+        "usage": {
+          "prompt_tokens": 362,
+          "completion_tokens": 43,
+          "total_tokens": 405,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "BHIM\nBHARAT INTERFACE FOR MONEY\nBharat ka apna — payments app\nGet up to\n₹100\nCashback*\non transactions of ₹199 above via BHIM Payment App.\nThe image features a smiling man holding up a smartphone displaying an advertisement. The advertisement on the phone shows a green checkmark and the text \"₹100 Cashback Credited!\" indicating a cashback offer. The man is wearing a red shirt and pointing towards the phone with his right hand. The background includes colorful graphics, such as coins and a flag, suggesting a financial or promotional context. The text \"T&C Apply*\" is visible at the bottom right corner, indicating terms and conditions apply. The overall image appears to be an advertisement promoting a cashback offer.",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":100,\"minimum\":199,\"exclusive\":true,\"fee\":null,\"eligibility\":\"via BHIM Payment App\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2376,
+    "ui": "AT CHECKOUT · ₹500\nNo instant savings\nPay ₹500 without an offer\n\nRanked by checkout cost. Cashback is shown separately.\n\nA\nOffer A\nInstant discount\n₹0\nExtra fee\n₹0\nNet savings\n₹0\nYou pay today\n₹500\n\nPotential cashback · ₹25\nSubject to reward conditions.\n\nOriginal terms\n\nsuper.\nmoney\nGet Flat\n₹25 Cashback*\non your first-ever UPI payment using Super.money.\nThe image shows a smartphone displaying a promotional advertisement for a cashback offer. The phone screen shows the \"super money\" app with a banner that reads \"Yay! ₹25 Cashback\" and a note stating \"Credited to your SuperMoney UPI.\" The background of the image features a blue ribbon design, and at the bottom, there is a text that says \"T&C Apply*.\"\n\nB\nOffer B\nInstant discount\n₹0\nExtra fee\n₹0\nNet savings\n₹0\nYou pay today\n₹500\n\nPotential cashback · Amount varies\nSubject to reward conditions.\n\nOriginal terms\n\nBHIM\nBHARAT INTERFACE FOR MONEY\nBharat ka apna — payments app\nGet up to\n₹100\nCashback*\non transactions of ₹199 above via BHIM Payment App.\nThe image features a smiling man holding up a smartphone displaying an advertisement. The advertisement on the phone shows a green checkmark and the text \"₹100 Cashback Credited!\" indicating a cashback offer. The man is wearing a red shirt and pointing towards the phone with his right hand. The background includes colorful graphics, such as coins and a flag, suggesting a financial or promotional context. The text \"T&C Apply*\" is visible at the bottom right corner, indicating terms and conditions apply. The overall image appears to be an advertisement promoting a cashback offer.\n\nEdit comparison",
+    "winner": "none"
+  },
+  {
+    "ids": [
+      27,
+      28
+    ],
+    "utc": "2026-12-25T06:05:47.039Z",
+    "offers": [
+      {
+        "id": 27,
+        "status": 200,
+        "elapsed": 2314,
+        "body": {
+          "kind": "percent",
+          "value": 50,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "CODE: RJ100",
+          "question": "",
+          "source": "Get 50% off on RSRTC bookings\nCODE: RJ100\n*T&C Apply\nThis image contains an illustration of a bus with the text \"R.S.R.T.C\" on the front.",
+          "cashback": false
+        }
+      },
+      {
+        "id": 28,
+        "status": 200,
+        "elapsed": 2327,
+        "body": {
+          "kind": "percent",
+          "value": 20,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "CODE: OSRTC",
+          "question": "",
+          "source": "The image contains the logo of OSRTC.\nGet 20% off on OSRTC bookings\nCODE: OSRTC\n*T&C Apply\nThis image contains a red bus with the text \"O.S.R.T.C\" written on the front and side of the bus.",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 176
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 182
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 38
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 42
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 42,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 48,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 222,
+        "usage": {
+          "prompt_tokens": 254,
+          "completion_tokens": 41,
+          "total_tokens": 295,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get 50% off on RSRTC bookings\nCODE: RJ100\n*T&C Apply\nThis image contains an illustration of a bus with the text \"R.S.R.T.C\" on the front.",
+        "output": "{\"kind\":\"percent\",\"value\":50,\"cap\":null,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"CODE: RJ100\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 239,
+        "usage": {
+          "prompt_tokens": 268,
+          "completion_tokens": 40,
+          "total_tokens": 308,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "The image contains the logo of OSRTC.\nGet 20% off on OSRTC bookings\nCODE: OSRTC\n*T&C Apply\nThis image contains a red bus with the text \"O.S.R.T.C\" written on the front and side of the bus.",
+        "output": "{\"kind\":\"percent\",\"value\":20,\"cap\":null,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"CODE: OSRTC\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2384,
+    "ui": "AT CHECKOUT · ₹600\nOffer B wins\nYou save ₹120\nA\nOffer A\n\nNot eligible\n\nOriginal terms\n\nGet 50% off on RSRTC bookings\nCODE: RJ100\n*T&C Apply\nThis image contains an illustration of a bus with the text \"R.S.R.T.C\" on the front.\n\nB\nOffer B\nInstant discount\n₹120\nExtra fee\n₹0\nNet savings\n₹120\nYou pay today\n₹480\nOriginal terms\n\nThe image contains the logo of OSRTC.\nGet 20% off on OSRTC bookings\nCODE: OSRTC\n*T&C Apply\nThis image contains a red bus with the text \"O.S.R.T.C\" written on the front and side of the bus.\n\nEdit comparison",
+    "winner": "B"
+  },
+  {
+    "ids": [
+      29,
+      30
+    ],
+    "utc": "2026-12-25T06:05:49.671Z",
+    "offers": [
+      {
+        "id": 29,
+        "status": 200,
+        "elapsed": 2264,
+        "body": {
+          "kind": "percent",
+          "value": 20,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "The image contains a shield with a check mark.\nAssured Tuesdays\nGet 20% OFF*\non Assured bus booking every Tuesday\nCode: ASSURED\n*T&C Apply\nThe image shows a calendar with the word \"TUESDAY\" written on it. There is a checkmark next to the word, indicating that it is a day that has been marked or completed. The calendar is blue and white, and there is a shield with a checkmark next to it, suggesting that the day is safe or secure. Additionally, there is a bus in the image, which may represent transportation or travel.",
+          "cashback": false
+        }
+      },
+      {
+        "id": 30,
+        "status": 200,
+        "elapsed": 2253,
+        "body": {
+          "kind": "flat",
+          "value": null,
+          "cap": 100,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "bus bookings with Amazon Pay Wallet",
+          "question": "",
+          "source": "amazon pay\nThe image features a hand holding a smartphone with a white screen displaying the text \"amazon pay\" in black letters. The background is a gradient of orange and white. There are also three gold coins with a dollar sign on them, and an orange speech bubble with the text \"k*\" and \"allet\" written in black. In the bottom right corner, there is a small text that reads \"T&C apply*\". The overall image appears to be an advertisement or promotional graphic for Amazon Pay.\nGet Up to\n₹100 Cashback*\non bus bookings with Amazon Pay Wallet",
+          "cashback": true
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 153
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 158
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 37
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 41
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 42,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 41,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 187,
+        "usage": {
+          "prompt_tokens": 326,
+          "completion_tokens": 42,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "amazon pay\nThe image features a hand holding a smartphone with a white screen displaying the text \"amazon pay\" in black letters. The background is a gradient of orange and white. There are also three gold coins with a dollar sign on them, and an orange speech bubble with the text \"k*\" and \"allet\" written in black. In the bottom right corner, there is a small text that reads \"T&C apply*\". The overall image appears to be an advertisement or promotional graphic for Amazon Pay.\nGet Up to\n₹100 Cashback*\non bus bookings with Amazon Pay Wallet",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":100,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"bus bookings with Amazon Pay Wallet\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 200,
+        "usage": {
+          "prompt_tokens": 330,
+          "completion_tokens": 46,
+          "total_tokens": 376,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "The image contains a shield with a check mark.\nAssured Tuesdays\nGet 20% OFF*\non Assured bus booking every Tuesday\nCode: ASSURED\n*T&C Apply\nThe image shows a calendar with the word \"TUESDAY\" written on it. There is a checkmark next to the word, indicating that it is a day that has been marked or completed. The calendar is blue and white, and there is a shield with a checkmark next to it, suggesting that the day is safe or secure. Additionally, there is a bus in the image, which may represent transportation or travel.",
+        "output": "{\"kind\":\"percent\",\"value\":20,\"cap\":null,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"Assured bus booking every Tuesday, Code: ASSURED\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2426,
+    "ui": "Purchase amount\n₹\nEnglish\nहिन्दी\nతెలుగు\nA\nOffer A\nOriginal terms\n\nThe image contains a shield with a check mark.\nAssured Tuesdays\nGet 20% OFF*\non Assured bus booking every Tuesday\nCode: ASSURED\n*T&C Apply\nThe image shows a calendar with the word \"TUESDAY\" written on it. There is a checkmark next to the word, indicating that it is a day that has been marked or completed. The calendar is blue and white, and there is a shield with a checkmark next to it, suggesting that the day is safe or secure. Additionally, there is a bus in the image, which may represent transportation or travel.\n\nHow do you get the benefit?\nInstant discount\nCashback\nBenefit type\nPercent\nFlat\nDiscount %\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\nI verified there is no cap\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nB\nOffer B\nOriginal terms\n\namazon pay\nThe image features a hand holding a smartphone with a white screen displaying the text \"amazon pay\" in black letters. The background is a gradient of orange and white. There are also three gold coins with a dollar sign on them, and an orange speech bubble with the text \"k*\" and \"allet\" written in black. In the bottom right corner, there is a small text that reads \"T&C apply*\". The overall image appears to be an advertisement or promotional graphic for Amazon Pay.\nGet Up to\n₹100 Cashback*\non bus bookings with Amazon Pay Wallet\n\nHow do you get the benefit?\nInstant discount\nCashback\n\nPay the full amount now. Leave the reward blank if it varies. Check claim steps and expiry.\n\nBenefit type\nPercent\nFlat\nReward ₹\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\n\nbus bookings with Amazon Pay Wallet\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nI verified the amounts, dates and conditions for each eligible offer.\n\nChoose eligibility for both offers and confirm the terms.\n\nCompare offers",
+    "winner": "review"
+  }
+]

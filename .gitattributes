@@ -1,0 +1,4 @@
+evaluation/** -text
+*.mjs text eol=lf
+*.tsx text eol=lf
+*.ts text eol=lf

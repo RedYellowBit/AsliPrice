@@ -1,0 +1,1282 @@
+[
+  {
+    "ids": [
+      1,
+      2
+    ],
+    "utc": "2026-12-25T06:04:13.532Z",
+    "offers": [
+      {
+        "id": 1,
+        "status": 200,
+        "elapsed": 2547,
+        "body": {
+          "kind": "flat",
+          "value": 400,
+          "cap": null,
+          "minimum": 4000,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "ICICI BANK Credit Cards on Nykaa Beauty/ Nykaa Fashion/ Nykaa Man",
+          "question": "",
+          "source": "Flat Rs 400 instant discount on ₹4000 and above with ICICI BANK Credit Cards on Nykaa Beauty/ Nykaa Fashion/ Nykaa Man",
+          "cashback": false
+        }
+      },
+      {
+        "id": 2,
+        "status": 200,
+        "elapsed": 2475,
+        "body": {
+          "kind": "percent",
+          "value": 10,
+          "cap": 500,
+          "minimum": 4000,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "IDFC FIRST BANK Credit & Debit Cards",
+          "question": "",
+          "source": "10% instant discount on ₹4000 and above with IDFC FIRST BANK Credit & Debit Cards, Max discount ₹500 on Nykaa Beauty, Nykaa Fashion and Nykaa Man",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 306
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 303
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 43
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 44
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 44,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 45,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 233,
+        "usage": {
+          "prompt_tokens": 244,
+          "completion_tokens": 48,
+          "total_tokens": 292,
+          "prompt_tokens_details": {
+            "cached_tokens": 224
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "10% instant discount on ₹4000 and above with IDFC FIRST BANK Credit & Debit Cards, Max discount ₹500 on Nykaa Beauty, Nykaa Fashion and Nykaa Man",
+        "output": "{\"kind\":\"percent\",\"value\":10,\"cap\":500,\"minimum\":4000,\"exclusive\":false,\"fee\":0,\"eligibility\":\"IDFC FIRST BANK Credit & Debit Cards\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 313,
+        "usage": {
+          "prompt_tokens": 237,
+          "completion_tokens": 56,
+          "total_tokens": 293,
+          "prompt_tokens_details": {
+            "cached_tokens": 224
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Flat Rs 400 instant discount on ₹4000 and above with ICICI BANK Credit Cards on Nykaa Beauty/ Nykaa Fashion/ Nykaa Man",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":400,\"minimum\":4000,\"exclusive\":true,\"fee\":null,\"eligibility\":\"ICICI BANK Credit Cards on Nykaa Beauty/ Nykaa Fashion/ Nykaa Man\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2988,
+    "ui": "AT CHECKOUT · ₹6,500\nOffer B wins\nYou save ₹500\n\n₹100 better than the other offer\n\nA\nOffer A\nInstant discount\n₹400\nExtra fee\n₹0\nNet savings\n₹400\nYou pay today\n₹6,100\nOriginal terms\n\nFlat Rs 400 instant discount on ₹4000 and above with ICICI BANK Credit Cards on Nykaa Beauty/ Nykaa Fashion/ Nykaa Man\n\nB\nOffer B\nInstant discount\n₹500\nExtra fee\n₹0\nNet savings\n₹500\nYou pay today\n₹6,000\nOriginal terms\n\n10% instant discount on ₹4000 and above with IDFC FIRST BANK Credit & Debit Cards, Max discount ₹500 on Nykaa Beauty, Nykaa Fashion and Nykaa Man\n\nEdit comparison",
+    "winner": "B"
+  },
+  {
+    "ids": [
+      3,
+      4
+    ],
+    "utc": "2026-12-25T06:04:16.802Z",
+    "offers": [
+      {
+        "id": 3,
+        "status": 200,
+        "elapsed": 2335,
+        "body": {
+          "kind": "percent",
+          "value": 10,
+          "cap": 500,
+          "minimum": 4000,
+          "fee": null,
+          "exclusive": true,
+          "eligibility": "HDFC Bank",
+          "question": "",
+          "source": "10% off upto ₹500 on orders above ₹4000 HDFC Bank\n\nInstant discount",
+          "cashback": false
+        }
+      },
+      {
+        "id": 4,
+        "status": 200,
+        "elapsed": 2309,
+        "body": {
+          "kind": "percent",
+          "value": 10,
+          "cap": 500,
+          "minimum": 4000,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "IndusInd Debit Cards",
+          "question": "",
+          "source": "10% instant discount on ₹4000 and above with IndusInd Debit Cards, Max discount ₹500 on Nykaa Beauty/ Nykaa Fashion",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 165
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 202
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 40
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 39
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 50,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 46,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 219,
+        "usage": {
+          "prompt_tokens": 236,
+          "completion_tokens": 45,
+          "total_tokens": 281,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "10% instant discount on ₹4000 and above with IndusInd Debit Cards, Max discount ₹500 on Nykaa Beauty/ Nykaa Fashion",
+        "output": "{\"kind\":\"percent\",\"value\":10,\"cap\":500,\"minimum\":4000,\"exclusive\":true,\"fee\":0,\"eligibility\":\"IndusInd Debit Cards\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 208,
+        "usage": {
+          "prompt_tokens": 227,
+          "completion_tokens": 43,
+          "total_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "10% off upto ₹500 on orders above ₹4000 HDFC Bank\n\nInstant discount",
+        "output": "{\"kind\":\"percent\",\"value\":10,\"cap\":500,\"minimum\":4000,\"exclusive\":true,\"fee\":0,\"eligibility\":\"HDFC Bank\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2424,
+    "ui": "AT CHECKOUT · ₹4,000\nOffer B wins\nYou save ₹400\nA\nOffer A\n\nBelow minimum spend\n\nOriginal terms\n\n10% off upto ₹500 on orders above ₹4000 HDFC Bank\n\nInstant discount\n\nB\nOffer B\nInstant discount\n₹400\nExtra fee\n₹0\nNet savings\n₹400\nYou pay today\n₹3,600\nOriginal terms\n\n10% instant discount on ₹4000 and above with IndusInd Debit Cards, Max discount ₹500 on Nykaa Beauty/ Nykaa Fashion\n\nEdit comparison",
+    "winner": "B"
+  },
+  {
+    "ids": [
+      5,
+      6
+    ],
+    "utc": "2026-12-25T06:04:19.398Z",
+    "offers": [
+      {
+        "id": 5,
+        "status": 200,
+        "elapsed": 2326,
+        "body": {
+          "kind": "percent",
+          "value": 15,
+          "cap": 150,
+          "minimum": 599,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "Offer: 15% Instant Discount Type: CC & DC Non EMI\nMinimum Transaction Amount : Rs 599 Maximum Discount\nper card : Rs.150 Maximum Instant Discount per card during\nthe Offer Period will be Rs. 150.00 for non-EMI txn's on\nJioMart Quick.",
+          "cashback": false
+        }
+      },
+      {
+        "id": 6,
+        "status": 200,
+        "elapsed": 2388,
+        "body": {
+          "kind": "flat",
+          "value": null,
+          "cap": 50,
+          "minimum": 99,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "What is the exact minimum assured cashback amount and is the ₹50 cap inclusive of or in addition to the minimum assured cashback?",
+          "source": "Offer 1 (All Users): Instant Cashback upto ₹50 on using BHIM. Minimum Order Value: ₹ 99 Minimum assured cashback ₹5 Applicable once per month Valid till 31 st Dec 2026.",
+          "cashback": true
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 137
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 150
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 44
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 45
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 42,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 43,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 256,
+        "usage": {
+          "prompt_tokens": 274,
+          "completion_tokens": 58,
+          "total_tokens": 332,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Offer: 15% Instant Discount Type: CC & DC Non EMI\nMinimum Transaction Amount : Rs 599 Maximum Discount\nper card : Rs.150 Maximum Instant Discount per card during\nthe Offer Period will be Rs. 150.00 for non-EMI txn's on\nJioMart Quick.",
+        "output": "{\"kind\":\"percent\",\"value\":15,\"cap\":150,\"minimum\":599,\"exclusive\":false,\"fee\":null,\"eligibility\":\"CC & DC Non EMI, per card, non-EMI txn's on JioMart Quick\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 337,
+        "usage": {
+          "prompt_tokens": 251,
+          "completion_tokens": 97,
+          "total_tokens": 348,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Offer 1 (All Users): Instant Cashback upto ₹50 on using BHIM. Minimum Order Value: ₹ 99 Minimum assured cashback ₹5 Applicable once per month Valid till 31 st Dec 2026.",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":50,\"minimum\":99,\"exclusive\":false,\"fee\":null,\"eligibility\":\"using BHIM, Minimum Order Value: ₹ 99, Minimum assured cashback ₹5, Applicable once per month, Valid till 31 st Dec 2026\",\"question\":\"What is the exact minimum assured cashback amount and is the ₹50 cap inclusive of or in addition to the minimum assured cashback?\"}"
+      }
+    ],
+    "ms": 2886,
+    "ui": "Purchase amount\n₹\nEnglish\nहिन्दी\nతెలుగు\nA\nOffer A\nOriginal terms\n\nOffer: 15% Instant Discount Type: CC & DC Non EMI\nMinimum Transaction Amount : Rs 599 Maximum Discount\nper card : Rs.150 Maximum Instant Discount per card during\nthe Offer Period will be Rs. 150.00 for non-EMI txn's on\nJioMart Quick.\n\nHow do you get the benefit?\nInstant discount\nCashback\nBenefit type\nPercent\nFlat\nDiscount %\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nB\nOffer B\nOriginal terms\n\nOffer 1 (All Users): Instant Cashback upto ₹50 on using BHIM. Minimum Order Value: ₹ 99 Minimum assured cashback ₹5 Applicable once per month Valid till 31 st Dec 2026.\n\nHow do you get the benefit?\nInstant discount\nCashback\n\nPay the full amount now. Leave the reward blank if it varies. Check claim steps and expiry.\n\nBenefit type\nPercent\nFlat\nReward ₹\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\n\nWhat is the exact minimum assured cashback amount and is the ₹50 cap inclusive of or in addition to the minimum assured cashback? Start over with a clearer image of one offer before using it.\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nI verified the amounts, dates and conditions for each eligible offer.\n\nUnresolved terms. Use a clearer screenshot of a single offer.\n\nCompare offers",
+    "winner": "review"
+  },
+  {
+    "ids": [
+      7,
+      8
+    ],
+    "utc": "2026-12-25T06:04:22.466Z",
+    "offers": [
+      {
+        "id": 7,
+        "status": 200,
+        "elapsed": 2379,
+        "body": {
+          "kind": "flat",
+          "value": 100,
+          "cap": null,
+          "minimum": 199,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "New User Offer: Flat Rs 100 Instant Cashback assured via\nScratch Card for New MobiKwik UPI users on JIOMART. T&C\nApply. Terms & Conditions: Valid on the first ever UPI\ntransaction via MobiKwik UPI (@ikwik & @mbkns handles\nonly). Cashback can be claimed through a scratch card on the\nMobiKwik app in the rewards section. Scratch card will be\nvalid for 7 days Download the Mobikwik App on the Play\nStore/App Store Minimum transaction value to avail the offer\nis Rs 199/- via MobiKwik UPI (@ikwik & @mbkns handles\nonly)",
+          "cashback": true
+        }
+      },
+      {
+        "id": 8,
+        "status": 200,
+        "elapsed": 2309,
+        "body": {
+          "kind": "flat",
+          "value": 20,
+          "cap": null,
+          "minimum": 99,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "Offer 2 (New User): Get Flat 20 cashback on using BHIM.\nMinimum Order Value: ₹ 99 Applicable only on new user to\nBHIM, only on first ever UPI txn. Valid till 31 st Dec 2026.",
+          "cashback": true
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 142
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 167
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 40
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 44
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 39,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 43,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 267,
+        "usage": {
+          "prompt_tokens": 260,
+          "completion_tokens": 66,
+          "total_tokens": 326,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Offer 2 (New User): Get Flat 20 cashback on using BHIM.\nMinimum Order Value: ₹ 99 Applicable only on new user to\nBHIM, only on first ever UPI txn. Valid till 31 st Dec 2026.",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":20,\"minimum\":99,\"exclusive\":false,\"fee\":null,\"eligibility\":\"Applicable only on new user to BHIM, only on first ever UPI txn. Valid till 31 st Dec 2026.\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 297,
+        "usage": {
+          "prompt_tokens": 345,
+          "completion_tokens": 102,
+          "total_tokens": 447,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "New User Offer: Flat Rs 100 Instant Cashback assured via\nScratch Card for New MobiKwik UPI users on JIOMART. T&C\nApply. Terms & Conditions: Valid on the first ever UPI\ntransaction via MobiKwik UPI (@ikwik & @mbkns handles\nonly). Cashback can be claimed through a scratch card on the\nMobiKwik app in the rewards section. Scratch card will be\nvalid for 7 days Download the Mobikwik App on the Play\nStore/App Store Minimum transaction value to avail the offer\nis Rs 199/- via MobiKwik UPI (@ikwik & @mbkns handles\nonly)",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":100,\"minimum\":199,\"exclusive\":false,\"fee\":null,\"eligibility\":\"New MobiKwik UPI users on JIOMART, valid on the first ever UPI transaction via MobiKwik UPI (@ikwik & @mbkns handles only), minimum transaction value to avail the offer is Rs 199/- via MobiKwik UPI (@ikwik & @mbkns handles only)\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2896,
+    "ui": "AT CHECKOUT · ₹180\nNo instant savings\nPay ₹180 without an offer\n\nRanked by checkout cost. Cashback is shown separately.\n\nA\nOffer A\n\nBelow minimum spend\n\nOriginal terms\n\nNew User Offer: Flat Rs 100 Instant Cashback assured via\nScratch Card for New MobiKwik UPI users on JIOMART. T&C\nApply. Terms & Conditions: Valid on the first ever UPI\ntransaction via MobiKwik UPI (@ikwik & @mbkns handles\nonly). Cashback can be claimed through a scratch card on the\nMobiKwik app in the rewards section. Scratch card will be\nvalid for 7 days Download the Mobikwik App on the Play\nStore/App Store Minimum transaction value to avail the offer\nis Rs 199/- via MobiKwik UPI (@ikwik & @mbkns handles\nonly)\n\nB\nOffer B\nInstant discount\n₹0\nExtra fee\n₹0\nNet savings\n₹0\nYou pay today\n₹180\n\nPotential cashback · ₹20\nSubject to reward conditions.\n\nOriginal terms\n\nOffer 2 (New User): Get Flat 20 cashback on using BHIM.\nMinimum Order Value: ₹ 99 Applicable only on new user to\nBHIM, only on first ever UPI txn. Valid till 31 st Dec 2026.\n\nEdit comparison",
+    "winner": "none"
+  },
+  {
+    "ids": [
+      9,
+      10
+    ],
+    "utc": "2026-12-25T06:04:25.536Z",
+    "offers": [
+      {
+        "id": 9,
+        "status": 200,
+        "elapsed": 2304,
+        "body": {
+          "kind": "flat",
+          "value": null,
+          "cap": 100,
+          "minimum": 99,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "Get Flat ₹100 Cashback on first-ever Paytm payment. Up to\n₹100 Cashback for other users. T&C Apply. Minimum Order\nValue: Rs 99",
+          "cashback": true
+        }
+      },
+      {
+        "id": 10,
+        "status": 200,
+        "elapsed": 2311,
+        "body": {
+          "kind": "flat",
+          "value": null,
+          "cap": 50,
+          "minimum": 299,
+          "fee": null,
+          "exclusive": true,
+          "eligibility": "Valid Once per user per month, only on payments via Kotak811 App",
+          "question": "",
+          "source": "Get assured ₹5 - ₹50 Cashback with the Kotak811 App on orders above ₹299. T&C: Valid Once per user per month, only on payments via Kotak811 App Valid on a minimum order value of ₹299",
+          "cashback": true
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 139
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 158
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 59
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 51
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 41,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 41,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 230,
+        "usage": {
+          "prompt_tokens": 243,
+          "completion_tokens": 45,
+          "total_tokens": 288,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get Flat ₹100 Cashback on first-ever Paytm payment. Up to\n₹100 Cashback for other users. T&C Apply. Minimum Order\nValue: Rs 99",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":100,\"minimum\":99,\"exclusive\":false,\"fee\":null,\"eligibility\":\"first-ever Paytm payment, other users\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 245,
+        "usage": {
+          "prompt_tokens": 260,
+          "completion_tokens": 54,
+          "total_tokens": 314,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get assured ₹5 - ₹50 Cashback with the Kotak811 App on orders above ₹299. T&C: Valid Once per user per month, only on payments via Kotak811 App Valid on a minimum order value of ₹299",
+        "output": "{\"kind\":\"flat\",\"value\":null,\"cap\":50,\"minimum\":299,\"exclusive\":false,\"fee\":null,\"eligibility\":\"Valid Once per user per month, only on payments via Kotak811 App\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2412,
+    "ui": "AT CHECKOUT · ₹299\nNo instant savings\nPay ₹299 without an offer\n\nRanked by checkout cost. Cashback is shown separately.\n\nA\nOffer A\nInstant discount\n₹0\nExtra fee\n₹0\nNet savings\n₹0\nYou pay today\n₹299\n\nPotential cashback · Amount varies\nSubject to reward conditions.\n\nOriginal terms\n\nGet Flat ₹100 Cashback on first-ever Paytm payment. Up to\n₹100 Cashback for other users. T&C Apply. Minimum Order\nValue: Rs 99\n\nB\nOffer B\n\nBelow minimum spend\n\nOriginal terms\n\nGet assured ₹5 - ₹50 Cashback with the Kotak811 App on orders above ₹299. T&C: Valid Once per user per month, only on payments via Kotak811 App Valid on a minimum order value of ₹299\n\nEdit comparison",
+    "winner": "none"
+  },
+  {
+    "ids": [
+      11,
+      12
+    ],
+    "utc": "2026-12-25T06:05:15.037Z",
+    "offers": [
+      {
+        "id": 11,
+        "status": 200,
+        "elapsed": 2423,
+        "body": {
+          "kind": "percent",
+          "value": 29,
+          "cap": null,
+          "minimum": 1000,
+          "fee": null,
+          "exclusive": true,
+          "eligibility": "on medicine & healthcare Code: DOSEP27",
+          "question": "",
+          "source": "Get 29% OFF on orders above Rs 1000 on medicine & healthcare Code: DOSEP27",
+          "cashback": false
+        }
+      },
+      {
+        "id": 12,
+        "status": 200,
+        "elapsed": 2455,
+        "body": {
+          "kind": "percent",
+          "value": 17,
+          "cap": null,
+          "minimum": 1000,
+          "fee": null,
+          "exclusive": true,
+          "eligibility": "on medicine & healthcare Code: SAVEIT",
+          "question": "",
+          "source": "Get 17% OFF on orders above Rs 1000 on medicine & healthcare Code: SAVEIT",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 304
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 314
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 41
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 45
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 43,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 91,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 201,
+        "usage": {
+          "prompt_tokens": 228,
+          "completion_tokens": 48,
+          "total_tokens": 276,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get 29% OFF on orders above Rs 1000 on medicine & healthcare Code: DOSEP27",
+        "output": "{\"kind\":\"percent\",\"value\":29,\"cap\":null,\"minimum\":1000,\"exclusive\":true,\"fee\":null,\"eligibility\":\"on medicine & healthcare Code: DOSEP27\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 191,
+        "usage": {
+          "prompt_tokens": 226,
+          "completion_tokens": 46,
+          "total_tokens": 272,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get 17% OFF on orders above Rs 1000 on medicine & healthcare Code: SAVEIT",
+        "output": "{\"kind\":\"percent\",\"value\":17,\"cap\":null,\"minimum\":1000,\"exclusive\":true,\"fee\":null,\"eligibility\":\"on medicine & healthcare Code: SAVEIT\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2915,
+    "ui": "AT CHECKOUT · ₹2,000\nOffer A wins\nYou save ₹580\n\n₹240 better than the other offer\n\nA\nOffer A\nInstant discount\n₹580\nExtra fee\n₹0\nNet savings\n₹580\nYou pay today\n₹1,420\nOriginal terms\n\nGet 29% OFF on orders above Rs 1000 on medicine & healthcare Code: DOSEP27\n\nB\nOffer B\nInstant discount\n₹340\nExtra fee\n₹0\nNet savings\n₹340\nYou pay today\n₹1,660\nOriginal terms\n\nGet 17% OFF on orders above Rs 1000 on medicine & healthcare Code: SAVEIT\n\nEdit comparison",
+    "winner": "A"
+  },
+  {
+    "ids": [
+      13,
+      14
+    ],
+    "utc": "2026-12-25T06:05:18.219Z",
+    "offers": [
+      {
+        "id": 13,
+        "status": 200,
+        "elapsed": 2265,
+        "body": {
+          "kind": "percent",
+          "value": 30,
+          "cap": null,
+          "minimum": 1500,
+          "fee": 149,
+          "exclusive": true,
+          "eligibility": "",
+          "question": "",
+          "source": "Get 30% OFF on Orders with 12-Month Plus Membership at ₹149 on all orders above Rs.1500/- Code: PLUSREST",
+          "cashback": false
+        }
+      },
+      {
+        "id": 14,
+        "status": 200,
+        "elapsed": 2284,
+        "body": {
+          "kind": "percent",
+          "value": 23,
+          "cap": null,
+          "minimum": 1400,
+          "fee": 149,
+          "exclusive": true,
+          "eligibility": "",
+          "question": "",
+          "source": "Get 23% OFF on Orders with 12-Month Plus Membership at ₹149 on all orders above Rs.1400/- Code: PLUSFAST",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 147
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 157
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 38
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 43
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 42,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 46,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 194,
+        "usage": {
+          "prompt_tokens": 239,
+          "completion_tokens": 51,
+          "total_tokens": 290,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get 30% OFF on Orders with 12-Month Plus Membership at ₹149 on all orders above Rs.1500/- Code: PLUSREST",
+        "output": "{\"kind\":\"percent\",\"value\":30,\"cap\":null,\"minimum\":1500,\"exclusive\":true,\"fee\":149,\"eligibility\":\"12-Month Plus Membership, Code: PLUSREST\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 219,
+        "usage": {
+          "prompt_tokens": 239,
+          "completion_tokens": 51,
+          "total_tokens": 290,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get 23% OFF on Orders with 12-Month Plus Membership at ₹149 on all orders above Rs.1400/- Code: PLUSFAST",
+        "output": "{\"kind\":\"percent\",\"value\":23,\"cap\":null,\"minimum\":1400,\"exclusive\":true,\"fee\":149,\"eligibility\":\"12-Month Plus Membership, Code: PLUSFAST\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2374,
+    "ui": "AT CHECKOUT · ₹1,600\nOffer A wins\nYou save ₹331\n\n₹112 better than the other offer\n\nA\nOffer A\nInstant discount\n₹480\nExtra fee\n₹149\nNet savings\n₹331\nYou pay today\n₹1,269\nOriginal terms\n\nGet 30% OFF on Orders with 12-Month Plus Membership at ₹149 on all orders above Rs.1500/- Code: PLUSREST\n\nB\nOffer B\nInstant discount\n₹368\nExtra fee\n₹149\nNet savings\n₹219\nYou pay today\n₹1,381\nOriginal terms\n\nGet 23% OFF on Orders with 12-Month Plus Membership at ₹149 on all orders above Rs.1400/- Code: PLUSFAST\n\nEdit comparison",
+    "winner": "A"
+  },
+  {
+    "ids": [
+      15,
+      16
+    ],
+    "utc": "2026-12-25T06:05:20.857Z",
+    "offers": [
+      {
+        "id": 15,
+        "status": 200,
+        "elapsed": 2394,
+        "body": {
+          "kind": "percent",
+          "value": null,
+          "cap": null,
+          "minimum": 1000,
+          "fee": null,
+          "exclusive": true,
+          "eligibility": "",
+          "question": "Is the ₹500 PharmEasy wallet benefit a separate offer with its own terms, and does the 26% OFF apply to the first order only?",
+          "source": "Get upto 26% OFF on your first order above ₹1,000 Plus, get ₹500 in your PharmEasy wallet after delivery Code: URDEAL",
+          "cashback": false
+        }
+      },
+      {
+        "id": 16,
+        "status": 200,
+        "elapsed": 2293,
+        "body": {
+          "kind": "percent",
+          "value": 25,
+          "cap": null,
+          "minimum": null,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "Get Extra 25% off on CIPLA products on your first 3 orders Order CIPLA products to get Extra 25% off. Code: CIPLADEC26",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 155
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 167
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 37
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 40
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 41,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 43,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 226,
+        "usage": {
+          "prompt_tokens": 241,
+          "completion_tokens": 48,
+          "total_tokens": 289,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get Extra 25% off on CIPLA products on your first 3 orders Order CIPLA products to get Extra 25% off. Code: CIPLADEC26",
+        "output": "{\"kind\":\"percent\",\"value\":25,\"cap\":null,\"minimum\":null,\"exclusive\":false,\"fee\":null,\"eligibility\":\"first 3 orders, Code: CIPLADEC26\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 323,
+        "usage": {
+          "prompt_tokens": 240,
+          "completion_tokens": 85,
+          "total_tokens": 325,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Get upto 26% OFF on your first order above ₹1,000 Plus, get ₹500 in your PharmEasy wallet after delivery Code: URDEAL",
+        "output": "{\"kind\":\"percent\",\"value\":26,\"cap\":null,\"minimum\":1000,\"exclusive\":true,\"fee\":null,\"eligibility\":\"first order above ₹1,000, Code: URDEAL\",\"question\":\"Is the ₹500 PharmEasy wallet benefit a separate offer with its own terms, and does the 26% OFF apply to the first order only?\"}"
+      }
+    ],
+    "ms": 2913,
+    "ui": "Purchase amount\n₹\nEnglish\nहिन्दी\nతెలుగు\nA\nOffer A\nOriginal terms\n\nGet upto 26% OFF on your first order above ₹1,000 Plus, get ₹500 in your PharmEasy wallet after delivery Code: URDEAL\n\nHow do you get the benefit?\nInstant discount\nCashback\nBenefit type\nPercent\nFlat\nDiscount %\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\nI verified there is no cap\n\nIs the ₹500 PharmEasy wallet benefit a separate offer with its own terms, and does the 26% OFF apply to the first order only? Start over with a clearer image of one offer before using it.\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nB\nOffer B\nOriginal terms\n\nGet Extra 25% off on CIPLA products on your first 3 orders Order CIPLA products to get Extra 25% off. Code: CIPLADEC26\n\nHow do you get the benefit?\nInstant discount\nCashback\nBenefit type\nPercent\nFlat\nDiscount %\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\nI verified there is no cap\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nI verified the amounts, dates and conditions for each eligible offer.\n\nUnresolved terms. Use a clearer screenshot of a single offer.\n\nCompare offers",
+    "winner": "review"
+  },
+  {
+    "ids": [
+      17,
+      18
+    ],
+    "utc": "2026-12-25T06:05:23.967Z",
+    "offers": [
+      {
+        "id": 17,
+        "status": 200,
+        "elapsed": 2432,
+        "body": {
+          "kind": "percent",
+          "value": 7.5,
+          "cap": 7500,
+          "minimum": 20000,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "HSBC Credit Card: 7.5% Instant Discount up to 7500 with HSBC Credit Card EMI transactions: · 7.5% Instant Discount up to 7500 with HSBC Credit card EMI transactions · Offer applicable only on EMI transactions · Offer applicable on a minimum purchase of Rs. 20,000. ·",
+          "cashback": false
+        }
+      },
+      {
+        "id": 18,
+        "status": 200,
+        "elapsed": 2411,
+        "body": {
+          "kind": "percent",
+          "value": 10,
+          "cap": 4000,
+          "minimum": 10000,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "",
+          "question": "",
+          "source": "10% Up to Rs. 4,000 Instant Discount with IDBI Bank Credit card & Debit Card transactions · Offer also applicable on Credit Card EMI transactions · Offer applicable on a minimum purchase of Rs. 10,000.",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 152
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 199
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 41
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 41,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 43
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 39,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 348,
+        "usage": {
+          "prompt_tokens": 255,
+          "completion_tokens": 56,
+          "total_tokens": 311,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "10% Up to Rs. 4,000 Instant Discount with IDBI Bank Credit card & Debit Card transactions · Offer also applicable on Credit Card EMI transactions · Offer applicable on a minimum purchase of Rs. 10,000.",
+        "output": "{\"kind\":\"percent\",\"value\":10,\"cap\":4000,\"minimum\":10000,\"exclusive\":false,\"fee\":null,\"eligibility\":\"IDBI Bank Credit card & Debit Card transactions, Credit Card EMI transactions\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 321,
+        "usage": {
+          "prompt_tokens": 276,
+          "completion_tokens": 56,
+          "total_tokens": 332,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "HSBC Credit Card: 7.5% Instant Discount up to 7500 with HSBC Credit Card EMI transactions: · 7.5% Instant Discount up to 7500 with HSBC Credit card EMI transactions · Offer applicable only on EMI transactions · Offer applicable on a minimum purchase of Rs. 20,000. ·",
+        "output": "{\"kind\":\"percent\",\"value\":7.5,\"cap\":7500,\"minimum\":20000,\"exclusive\":false,\"fee\":null,\"eligibility\":\"HSBC Credit Card EMI transactions, Offer applicable only on EMI transactions\",\"question\":\"\"}"
+      }
+    ],
+    "ms": 2901,
+    "ui": "AT CHECKOUT · ₹1,20,000\nOffer A wins\nYou save ₹7,500\n\n₹3,500 better than the other offer\n\nA\nOffer A\nInstant discount\n₹7,500\nExtra fee\n₹0\nNet savings\n₹7,500\nYou pay today\n₹1,12,500\nOriginal terms\n\nHSBC Credit Card: 7.5% Instant Discount up to 7500 with HSBC Credit Card EMI transactions: · 7.5% Instant Discount up to 7500 with HSBC Credit card EMI transactions · Offer applicable only on EMI transactions · Offer applicable on a minimum purchase of Rs. 20,000. ·\n\nB\nOffer B\nInstant discount\n₹4,000\nExtra fee\n₹0\nNet savings\n₹4,000\nYou pay today\n₹1,16,000\nOriginal terms\n\n10% Up to Rs. 4,000 Instant Discount with IDBI Bank Credit card & Debit Card transactions · Offer also applicable on Credit Card EMI transactions · Offer applicable on a minimum purchase of Rs. 10,000.\n\nEdit comparison",
+    "winner": "A"
+  },
+  {
+    "ids": [
+      19,
+      20
+    ],
+    "utc": "2026-12-25T06:05:27.053Z",
+    "offers": [
+      {
+        "id": 19,
+        "status": 200,
+        "elapsed": 2361,
+        "body": {
+          "kind": "percent",
+          "value": 7.5,
+          "cap": 3500,
+          "minimum": 15000,
+          "fee": null,
+          "exclusive": false,
+          "eligibility": "Axis Bank Credit Card EMI transactions",
+          "question": "",
+          "source": "Axis Bank: 7.5% Instant Discount with Axis Bank Credit Card EMI transactions · 7.5% Instant Discount upto Rs. 6,000 with Axis Bank Credit Card EMI transactions as below: Transaction Amount Credit Card EMI 15,000 - 99,999.99 7.5% Upto 3500 1,00,000 & above Flat 6,000 · Offer applicable on a minimum purchase of Rs. 15,000. ·",
+          "cashback": false
+        }
+      },
+      {
+        "id": 20,
+        "status": 200,
+        "elapsed": 2384,
+        "body": {
+          "kind": "percent",
+          "value": 7.5,
+          "cap": 3000,
+          "minimum": 10000,
+          "fee": null,
+          "exclusive": true,
+          "eligibility": "",
+          "question": "The offer mentions both a percentage discount and a flat discount for different transaction amounts. Which one applies?",
+          "source": "Up to Rs.6000 Instant Discount with Yes Bank Credit Card\nEMI transactions: · Up to Rs.6000 Instant discount with Yes\nBank Credit Card EMI transactions as below: Transaction\nAmount Discount 10,000-99,999.99 7.5% Upto 3000 1,00,000\n& above Flat 6000 · Offer applicable on a minimum purchase\nof Rs. 10,000. · Maximum discount is capped at Rs. 6000. ·",
+          "cashback": false
+        }
+      }
+    ],
+    "trace": [
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 173
+      },
+      {
+        "endpoint": "parse",
+        "status": 201,
+        "ms": 180
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 37
+      },
+      {
+        "endpoint": "status",
+        "status": 200,
+        "ms": 42
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 43,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "results",
+        "status": 200,
+        "ms": 41,
+        "usage": {
+          "pages_total": 1,
+          "pages_processed": 1,
+          "pages_succeeded": 1,
+          "pages_failed": 0,
+          "pages_discarded": 0
+        }
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 272,
+        "usage": {
+          "prompt_tokens": 319,
+          "completion_tokens": 49,
+          "total_tokens": 368,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Axis Bank: 7.5% Instant Discount with Axis Bank Credit Card EMI transactions · 7.5% Instant Discount upto Rs. 6,000 with Axis Bank Credit Card EMI transactions as below: Transaction Amount Credit Card EMI 15,000 - 99,999.99 7.5% Upto 3500 1,00,000 & above Flat 6,000 · Offer applicable on a minimum purchase of Rs. 15,000. ·",
+        "output": "{\"kind\":\"percent\",\"value\":7.5,\"cap\":3500,\"minimum\":15000,\"exclusive\":false,\"fee\":0,\"eligibility\":\"Axis Bank Credit Card EMI transactions\",\"question\":\"\"}"
+      },
+      {
+        "endpoint": "completions",
+        "status": 200,
+        "ms": 294,
+        "usage": {
+          "prompt_tokens": 329,
+          "completion_tokens": 68,
+          "total_tokens": 397,
+          "prompt_tokens_details": {
+            "cached_tokens": 192
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "input": "Up to Rs.6000 Instant Discount with Yes Bank Credit Card\nEMI transactions: · Up to Rs.6000 Instant discount with Yes\nBank Credit Card EMI transactions as below: Transaction\nAmount Discount 10,000-99,999.99 7.5% Upto 3000 1,00,000\n& above Flat 6000 · Offer applicable on a minimum purchase\nof Rs. 10,000. · Maximum discount is capped at Rs. 6000. ·",
+        "output": "{\"kind\":\"percent\",\"value\":7.5,\"cap\":3000,\"minimum\":10000,\"exclusive\":true,\"fee\":null,\"eligibility\":\"Yes Bank Credit Card EMI transactions\",\"question\":\"The offer mentions both a percentage discount and a flat discount for different transaction amounts. Which one applies?\"}"
+      }
+    ],
+    "ms": 2906,
+    "ui": "Purchase amount\n₹\nEnglish\nहिन्दी\nతెలుగు\nA\nOffer A\nOriginal terms\n\nAxis Bank: 7.5% Instant Discount with Axis Bank Credit Card EMI transactions · 7.5% Instant Discount upto Rs. 6,000 with Axis Bank Credit Card EMI transactions as below: Transaction Amount Credit Card EMI 15,000 - 99,999.99 7.5% Upto 3500 1,00,000 & above Flat 6,000 · Offer applicable on a minimum purchase of Rs. 15,000. ·\n\nHow do you get the benefit?\nInstant discount\nCashback\nBenefit type\nPercent\nFlat\nDiscount %\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\n\nAxis Bank Credit Card EMI transactions\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nB\nOffer B\nOriginal terms\n\nUp to Rs.6000 Instant Discount with Yes Bank Credit Card\nEMI transactions: · Up to Rs.6000 Instant discount with Yes\nBank Credit Card EMI transactions as below: Transaction\nAmount Discount 10,000-99,999.99 7.5% Upto 3000 1,00,000\n& above Flat 6000 · Offer applicable on a minimum purchase\nof Rs. 10,000. · Maximum discount is capped at Rs. 6000. ·\n\nHow do you get the benefit?\nInstant discount\nCashback\nBenefit type\nPercent\nFlat\nDiscount %\nCap ₹\nExtra fee ₹\nMin. spend ₹\nSpend rule\nAt least\nMore than\n\nThe offer mentions both a percentage discount and a flat discount for different transaction amounts. Which one applies? Start over with a clearer image of one offer before using it.\n\nDo you meet the other conditions?\nChoose eligibility\nYes / no restrictions\nNo\nUnsure — check terms\nI verified the amounts, dates and conditions for each eligible offer.\n\nUnresolved terms. Use a clearer screenshot of a single offer.\n\nCompare offers",
+    "winner": "review"
+  }
+]

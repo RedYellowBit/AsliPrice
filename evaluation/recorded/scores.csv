@@ -1,0 +1,31 @@
+id,ms,ok,expected,paid,checkout,independentCalc,timing,kind,value,cap,min,rule,fee,exact,misses,rawExact,rawMisses,ocrMarker,rawMarker,eligibilityMarker,lost,question,captions,expectedWinner,actualWinner,source
+1,2547,true,6100,6100,true,true,true,true,true,true,true,true,true,true,,false,value cap rule,true,true,true,false,false,false,B,B,https://www.nykaa.com/icici-bank-offer/lp
+2,2475,true,6000,6000,true,true,true,true,true,true,true,true,true,true,,false,fee,true,true,true,false,false,false,B,B,https://www.nykaa.com/idfc-bank-offer/lp
+3,2335,true,NA,NA,true,true,true,true,true,true,true,true,true,true,,false,fee,true,true,true,false,false,false,B,B,https://www.nykaa.com/hdfc-bank-offes/lp
+4,2309,true,3600,3600,true,true,true,true,true,true,true,true,true,true,,false,rule fee,true,true,true,false,false,false,B,B,https://www.nykaa.com/indusind-bank-offer/lp
+5,2326,true,1050,,,true,true,true,true,true,true,true,true,true,,true,,true,true,false,true,false,false,A,review,https://www.jiomart.com/page/idbi-bank-card-offers
+6,2388,true,1200,,,true,true,true,true,true,true,true,true,true,,true,,true,true,false,true,true,false,A,review,https://www.jiomart.com/page/bhim-app-offer-1st-31st-dec-2026
+7,2379,true,NA,NA,true,true,true,true,true,true,true,true,true,true,,false,value cap,true,true,false,true,false,false,none,none,https://www.jiomart.com/page/mobikwik-upi-offer-8th-31st-dec-2026
+8,2309,true,180,180,true,true,true,true,true,true,true,true,true,true,,false,value cap,true,true,false,true,false,false,none,none,https://www.jiomart.com/page/bhim-app-offer-1st-31st-dec-2026
+9,2304,true,299,299,true,true,true,true,true,true,true,true,true,true,,true,,true,true,false,true,false,false,review,none,https://www.jiomart.com/page/paytm-upi-offer-1st-nov-31st-dec-2026
+10,2311,true,review,NA,,,,,,,,,,,,,,true,true,true,false,false,false,review,none,https://www.jiomart.com/page/kotak811-app-offer-1st-31st-dec-2026
+11,2423,true,1420,1420,true,true,true,true,true,true,true,true,true,true,,true,,true,true,true,false,false,false,A,A,https://pharmeasy.in/offers
+12,2455,true,1660,1660,true,true,true,true,true,true,true,true,true,true,,true,,true,true,true,false,false,false,A,A,https://pharmeasy.in/offers
+13,2265,true,1269,1269,true,true,true,true,true,true,true,true,true,true,,true,,true,true,false,true,false,false,A,A,https://pharmeasy.in/offers
+14,2284,true,1381,1381,true,true,true,true,true,true,true,true,true,true,,true,,true,true,false,true,false,false,A,A,https://pharmeasy.in/offers
+15,2394,true,review,,,,,,,,,,,,,,,true,true,false,true,true,false,review,review,https://pharmeasy.in/offers
+16,2293,true,NA,,,true,true,true,true,true,true,,true,true,,true,,true,true,false,true,false,false,review,review,https://pharmeasy.in/offers
+17,2432,true,112500,112500,true,true,true,true,true,true,true,true,true,true,,true,,true,true,false,true,false,false,A,A,https://www.reliancedigital.in/page/multibank-offer-tc-sss-dec-2025
+18,2411,true,116000,116000,true,true,true,true,true,true,true,true,true,true,,true,,true,true,false,true,false,false,A,A,https://www.reliancedigital.in/page/multibank-offer-tc-sss-dec-2025
+19,2361,true,review,,,,,,,,,,,,,,,true,true,true,false,false,false,review,review,https://www.reliancedigital.in/page/bank-offers-tc-2603
+20,2384,true,review,,,,,,,,,,,,,,,true,true,false,true,true,false,review,review,https://www.reliancedigital.in/page/bank-offers-tc-2603
+21,2525,true,900,900,true,true,true,true,true,true,true,,true,true,,true,,true,true,false,true,false,true,A,A,https://www.abhibus.com/bus-ticket-offers
+22,2543,true,NA,NA,true,true,true,true,true,true,true,,true,true,,true,,true,true,true,false,false,true,A,A,https://www.abhibus.com/bus-ticket-offers
+23,2296,true,1600,1600,true,true,true,true,true,true,true,,true,true,,false,value cap,true,true,false,true,false,true,A,A,https://www.abhibus.com/bus-ticket-offers
+24,2294,true,1700,1700,true,true,true,true,true,true,true,,true,true,,true,,true,false,false,false,false,true,A,A,https://www.abhibus.com/bus-ticket-offers
+25,2241,true,500,500,true,true,true,true,true,true,true,,true,true,,false,value cap,true,true,true,false,false,true,none,none,https://www.abhibus.com/bus-ticket-offers
+26,2272,true,500,500,true,true,true,true,true,true,true,true,true,true,,true,,true,true,true,false,false,true,none,none,https://www.abhibus.com/bus-ticket-offers
+27,2314,true,NA,NA,true,true,true,true,true,true,true,,true,true,,true,,true,false,false,false,false,true,B,B,https://www.abhibus.com/bus-ticket-offers
+28,2327,true,480,480,true,true,true,true,true,true,true,,true,true,,true,,true,true,true,false,false,true,B,B,https://www.abhibus.com/bus-ticket-offers
+29,2264,true,review,,,,true,true,true,true,true,,true,true,,true,,true,true,false,true,false,true,review,review,https://www.abhibus.com/bus-ticket-offers
+30,2253,true,700,,,true,true,true,true,true,true,,true,true,,true,,true,true,true,false,false,true,review,review,https://www.abhibus.com/bus-ticket-offers

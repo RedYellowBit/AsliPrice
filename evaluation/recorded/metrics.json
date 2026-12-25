@@ -1,0 +1,146 @@
+{
+  "base": {
+    "fields": {
+      "ok": "20/20",
+      "timing": "16/16",
+      "kind": "16/16",
+      "value": "16/16",
+      "cap": "16/16",
+      "min": "16/16",
+      "rule": "15/15",
+      "fee": "16/16",
+      "exact": "16/16",
+      "rawExact": "10/16",
+      "ocrMarker": "20/20",
+      "rawMarker": "20/20",
+      "eligibilityMarker": "8/20",
+      "lost": "12/20",
+      "captions": "0/20",
+      "question": "3/20",
+      "independentCalc": "16/16",
+      "checkout": "13/13"
+    },
+    "pairAgreement": "8/10",
+    "winner": "6/7",
+    "decided": 6,
+    "correctReview": "2/3",
+    "failures": [
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "imageMs": [
+      2361,
+      2475,
+      2547
+    ],
+    "pairMs": [
+      2896,
+      2988,
+      2988
+    ],
+    "pages": 20,
+    "input": 5169,
+    "cached": 3904,
+    "output": 1172,
+    "costINR": 10.042926
+  },
+  "final": {
+    "fields": {
+      "ok": "10/10",
+      "timing": "10/10",
+      "kind": "10/10",
+      "value": "10/10",
+      "cap": "10/10",
+      "min": "10/10",
+      "rule": "1/1",
+      "fee": "10/10",
+      "exact": "10/10",
+      "rawExact": "8/10",
+      "ocrMarker": "10/10",
+      "rawMarker": "8/10",
+      "eligibilityMarker": "5/10",
+      "lost": "3/10",
+      "captions": "10/10",
+      "question": "0/10",
+      "independentCalc": "9/9",
+      "checkout": "8/8"
+    },
+    "pairAgreement": "5/5",
+    "winner": "4/4",
+    "decided": 4,
+    "correctReview": "1/1",
+    "failures": [],
+    "imageMs": [
+      2294,
+      2543,
+      2543
+    ],
+    "pairMs": [
+      2386,
+      2966,
+      2966
+    ],
+    "pages": 10,
+    "input": 3106,
+    "cached": 1920,
+    "output": 440,
+    "costINR": 5.02334
+  },
+  "all": {
+    "fields": {
+      "ok": "30/30",
+      "timing": "26/26",
+      "kind": "26/26",
+      "value": "26/26",
+      "cap": "26/26",
+      "min": "26/26",
+      "rule": "16/16",
+      "fee": "26/26",
+      "exact": "26/26",
+      "rawExact": "18/26",
+      "ocrMarker": "30/30",
+      "rawMarker": "28/30",
+      "eligibilityMarker": "13/30",
+      "lost": "15/30",
+      "captions": "10/30",
+      "question": "3/30",
+      "independentCalc": "25/25",
+      "checkout": "21/21"
+    },
+    "pairAgreement": "13/15",
+    "winner": "10/11",
+    "decided": 10,
+    "correctReview": "3/4",
+    "failures": [
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "imageMs": [
+      2326,
+      2543,
+      2547
+    ],
+    "pairMs": [
+      2886,
+      2988,
+      2988
+    ],
+    "pages": 30,
+    "input": 8275,
+    "cached": 5824,
+    "output": 1612,
+    "costINR": 15.066266
+  }
+}

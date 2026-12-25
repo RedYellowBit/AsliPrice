@@ -1,0 +1,31 @@
+id|group|label|cart|type|value|cap|min|rule|fee|eligible|pay|reward|winner|marker|conditions
+1|base|Nykaa ICICI|6500|flat|400||4000|ge||yes|6100||B|icici|ICICI credit card and covered storefront
+2|base|Nykaa IDFC FIRST|6500|percent|10|500|4000|ge||yes|6000||B|idfc|IDFC FIRST credit or debit and covered storefront
+3|base|Nykaa HDFC|4000|percent|10|500|4000|gt||yes|NA||B|hdfc|HDFC strict boundary excludes exact spend
+4|base|Nykaa IndusInd|4000|percent|10|500|4000|ge||yes|3600||B|indusind|IndusInd debit on Beauty or Fashion
+5|base|JioMart IDBI|1200|percent|15|150|599|ge||yes|1050||A|emi|Quick credit/debit non-EMI with unused card cap
+6|base|JioMart BHIM all|1200|cash-flat||50|99|ge||yes|1200|variable|A|bhim|BHIM once monthly in Dec 2026 reward 5 to 50
+7|base|JioMart MobiKwik|180|cash-flat|100||199|ge||yes|NA||none|mobikwik|New UPI user with qualifying handle and scratch claim within seven days
+8|base|JioMart BHIM new|180|cash-flat|20||99|ge||yes|180|20|none|bhim|First BHIM UPI transaction in Dec 2026
+9|base|JioMart Paytm|299|cash-flat||100|99|ge||yes|299|variable|review|paytm|Unknown first payment status so no certain reward
+10|base|JioMart Kotak811|299|cash-flat||50|299|conflict||yes|review||review|kotak|Once monthly Kotak811 conflicting above vs minimum at 299 reward 5 to 50
+11|base|PharmEasy DOSEP27|2000|percent|29||1000|gt||yes|1420||A|dosep27|Medicine or healthcare with code
+12|base|PharmEasy SAVEIT|2000|percent|17||1000|gt||yes|1660||A|saveit|Medicine or healthcare with code
+13|base|PharmEasy PLUSREST|1600|percent|30||1500|gt|149|yes|1269||A|plusrest|Scenario buys required 12-month membership today
+14|base|PharmEasy PLUSFAST|1600|percent|23||1400|gt|149|yes|1381||A|plusfast|Scenario buys required 12-month membership today
+15|base|PharmEasy URDEAL|1600|variable|||1000|gt||yes|review||review|urdeal|First order up to 26 percent plus wallet 500 after delivery
+16|base|PharmEasy CIPLADEC26|1600|percent|25|||||no|NA||review|cipla|Not a CIPLA basket so excluded despite order count
+17|base|Reliance Digital HSBC|120000|percent|7.5|7500|20000|ge||yes|112500||A|hsbc|Qualifying credit EMI
+18|base|Reliance Digital IDBI|120000|percent|10|4000|10000|ge||yes|116000||A|idbi|IDBI credit or debit includes credit EMI
+19|base|Reliance Digital Axis|80000|tier|||15000|ge||yes|review||review|axis|Credit EMI lower slab 7.5 percent capped at 3500 then flat 6000 from 100000
+20|base|Reliance Digital Yes Bank|80000|tier|||10000|ge||yes|review||review|yes bank|Credit EMI lower slab 7.5 percent capped at 3000 then flat 6000 from 100000
+21|final|AbhiBus Nuego|1000|percent|10|||||yes|900||A|nuego|NUEGOAB on Nuego
+22|final|AbhiBus FlixBus|1000|percent|15|||||no|NA||A|flix|FLIX15 excluded on the Nuego booking
+23|final|AbhiBus SBI|1800|flat|200|||||yes|1600||A|sbi|SBICAB SBI credit card Thursday or Friday
+24|final|AbhiBus MobiKwik|1800|percent|10|100||||yes|1700||A|mobikwik|UPIMBK via MobiKwik UPI
+25|final|AbhiBus super.money|500|cash-flat|25|||||yes|500|25|none|super|First super.money UPI payment
+26|final|AbhiBus BHIM|500|cash-flat||100|199|gt||yes|500|variable|none|bhim|BHIM app above 199 variable reward
+27|final|AbhiBus RSRTC|600|percent|50|||||no|NA||B|rsrtc|RJ100 excluded on OSRTC booking
+28|final|AbhiBus OSRTC|600|percent|20|||||yes|480||B|osrtc|OSRTC code and operator
+29|final|AbhiBus Assured|700|percent|20|||||unknown|review||review|tuesday|ASSURED requires Tuesday and Assured booking status unverified
+30|final|AbhiBus Amazon Pay|700|cash-flat||100||||yes|700|variable|review|amazon|Amazon Pay Wallet up to 100
