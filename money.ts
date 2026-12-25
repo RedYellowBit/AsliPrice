@@ -9,6 +9,7 @@ export type Offer = {
   fee: number | null;
   eligibility: string;
   question: string;
+  rewardQuestion?: string;
   source: string;
 };
 export const rupees = (p: number) =>
@@ -31,7 +32,12 @@ export function calculate(amount: number, o: Offer, eligible: boolean | null) {
     throw Error(
       "Verify the minimum spend and fee. Enter 0 only if none applies.",
     );
-  if (o.kind === "percent" && o.cap == null && !o.uncapped)
+  if (
+    o.kind === "percent" &&
+    o.cap == null &&
+    !o.uncapped &&
+    !(o.cashback && o.value === null)
+  )
     throw Error("Enter the maximum benefit or confirm there is no cap.");
   if (
     !valid(amount) ||

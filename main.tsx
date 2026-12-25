@@ -166,6 +166,9 @@ function Terms({
       </label>
       {o.cashback && (
         <p className="notice">
+          {o.rewardQuestion && (
+            <>Reward amount unverified. {o.rewardQuestion} </>
+          )}
           Pay the full amount now. Leave the reward blank if it varies. Check
           claim steps and expiry.
         </p>
@@ -206,16 +209,18 @@ function Terms({
           </select>
         </label>
       </div>
-      {o.kind === "percent" && o.cap === null && (
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={!!o.uncapped}
-            onChange={(e) => edit({ uncapped: e.target.checked })}
-          />
-          I verified there is no cap
-        </label>
-      )}
+      {o.kind === "percent" &&
+        o.cap === null &&
+        !(o.cashback && o.value === null) && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={!!o.uncapped}
+              onChange={(e) => edit({ uncapped: e.target.checked })}
+            />
+            I verified there is no cap
+          </label>
+        )}
       {(o.minimum === null || o.fee === null) && (
         <p className="notice">
           Check the missing fee or minimum. Enter 0 only if none applies.
@@ -227,7 +232,13 @@ function Terms({
           it.
         </p>
       )}
-      <p>{o.eligibility}</p>
+      {o.eligibility && o.eligibility !== o.source && (
+        <p style={{ whiteSpace: "pre-line" }}>
+          <strong>Check eligibility</strong>
+          <br />
+          {o.eligibility}
+        </p>
+      )}
       <label>
         Do you meet the other conditions?
         <select
