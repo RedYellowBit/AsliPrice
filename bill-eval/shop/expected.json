@@ -1,0 +1,62 @@
+{
+  "kind": "controlled typeset simulation, no physical originals",
+  "order": [
+    "A",
+    "blur",
+    "B",
+    "blur",
+    "A"
+  ],
+  "bills": [
+    {
+      "supplier": "Lakshmi Stores",
+      "date": "2026-12-28",
+      "rows": [
+        [
+          "Rice",
+          5,
+          "kg",
+          60,
+          300
+        ],
+        [
+          "Dal",
+          2,
+          "kg",
+          90,
+          180
+        ]
+      ],
+      "discount": 10,
+      "total": 470,
+      "payment": "Paid"
+    },
+    {
+      "supplier": "Sai Traders",
+      "date": "2026-12-28",
+      "rows": [
+        [
+          "Oil",
+          3,
+          "L",
+          120,
+          360
+        ],
+        [
+          "Rice",
+          2,
+          "kg",
+          65,
+          130
+        ]
+      ],
+      "discount": null,
+      "total": 490,
+      "payment": "Credit",
+      "correction": "old oil rate 130 struck through"
+    }
+  ],
+  "purchases": 960,
+  "due": 490,
+  "riceKg": 7
+}
