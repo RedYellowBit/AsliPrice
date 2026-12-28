@@ -9,11 +9,11 @@ import {
   LoaderCircle,
   X,
   ScanLine,
-  ShieldCheck,
   RotateCcw,
 } from "lucide-react";
 import { calculate, rupees, valid, type Offer } from "./money";
 import "./style.css";
+import { Auditor } from "./Auditor";
 
 async function request(route: string, body: Blob) {
   const r = await fetch("/api/" + route, {
@@ -461,9 +461,7 @@ function App() {
           <BadgePercent size={30} />
           Asli<span>Price</span>
         </div>
-        <small>
-          <ShieldCheck size={16} /> No sign-in needed
-        </small>
+        <a href="/">Check a bill</a>
       </header>
       <main>
         <h1>
@@ -632,4 +630,6 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  location.search === "?offers" ? <App /> : <Auditor />,
+);

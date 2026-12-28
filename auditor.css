@@ -1,0 +1,159 @@
+.auditor {
+  --purple: #12644d;
+  background: #f7f8f3;
+  color: #162e27;
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+header a,
+.auditor a,
+.auditor button {
+  color: var(--purple);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+header a {
+  font-size: 14px;
+}
+.auditor header {
+  padding: 16px max(4%, calc((100% - 960px) / 2));
+}
+.auditor main {
+  width: min(540px, 90%);
+  text-align: left;
+}
+.auditor .intro {
+  padding: 6vh 0 0;
+  max-width: 440px;
+  margin: auto;
+}
+.auditor .intro h1 {
+  font-size: clamp(48px, 9vw, 78px);
+  line-height: 1.01;
+}
+.auditor .intro p {
+  font-size: 19px;
+  color: #455951;
+  margin: 24px 0 36px;
+}
+.auditor button {
+  min-height: 44px;
+}
+.auditor .primary {
+  background: var(--purple);
+  color: #fff;
+  box-shadow: none;
+  border-radius: 12px;
+  font-size: 18px;
+  min-height: 56px;
+  width: 100%;
+  margin: 16px 0;
+}
+.auditor .intro small,
+.auditor .intro .sample {
+  justify-content: center;
+  margin: 10px auto;
+}
+.auditor .intro .privacy {
+  font-size: 14px;
+  border-top: 1px solid #ccd7cd;
+  padding-top: 18px;
+}
+.auditor .item,
+.auditor details,
+.auditor .voice {
+  border-top: 1px solid #cad6ce;
+  padding: 14px 0;
+  margin: 12px 0;
+}
+.auditor small,
+.auditor pre {
+  display: block;
+  white-space: pre-wrap;
+  color: #52615c;
+  text-align: left;
+}
+.auditor .intro small {
+  text-align: center;
+}
+.auditor .attention,
+.auditor .summary {
+  padding: 14px;
+  background: #fff0ce;
+  color: #703b08;
+  border-left: 4px solid #c37314;
+}
+.auditor .summary {
+  background: #e1efe5;
+  border-color: #12644d;
+}
+.auditor img,
+.auditor audio {
+  width: 100%;
+}
+.auditor summary {
+  font-weight: 600;
+  padding: 10px 0;
+  color: var(--purple);
+}
+.auditor .nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.auditor input:not([type="checkbox"]),
+.auditor select,
+.auditor textarea {
+  width: 100%;
+  background: white;
+  border: 1px solid #b7c4bc;
+  border-radius: 7px;
+  padding: 10px 6px;
+  font-size: 16px;
+  margin: 4px 0;
+  font-family: inherit;
+}
+.auditor textarea {
+  min-height: 120px;
+}
+.auditor select {
+  width: auto;
+}
+.auditor .name {
+  font-weight: bold;
+}
+.auditor .tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.auditor .confirm {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0;
+}
+.auditor input[type="checkbox"] {
+  min-width: 19px;
+  height: 19px;
+  accent-color: var(--purple);
+  vertical-align: middle;
+}
+.auditor .restart {
+  display: block;
+  text-align: center;
+  margin: 24px;
+}
+@media (max-width: 380px) {
+  .auditor header div {
+    font-size: 19px;
+  }
+  .auditor header a {
+    font-size: 13px;
+  }
+  .auditor .intro {
+    padding-top: 2vh;
+  }
+}

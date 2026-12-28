@@ -1,0 +1,148 @@
+[
+  {
+    "id": "c1",
+    "ms": 3513,
+    "charges": [
+      180,
+      6.5,
+      6.5,
+      20,
+      15.92
+    ],
+    "total": 228.92,
+    "discount": null,
+    "percent": null,
+    "exactCharges": true,
+    "exactTotal": true,
+    "difference": null,
+    "correct": null,
+    "expected": 6,
+    "windows": 6,
+    "docAI": 6
+  },
+  {
+    "id": "c3",
+    "ms": 2866,
+    "charges": [
+      2.25,
+      6.75,
+      7.75,
+      1.5,
+      4,
+      2.22
+    ],
+    "total": 24.47,
+    "discount": null,
+    "percent": null,
+    "exactCharges": true,
+    "exactTotal": true,
+    "difference": null,
+    "correct": null,
+    "expected": 7,
+    "windows": 6,
+    "docAI": 7
+  },
+  {
+    "id": "c6",
+    "ms": 2735,
+    "charges": [
+      24,
+      12,
+      3.19,
+      7.2
+    ],
+    "total": 46.4,
+    "discount": null,
+    "percent": null,
+    "exactCharges": true,
+    "exactTotal": true,
+    "difference": 1,
+    "correct": true,
+    "expected": 5,
+    "windows": 3,
+    "docAI": 5
+  },
+  {
+    "id": "c9",
+    "ms": 2774,
+    "charges": [
+      12,
+      12,
+      15,
+      12,
+      12,
+      5.99
+    ],
+    "total": 68.99,
+    "discount": null,
+    "percent": null,
+    "exactCharges": true,
+    "exactTotal": true,
+    "difference": null,
+    "correct": null,
+    "expected": 7,
+    "windows": 4,
+    "docAI": 7
+  },
+  {
+    "id": "c14",
+    "ms": 3303,
+    "charges": [],
+    "total": 19.44,
+    "discount": null,
+    "percent": null,
+    "exactCharges": false,
+    "exactTotal": true,
+    "difference": null,
+    "correct": null,
+    "expected": 9,
+    "windows": 4,
+    "docAI": 9
+  },
+  {
+    "id": "sample",
+    "ms": 2487,
+    "charges": [
+      120,
+      85,
+      40
+    ],
+    "total": 245,
+    "discount": 10,
+    "percent": null,
+    "exactCharges": true,
+    "exactTotal": true,
+    "difference": 1000,
+    "correct": true
+  },
+  {
+    "id": "garage",
+    "ms": 2958,
+    "charges": [
+      600,
+      250
+    ],
+    "total": 765,
+    "discount": 85,
+    "percent": 10,
+    "exactCharges": true,
+    "exactTotal": true,
+    "difference": 0,
+    "correct": true
+  },
+  {
+    "id": "mixed",
+    "ms": 2852,
+    "charges": [
+      90,
+      null
+    ],
+    "total": 160,
+    "discount": null,
+    "percent": null,
+    "exactCharges": false,
+    "exactTotal": true,
+    "difference": null,
+    "correct": null
+  }
+]

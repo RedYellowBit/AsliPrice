@@ -1,8 +1,31 @@
-# AsliPrice
+# AsliPrice · Check a bill
 
 [Open the app](https://asliprice.vercel.app) · [Submission and 60-second demo](SUBMISSION.md) · [Public repository](https://github.com/RedYellowBit/AsliPrice)
 
 Sarvam AI Year-End Hackathon 2026 · Save More Money
+
+Upload one redacted JPG or PNG under 4 MB. Compare the extracted rows with the photo. Correct unclear prices, exclude cancelled lines and add omitted charges or taxes. Confirm only when the list matches. The [synthetic grocery bill](public/sample.png) shows ₹245 in charges and a ₹10 discount. Its printed ₹245 total is ₹10 above the calculated ₹235. [Watch the 60-second demo](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4).
+
+## What the auditor checks
+
+The calculator uses integer paise, quantities to three decimals and half-up rounding. It checks quantity × rate when both are present. Separately it adds the written amounts, then subtracts a single bill-wide discount. When both a discount rate and amount are entered it compares them and uses the written reduction once. Blank discount fields mean no discount after confirmation. Resolve conflicting figures, item-specific promotions, tax bases and inclusive tax manually. A difference can reflect rounding, an omitted line or a misread digit. It is a reason to ask the shop for clarification.
+
+## Live integration paths
+
+1. [Document AI](https://docs.sarvam.ai/doc-ai/parse/overview) reads the re-encoded photo. Table rows stay together when HTML blocks are flattened.
+2. [105B](https://docs.sarvam.ai/api/token-factory/chat-completions) proposes structured charges and source excerpts. The server checks numeric evidence and leaves unsupported fields blank. A digit can still be assigned to the wrong column.
+3. [Prism](https://docs.sarvam.ai/api/token-factory/decisions-api) routes risky layouts to expanded photo review. It cannot waive confirmation.
+4. [Token Factory Gemma 4](https://docs.sarvam.ai/api/token-factory/models) gets a limited ambiguous excerpt for a second review prompt when rows, totals or interpretation need review. Its advice cannot change a number.
+5. [Saaras v4](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) translates spoken questions into English. Local keyword matching answers about the total, discount or difference from the calculation.
+6. [Mayura](https://docs.sarvam.ai/api-reference/text/translate-text) translates the explanation on demand into Hindi or Telugu. Compare translated figures with the original.
+7. [Bulbul v3](https://docs.sarvam.ai/api-reference/text-to-speech/convert) reads the explanation in English, Hindi or Telugu.
+8. [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) produces an editable shopkeeper message. The user decides whether to share it outside AsliPrice.
+
+All eight paths returned live responses during development. Token Factory also hosts 105B and Prism. The separate review path uses Gemma. [Pilot results, failures, voice checks and limits](bill-eval/README.md) cover five public restaurant photos and three separately scored synthetic examples. No verified Indian handwriting benchmark yet.
+
+Crop out identifying details. Sarvam processes image, extracted text, selected explanation and microphone data as needed. The server caches extracted results by image hash in memory for 15 minutes. It does not intentionally persist photos or clips. Service-side retention is outside this app. New uploads, voice and language actions share the instance limits below.
+
+## [Compare offers](https://asliprice.vercel.app/?offers)
 
 Tap **Try two example offers** and then **Read offers** to send two labelled practice screenshots through the live extraction pipeline. At ₹1,000 the 20% offer costs ₹910 after its cap and fee. The 15% offer costs ₹850. Both examples are fictional and open to everyone.
 
@@ -29,6 +52,8 @@ Crop personal information before uploading. Sarvam receives image and audio inpu
 Use Node.js 26. Run `npm ci`, copy `.env.example` to `.env`, and set `SARVAM_API_KEY` locally. Never expose it through a Vite variable. Run `npm run dev` and open http://127.0.0.1:5173. Microphone permission requires localhost or HTTPS.
 
 - `npm test` runs offline regression checks.
+- `node --env-file=.env bill-eval/scan.mjs` checks tracked files and build assets for the configured key and common secret patterns. This is not a history scan.
+- `node --env-file=.env bill-eval/browser.mjs` exercises a live synthetic upload in Chrome. For local microphone testing provide a short synthetic English discount question at `.local/en-IN.wav`. With APP_URL set, it skips microphone input and tests upload, review, Hindi audio and edits against the deployment.
 - `npm run build` type-checks and bundles the client. `npm start` serves it with the API.
 - `node smoke.mjs` runs an optional Chrome test against the running local server. It uses the two example screenshots and makes billable Sarvam calls on a cold cache. Set `OFFLINE_ONLY=1` for layout and interrupted-request checks without Sarvam calls. Set `APP_URL` to test a deployment.
 - For Vercel use the Vite preset, set the key as a sensitive production variable, and deploy with `vercel --prod`. The function in `api/` serves the Express endpoints. The original deployment used the CLI.

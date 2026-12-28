@@ -11,7 +11,7 @@ try {
   page.on("response", async (r) => {
     if (r.url().endsWith("/api/offer") && r.ok()) offers.push(await r.json());
   });
-  await page.goto(base);
+  await page.goto(base + "/?offers");
   const checkWidth = async () => {
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 844 });
