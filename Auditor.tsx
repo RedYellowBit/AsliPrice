@@ -371,10 +371,12 @@ export function Auditor() {
   return (
     <div className="auditor">
       <header>
-        <div>
-          <ReceiptText size={27} />
-          Asli<span>Price</span>
-        </div>
+        <a className="shop-link" aria-label="Shop home" href="/">
+          <div>
+            <ReceiptText size={27} />
+            Asli<span>Price</span>
+          </div>
+        </a>
         <a href="?offers">Compare offers</a>
       </header>
       <main className={bill ? "workspace" : ""}>
@@ -725,7 +727,7 @@ export function Auditor() {
           </p>
         )}
         {bill && (
-          <a className="restart" href="/">
+          <a className="restart" href="?audit">
             Check another bill
           </a>
         )}

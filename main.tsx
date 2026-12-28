@@ -458,11 +458,13 @@ function App() {
   return (
     <>
       <header>
-        <div>
-          <BadgePercent size={30} />
-          Asli<span>Price</span>
-        </div>
-        <a href="/">Check a bill</a>
+        <a className="shop-link" aria-label="Shop home" href="/">
+          <div>
+            <BadgePercent size={30} />
+            Asli<span>Price</span>
+          </div>
+        </a>
+        <a href="?audit">Check a bill</a>
       </header>
       <main>
         <h1>

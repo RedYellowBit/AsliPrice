@@ -864,6 +864,15 @@ function Review({
         </p>
       )}
       {b.rows.map((r, i) => issues[i] && line(r, i))}
+      {b.rows.some((r) => !r.exclude && r.qty === null) && (
+        <p>
+          {tr(
+            "Missing quantities won't enter inventory. Check all charges below.",
+            "పరిమాణం లేని వస్తువులు జాబితాలో చేరవు. వివరాలు చూడండి.",
+            "बिना मात्रा वाली मदें खरीद सूची में नहीं जुड़ेंगी। विवरण जाँचें।",
+          )}
+        </p>
+      )}
       <details className="edit">
         <summary>
           {tr("Check all charges", "అన్ని వివరాలు", "सभी मदें देखें")} (
@@ -908,7 +917,15 @@ function Review({
         {title}
         <strong>{b.total === null ? "—" : "₹" + b.total}</strong>
       </div>
-      {duplicate ? (
+      {data.date > today() ? (
+        <p role="alert">
+          {tr(
+            "Check the date. It is in the future.",
+            "తేదీని తనిఖీ చేయండి.",
+            "आगे की तारीख जाँचें।",
+          )}
+        </p>
+      ) : duplicate ? (
         <p role="alert">
           {tr(
             "Already saved. Skip this bill.",
