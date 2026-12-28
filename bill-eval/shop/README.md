@@ -26,6 +26,8 @@ After that run, generic corrections use a literal standalone payment marker and 
 
 ## Reproduce
 
+The recorded [Telugu question](question-te.wav) is synthetic. The [intent](intent.json) and [translated text](translation.json) came from the filmed run. To exercise the live speech services against the archived bill responses, use `node --env-file=.env bill-eval/shop/mobile.mjs --voice`. This consumes speech and model credits. It checks for an audio response and the expected digits in the translation.
+
 Run from the repository root after setup and a production build. Chrome is required for the browser scripts.
 
 - `node bill-eval/shop/score.mjs` checks archived extraction, OCR, timings and key arithmetic. `npm test` includes deterministic ledger checks.

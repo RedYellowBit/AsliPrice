@@ -1,19 +1,22 @@
-# AsliPrice · Save More Money
+# AsliPrice · Your shop. Your language. Your khata.
 
-[Open AsliPrice](https://asliprice.vercel.app) · [87-second MP4](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4) · [4:5 video](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [Repository](https://github.com/RedYellowBit/AsliPrice) · [Results](bill-eval/comparison/README.md)
+[Open AsliPrice](https://asliprice.vercel.app) · [87-second film](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4) · [4:5 version](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [GitHub](https://github.com/RedYellowBit/AsliPrice) · [Controlled evaluation](bill-eval/shop/README.md)
 
-The shopkeeper crossed out one price and wrote another. Did the total change? AsliPrice reconstructs a bill, shows the evidence for each charge and asks about unclear figures. It checks the maths in paise. Shoppers can hear an explanation, ask about the discount or dictate and edit a message. Nothing is sent to the shop automatically.
+A rice delivery is paid. The oil supplier will collect later. By closing time, which bill still needs payment?
+
+AsliPrice helps a kirana shopkeeper turn a short video of supplier bills into a purchase register. The browser picks clear, distinct views. Sarvam Document AI reads the selected documents. The shopkeeper checks ambiguous figures against the original before saving. AsliPrice adds the approved purchases in paise, separates supplier dues from paid bills and answers spoken questions about the shop.
 
 ## Judge walkthrough
 
-1. Tap **Try a synthetic kirana bill** or upload a redacted photo. The example uses the live API.
-2. Compare the soap row with the original. The crossed-out ₹20 was replaced by ₹25. Verify three soaps for ₹75, rice for ₹130, oil for ₹95 and milk for ₹60.
-3. Verify the ₹10 discount and ₹360 written total. Confirm the figures and tap **Check the maths**. The expected total is ₹350. Ask about the ₹10 difference before drawing conclusions.
-4. Select Telugu and tap **Listen**. Ask about the discount or dictate a message. The [illustrative film](DEMO.md) composites a live mobile Chrome recording onto licensed phone footage. It uses a synthetic test bill and microphone input, real API responses and Telugu playback.
-5. [Compare offers](https://asliprice.vercel.app/?offers) remains available. The [original](evaluation/README.md) and [follow-up](evaluation-v2/README.md) comparison benchmarks are preserved.
+1. Open a clean browser profile. Download the [controlled video](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/bill-eval/shop/controlled.mp4). These are synthetic documents. Both are dated 28 December 2026.
+2. Choose **Scan bills → Choose video**. Confirm that one frame per supplier is selected. **All frames** includes a repeated bill and blurred transitions. Tap **Read bills** to use the live API.
+3. Compare the first bill with **Original bill**. Five kilos of rice and two of dal cost ₹480 before the ₹10 discount. Check the ₹470 paid status and confirm.
+4. On the second bill, inspect the crossed-out oil rate. Three litres at ₹120 cost ₹360. Two kilos of rice add ₹130. Correct any extraction errors, verify the row, check that ₹490 is outstanding and confirm. Model responses can vary.
+5. Check the two khata entries and expand rice in **Inventory**. The recorded purchases total 7 kg across both suppliers. The home screen counts purchases on their invoice date, so ₹960 appears under today's purchases only on 28 December in India.
+6. From home choose Telugu and **Ask by voice**. Ask “సరఫరాదారులకు నేను ఇంకా ఎంత చెల్లించాలి?” The two test bills alone leave ₹490 due. Mark the second bill paid only to test full settlement. The outstanding amount becomes zero.
 
-## Evidence and scope
+## Scope
 
-[Eight live Sarvam paths](README.md#live-integration-paths) support reading, structuring, review routing, independent review, questions, translation, playback and drafting. Model scores never settle disputed amounts.
+The [eight integration paths](README.md#live-integration-paths) serve document reading, interpretation, uncertainty review, speech and drafting. The browser decides whether arithmetic balances. No model can approve a record. The [auditor](https://asliprice.vercel.app/?audit) retains the editable Dictate message. [Compare offers](https://asliprice.vercel.app/?offers) remains available under Other tools.
 
-On a [ten-image replay](bill-eval/comparison/README.md), Document AI found 47/47 expected charge and total numbers in text, versus 22/47 for Windows English OCR. AsliPrice recovered 35/37 written charges in the right positions. The calculator caught four of six discrepancies before edits and withheld five decisions. ChatGPT has not been independently evaluated. The [six-bill test](bill-eval/v2/README.md) and [earlier pilot](bill-eval/README.md) overlap with the replay. Physical handwritten Indian bills still need validation.
+This prototype keeps a single INR purchase register per browser profile. Keep paper originals and export CSV regularly. Partial payments, sales and remaining stock are outside this release. The [film](DEMO.md) uses illustrative close-ups, a controlled video input and actual application responses. The [earlier ten-image comparison](bill-eval/comparison/README.md) and [other results](bill-eval/README.md) are separate from the shop exercise. Physical handwritten Indian bills and an independent ChatGPT comparison remain unverified.

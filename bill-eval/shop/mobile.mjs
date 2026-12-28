@@ -1,11 +1,24 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { resolve } from "node:path";
 process.env.VERCEL = "1";
 const { default: app } = await import("../../server.mjs");
 const s = app.listen(0, "127.0.0.1");
 await new Promise((r) => s.once("listening", r));
-const browser = await chromium.launch({ channel: "chrome" });
+const voice = process.argv.includes("--voice");
+const browser = await chromium.launch({
+  channel: "chrome",
+  args: voice
+    ? [
+        "--use-fake-ui-for-media-stream",
+        "--use-fake-device-for-media-stream",
+        "--use-file-for-fake-audio-capture=" +
+          resolve("bill-eval/shop/question-te.wav") +
+          "%noloop",
+      ]
+    : [],
+});
 try {
   const p = await browser.newPage({
     viewport: { width: 320, height: 780 },
@@ -116,6 +129,24 @@ try {
   await p.getByText(/Export khata/).tap();
   const data = fs.readFileSync(await (await download).path(), "utf8");
   assert.equal(data.split("\r\n").length, 5);
+  if (voice) {
+    await btn("Home").tap();
+    await p.locator(".top select").selectOption("te-IN");
+    await p.locator("button.big").last().tap();
+    await p.locator("button.primary").tap();
+    await p.waitForTimeout(4200);
+    await p.locator("button.primary").tap();
+    await p.locator("audio").waitFor({ timeout: 45000 });
+    await p.waitForFunction(
+      () => document.querySelector("audio")?.duration > 0,
+    );
+    assert.match(await p.locator("h2").innerText(), /490|౪౯౦/);
+    console.log("Telugu voice", await p.locator("h2").innerText());
+    await fits();
+    await p.locator(".top select").selectOption("en-IN");
+    await btn("Home").tap();
+    await btn("View khata").tap();
+  }
   await btn("Khata").tap();
   await p.locator(".entry summary").filter({ hasText: "Sai" }).first().tap();
   await btn("Mark paid").tap();

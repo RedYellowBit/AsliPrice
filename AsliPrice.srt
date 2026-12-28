@@ -1,80 +1,76 @@
 1
-00:00:00,000 --> 00:00:05,600
-Just the usual groceries today.
-Rice, oil, milk and soap.
+00:00:00,450 --> 00:00:05,500
+A bag of rice, a packet of dal.
+The counter barely gets a break.
 
 2
-00:00:05,600 --> 00:00:11,700
-The shopkeeper weighs, packs,
-and writes out the bill by hand.
+00:00:06,000 --> 00:00:11,000
+And with every delivery,
+another bill goes into the pile.
 
 3
-00:00:12,300 --> 00:00:16,900
-Hang on. Is that twenty,
-or twenty-five?
+00:00:12,000 --> 00:00:16,000
+Now, which supplier did we pay?
 
 4
-00:00:17,000 --> 00:00:21,700
-And did he take off
-the ten-rupee discount?
+00:00:16,650 --> 00:00:21,600
+And do we really have to copy
+every single price into the khata?
 
 5
-00:00:22,000 --> 00:00:27,300
-Let’s check this sample bill
-in AsliPrice.
+00:00:22,000 --> 00:00:27,500
+Let’s try AsliPrice.
+One short video, both bills.
 
 6
-00:00:27,400 --> 00:00:33,700
-Sarvam reads the handwritten table,
-including the crossed-out price.
+00:00:28,000 --> 00:00:32,400
+Hold still for a couple of seconds
+on each one.
 
 7
-00:00:34,000 --> 00:00:40,200
-Two numbers, one box.
-It asks me to check the original.
+00:00:33,400 --> 00:00:37,600
+It skips the blurry bits
+and spots the repeat.
 
 8
-00:00:40,200 --> 00:00:45,000
-Twenty-five. So three soaps
-cost seventy-five.
+00:00:38,000 --> 00:00:43,300
+The first bill is paid.
+₹10 off makes it ₹470.
 
 9
-00:00:45,200 --> 00:00:48,900
-Now, let’s check the total.
+00:00:43,450 --> 00:00:48,700
+On the second one, look at that
+crossed-out price for oil.
 
 10
-00:00:49,000 --> 00:00:55,300
-Three sixty, minus ten, is three fifty.
-The bill still says three sixty.
+00:00:49,000 --> 00:00:53,600
+It’s ₹120 a litre.
+Three litres, ₹360.
 
 11
-00:00:56,700 --> 00:01:00,100
-After the discount,
-the charges come to ₹350.
+00:00:54,000 --> 00:00:59,250
+I confirm it.
+₹490 still to pay.
 
 12
-00:01:00,100 --> 00:01:02,700
-The bill shows ₹360.
+00:00:59,600 --> 00:01:04,700
+And there’s the rice. Seven kilos
+bought across both bills.
 
 13
-00:01:02,700 --> 00:01:05,700
-The written total is ₹10 higher.
+00:01:05,000 --> 00:01:09,900
+How much do I still owe
+my suppliers?
 
 14
-00:01:05,850 --> 00:01:09,600
-Could you check if there’s
-a discount on my bill?
+00:01:11,100 --> 00:01:17,600
+Outstanding supplier payments
+total ₹490.
 
 15
-00:01:10,550 --> 00:01:16,600
-On ten test bills, Sarvam found all
-47 charge and total numbers.
+00:01:18,000 --> 00:01:20,850
+Back to the counter.
 
 16
-00:01:16,900 --> 00:01:21,800
-But five bills still needed a person
-to check the details.
-
-17
-00:01:23,000 --> 00:01:26,800
-Check your bill at AsliPrice.
+00:01:22,000 --> 00:01:26,550
+Your shop. Your language. Your khata.
