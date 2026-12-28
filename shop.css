@@ -1,0 +1,260 @@
+.shop {
+  --ink: #16392e;
+  --leaf: #09634a;
+  --line: #d5ded6;
+  color: var(--ink);
+  background: #f8f8f2;
+  min-height: 100dvh;
+  font:
+    16px/1.45 "Segoe UI",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.shop .shell {
+  width: min(100%, 556px);
+  margin: auto;
+  padding: 0 clamp(16px, 5vw, 28px) 52px;
+}
+.shop .top,
+.shop .total,
+.shop .entry b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.shop .top {
+  padding: 14px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.shop button,
+.shop .pick,
+.shop a {
+  font-weight: 650;
+  font-size: 17px;
+  line-height: 1.4;
+  text-decoration: none;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  width: 100%;
+  border-radius: 12px;
+  min-height: 50px;
+  border: 1px solid var(--line);
+  margin: 10px 0;
+  color: var(--leaf);
+  cursor: pointer;
+}
+.shop button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.shop .top button,
+.shop .plain {
+  background: none;
+  border: 0;
+}
+.shop .top button {
+  font-size: 22px;
+  letter-spacing: -1px;
+  padding: 0;
+  width: auto;
+  margin: 0;
+}
+.shop input,
+.shop select {
+  font-size: 16px;
+  width: 100%;
+  margin: 5px 0 9px;
+  display: block;
+  min-height: 46px;
+  border: 1px solid #b5c5ba;
+  border-radius: 9px;
+  padding: 8px;
+  background: white;
+  font-weight: 500;
+}
+.shop .top select {
+  width: auto;
+  margin: 0;
+  font-size: 15px;
+}
+.shop .primary,
+.shop .pick.primary {
+  background: var(--leaf);
+  color: white;
+  border-color: var(--leaf);
+}
+.shop .big {
+  min-height: 72px;
+  font-size: 20px;
+  justify-content: flex-start;
+  padding: 16px 20px;
+  gap: 16px;
+  margin: 14px 0;
+}
+.shop .big svg:last-child {
+  margin-left: auto;
+}
+.shop .balance,
+.shop .pair,
+.shop .three,
+.shop .tabs,
+.shop .clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.shop .balance {
+  padding: 18px 0 24px;
+  color: #496356;
+  font-size: 15px;
+}
+.shop .balance > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.shop strong {
+  font-size: clamp(23px, 7vw, 32px);
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+.shop .balance strong {
+  display: block;
+  margin-top: 5px;
+}
+.shop .balance > div + div strong {
+  color: #975219;
+}
+.shop p,
+.shop small,
+.shop details {
+  font-size: 15px;
+  color: #4b6357;
+}
+.shop p {
+  margin: 12px 0 18px;
+}
+.shop h1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28px;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+  margin: 0 0 20px;
+  color: inherit;
+}
+.shop h1 small {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.shop .pick {
+  position: relative;
+  overflow: hidden;
+}
+.shop .pick input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.shop .pick:focus-within {
+  outline: 3px solid orange;
+}
+.shop details {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.shop summary {
+  padding: 15px 0;
+  color: var(--leaf);
+  font-weight: 600;
+}
+.shop .entry summary {
+  list-style: none;
+}
+.shop .entry b {
+  font-size: 18px;
+  color: var(--ink);
+}
+.shop .entry span {
+  flex-shrink: 0;
+  max-width: 45%;
+}
+.shop img,
+.shop audio {
+  width: 100%;
+  display: block;
+}
+.shop .pending {
+  max-height: 38vh;
+  object-fit: contain;
+}
+.shop .three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.shop .tick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+}
+.shop .tick input {
+  width: 20px;
+  min-height: 20px;
+  accent-color: var(--leaf);
+  margin: 0;
+}
+.shop .exception,
+.shop [role="alert"],
+.shop .product {
+  padding: 12px;
+  margin: 8px 0;
+  background: #ffedc6;
+  border-radius: 8px;
+  color: #724514;
+}
+.shop .product {
+  background: white;
+  color: inherit;
+}
+.shop .total {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.shop pre {
+  white-space: pre-wrap;
+  font: 14px/1.6 monospace;
+  overflow: auto;
+}
+.shop .clips button {
+  flex-direction: column;
+  padding: 4px;
+  gap: 2px;
+  font-size: 14px;
+  margin: 0;
+  overflow: hidden;
+}
+.shop [aria-pressed="true"] {
+  background: #d8efde;
+  border: 2px solid var(--leaf);
+}
+.shop .clips img {
+  border-radius: 8px;
+  max-height: 240px;
+  object-fit: contain;
+  background: #eef0e9;
+}
+.shop [role="status"] {
+  font-size: 19px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--leaf);
+}

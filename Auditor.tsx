@@ -11,7 +11,7 @@ import {
 import { audit, rowHint, type Bill, type Row } from "./audit";
 import "./auditor.css";
 
-async function post(path: string, body: Blob) {
+export async function post(path: string, body: Blob) {
   const r = await fetch("/api/" + path, {
     method: "POST",
     headers: { "x-asliprice": "1" },
@@ -222,7 +222,7 @@ function numberField(
     </label>
   );
 }
-async function prepare(f: Blob) {
+export async function prepare(f: Blob) {
   if (
     !["image/png", "image/jpeg", "image/webp"].includes(f.type) ||
     !f.size ||

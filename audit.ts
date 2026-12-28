@@ -1,4 +1,5 @@
 export type Row = {
+  unit?: string | null;
   label: string;
   qty: number | null;
   rate: number | null;
@@ -9,6 +10,9 @@ export type Row = {
   checked?: boolean;
 };
 export type Bill = {
+  supplier?: string | null;
+  date?: string | null;
+  payment?: string | null;
   rows: Row[];
   total: number | null;
   discount: number | null;

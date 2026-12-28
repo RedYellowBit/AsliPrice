@@ -1,6 +1,7 @@
 import { z } from "zod";
 const amount = z.number().min(0).max(1e7).nullable();
 const entry = z.object({
+  unit: z.string().max(24).nullish(),
   label: z.string().max(100),
   qty: amount,
   rate: amount,
@@ -9,6 +10,9 @@ const entry = z.object({
   status: z.enum(["clear", "uncertain", "crossed"]),
 });
 const schema = z.object({
+  supplier: z.string().max(120).nullish(),
+  date: z.string().max(40).nullish(),
+  payment: z.string().max(50).nullish(),
   rows: z.array(entry).min(1).max(30),
   total: amount,
   discount: amount,
@@ -92,6 +96,7 @@ export async function readBill(source, interpret, sarvam) {
     bill = schema.parse(
       await interpret(
         prompt +
+          " Also include supplier (selling shop name), date (literal invoice date), payment (explicit paid, unpaid or credit status, never infer from payment method or total), and unit on each row. Use exact source substrings or null." +
           " Preserve Hindi, Telugu and English item names and abbreviations. Use the column headings, adjacent rows and units (kg, pc, pkt) to reconstruct irregular rows. Copy the whole row verbatim including corrections as evidence. ~~ means crossed out. Mark ambiguous columns, overwriting and corrections uncertain. Never list discounts as charges. Discount, Disc, छूट and తగ్గింపు mean reduction. कुल or మొత్తం means total. A single price at the end of an item is amount only, not rate. If a quantity or rate is missing use null. Use the final payable total only.",
         source,
         3200,
@@ -112,6 +117,9 @@ export async function readBill(source, interpret, sarvam) {
   }
   const issues = [];
   const used = new Set();
+  for (const key of ["supplier", "date", "payment"]) {
+    if (bill[key] && !source.includes(bill[key])) bill[key] = null;
+  }
   for (const [i, row] of bill.rows.entries()) {
     const candidates = lines.filter(
       (l) => l.startsWith(row.label + " ") && /\d/.test(l),
@@ -152,6 +160,24 @@ export async function readBill(source, interpret, sarvam) {
       if (row.status === "clear") row.status = "uncertain";
     }
     reconcileRow(row);
+    // A corrected rate or pack count can leak into the product name.
+    // Only trim when the quantity and unit begin a verified numeric tail.
+    if (row.status !== "clear" && row.qty && row.unit) {
+      const i = row.evidence.indexOf(" " + row.qty + " " + row.unit + " ");
+      if (
+        i > 0 &&
+        i < row.label.length &&
+        row.label.startsWith(row.evidence.slice(0, i) + " ") &&
+        !/\d/.test(row.evidence.slice(0, i))
+      )
+        row.label = row.evidence.slice(0, i);
+    }
+    if (row.unit && !row.evidence.includes(row.unit)) row.unit = null;
+    if (
+      row.status === "clear" &&
+      !row.evidence.toLowerCase().includes(row.label.trim().toLowerCase())
+    )
+      row.status = "uncertain";
     if (row.amount === null && row.status === "clear") row.status = "uncertain";
     if (row.status !== "clear") issues.push(i);
   }

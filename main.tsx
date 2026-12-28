@@ -14,6 +14,7 @@ import {
 import { calculate, rupees, valid, type Offer } from "./money";
 import "./style.css";
 import { Auditor } from "./Auditor";
+import { Shop } from "./Shop";
 
 async function request(route: string, body: Blob) {
   const r = await fetch("/api/" + route, {
@@ -631,5 +632,11 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  location.search === "?offers" ? <App /> : <Auditor />,
+  location.search === "?offers" ? (
+    <App />
+  ) : location.search === "?audit" ? (
+    <Auditor />
+  ) : (
+    <Shop />
+  ),
 );

@@ -20,7 +20,7 @@ try {
     sent.push(route.request().postDataBuffer());
     await route.fulfill({ status: 502, body: "offline" });
   });
-  await page.goto("http://127.0.0.1:" + s.address().port);
+  await page.goto("http://127.0.0.1:" + s.address().port + "/?audit");
   const chooser = page.waitForEvent("filechooser");
   await page.getByText("Photograph bill").click();
   const c = await chooser;

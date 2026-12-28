@@ -19,7 +19,7 @@ app.use((req, res, next) => {
   if (!process.argv.includes("--dev"))
     res.set(
       "Content-Security-Policy",
-      "default-src 'self'; media-src 'self' blob:; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
+      "default-src 'self'; media-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'",
     );
   next();
 });
@@ -151,6 +151,22 @@ async function voice(bytes, type, language, action) {
   const { transcript } = await sarvam("/speech-to-text", form);
   if (!transcript?.trim()) throw Error("Empty speech");
   if (action === "ask") return { transcript };
+  if (action === "khata") {
+    const query = await interpret(
+      'Classify one question about the whole shop as {"intent":"today|due|last|unknown","product":""}. today = value of purchases today including credit. due = total still owed to all suppliers. last = most recent purchase date of one product, copy its name only into product. Other dates, specific suppliers, cash paid, sales, balances of goods and ambiguous or combined requests are unknown. Never compute.',
+      transcript,
+      90,
+    );
+    return {
+      transcript,
+      ...z
+        .object({
+          intent: z.enum(["today", "due", "last", "unknown"]),
+          product: z.string().max(100).nullish(),
+        })
+        .parse(query),
+    };
+  }
   const amount = await interpret(
     'Extract the single purchase amount in rupees as {"amount":number}. Use null if unclear or multiple amounts. Do no arithmetic.',
     transcript,
@@ -186,7 +202,7 @@ app.post("/api/:action", async (req, res) => {
   const type = req.get("content-type")?.split(";")[0];
   if (!req.body?.length) return res.status(400).send("Empty upload.");
   if (
-    ["voice", "ask", "draft"].includes(action) &&
+    ["voice", "ask", "draft", "khata"].includes(action) &&
     ["en-IN", "te-IN", "hi-IN"].includes(lang) &&
     ["audio/webm", "audio/wav", "audio/mp4", "audio/ogg"].includes(type) &&
     req.body.length < 1000000

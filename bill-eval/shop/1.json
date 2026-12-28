@@ -1,0 +1,36 @@
+{
+  "ms": 3218,
+  "bill": {
+    "supplier": "Sai Traders",
+    "date": "28-12-2026",
+    "payment": null,
+    "rows": [
+      {
+        "unit": "L",
+        "label": "Oil 3 L #130",
+        "qty": 3,
+        "rate": null,
+        "amount": 360,
+        "evidence": "Oil 3 L #130 120 360",
+        "status": "uncertain"
+      },
+      {
+        "unit": "kg",
+        "label": "Rice",
+        "qty": 2,
+        "rate": 65,
+        "amount": 130,
+        "evidence": "Rice 2 kg 65 130",
+        "status": "clear"
+      }
+    ],
+    "total": 490,
+    "discount": null,
+    "percent": null,
+    "footer": "Total 490",
+    "warning": "Check the total and any discounts against the photo.",
+    "source": "Sai Traders\n28-12-2026\nOil 3 L #130 120 360\nRice 2 kg 65 130\nTotal 490\nCredit\nSYNTHETIC TEST BILL",
+    "route": "Double-check the layout and corrections",
+    "second": "Verify the quantity, unit price, and total."
+  }
+}

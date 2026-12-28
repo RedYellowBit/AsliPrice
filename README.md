@@ -1,8 +1,25 @@
-# AsliPrice · Check a bill
+# AsliPrice · A digital khata for kirana shops
 
 [Open the app](https://asliprice.vercel.app) · [Submission and 87-second demo](SUBMISSION.md) · [Public repository](https://github.com/RedYellowBit/AsliPrice)
 
-Sarvam AI Year-End Hackathon 2026 · Save More Money
+Record supplier bills in one short video. Check uncertain entries and approve each purchase before it reaches your khata. Ask how much you bought today, how much you owe, or when you last bought rice.
+
+## Try the shop workflow
+
+1. Choose English, Telugu or Hindi. Open **Scan bills** and record with the rear camera on supported phones, choose a video, or upload a single photo. Keep one full bill steady for two seconds at a time. Cover personal details first. [Download a synthetic practice video](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/bill-eval/shop/controlled.mp4). Use a separate browser profile to keep practice records out of your books.
+2. Check selected frames. **All frames** lets you change the selection. Video stays in the browser. Only the chosen images are sent for reading, one per review. Compare supplier, date, payment and flagged amounts with **Original bill**. Expand **Check all charges** to correct rows, exclude cancellations, add omissions and check discounts. Confirm only a complete, balanced INR purchase. Skip unresolved bills.
+3. **View khata** shows purchases and unpaid bills. Open a supplier entry for the recorded figures, extracted text, full settlement or removal. To correct a saved bill, remove it and re-enter the original. **Inventory** groups purchases by product name and unit with dated prices and suppliers. It skips missing quantities and common fees. It cannot measure remaining stock, sales or shrinkage.
+4. **Ask by voice** sends microphone audio for transcription and intent classification. The browser calculates from approved entries and sends the answer for translation and speech. A changed digit sequence suppresses playback. Recognition, classification and translations can still be wrong. Check the displayed question and amount. Last purchase uses exact names with a small rice alias list. Today's purchases include purchases on credit and use the invoice date in India.
+
+### Storage and limits
+
+IndexedDB stores approved rows, supplier details, payment state and original extracted text on this browser profile. No account, cloud sync, encrypted vault, raw photo archive or CSV import. Other users of the profile can see these records. Clearing browser data can erase them. Use **Export khata** regularly and keep the original bills. CSV contains one row per charge with discount and total on the first row only. Payment supports fully paid or fully outstanding. Leave partial payments, returns, non-INR bills and ambiguous dates out of this ledger. Numeric dates follow day/month/year or ISO.
+
+Choose a browser-decodable video up to 60 seconds and 200 MB. Two samples per second are compared by edge sharpness and layout similarity. Up to six frames can be read per batch. Similar layouts can merge and camera motion can split a bill. The save guard compares normalized supplier, date, total and item labels with amounts. It may block two identical legitimate purchases or miss differently transcribed duplicates. Review selections and records. No background capture or automatic financial posting.
+
+[Shop workflow evaluation](bill-eval/shop/README.md) · [1080p demo](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4)
+
+## [Single-bill auditor](https://asliprice.vercel.app/?audit)
 
 [Watch in 4:5](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [Footage and audio credits](DEMO.md) · [Ten-bill comparison](bill-eval/comparison/README.md) · [Blind ChatGPT upload pack](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/bill-eval/comparison/ChatGPT-blind.zip)
 
@@ -24,7 +41,7 @@ The calculator uses integer paise, quantities to three decimals and half-up roun
 2. [105B](https://docs.sarvam.ai/api/token-factory/chat-completions) proposes structured charges and source excerpts. The server checks numeric evidence and leaves unsupported fields blank. A digit can still be assigned to the wrong column.
 3. [Prism](https://docs.sarvam.ai/api/token-factory/decisions-api) routes risky layouts to expanded photo review. It cannot waive confirmation.
 4. [Token Factory Gemma 4](https://docs.sarvam.ai/api/token-factory/models) gets a limited ambiguous excerpt for a second review prompt when rows, totals or interpretation need review. Its advice cannot change a number.
-5. [Saaras v4](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) translates spoken questions into English. Local keyword matching answers about the total, discount or difference from the calculation.
+5. [Saaras v4](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) translates spoken questions into English. 105B selects a supported shop question without receiving ledger rows. The separate auditor uses local keyword matching for the total, discount or difference.
 6. [Mayura](https://docs.sarvam.ai/api-reference/text/translate-text) translates the explanation on demand into Hindi or Telugu. Compare translated figures with the original.
 7. [Bulbul v3](https://docs.sarvam.ai/api-reference/text-to-speech/convert) reads the explanation in English, Hindi or Telugu.
 8. [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) produces an editable shopkeeper message. The user decides whether to share it outside AsliPrice.
@@ -59,7 +76,7 @@ Crop personal information before uploading. Sarvam receives image and audio inpu
 
 Use Node.js 26. Run `npm ci`, copy `.env.example` to `.env`, and set `SARVAM_API_KEY` locally. Never expose it through a Vite variable. Run `npm run dev` and open http://127.0.0.1:5173. Microphone permission requires localhost or HTTPS.
 
-- `npm test` runs offline regression checks.
+- `npm test` runs offline regression checks. After building, run `node --env-file=.env bill-eval/shop/mobile.mjs` for the controlled mobile replay. [Evaluation and live test options](bill-eval/shop/README.md).
 - `node --env-file=.env bill-eval/camera.mjs` checks camera selection, compression of a large PNG and retry handling using intercepted uploads in Chrome.
 - `node --env-file=.env bill-eval/scan.mjs` checks tracked files and build assets for the configured key and common secret patterns. This is not a history scan.
 - `node --env-file=.env bill-eval/browser.mjs` exercises a live synthetic upload in Chrome. For local microphone testing provide a short synthetic English discount question at `.local/en-IN.wav`. With APP_URL set, it skips microphone input and tests upload, review, Hindi audio and edits against the deployment.

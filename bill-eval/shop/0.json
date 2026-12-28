@@ -1,0 +1,36 @@
+{
+  "ms": 3515,
+  "bill": {
+    "supplier": "Lakshmi Stores",
+    "date": "28/12/2026",
+    "payment": "Paid",
+    "rows": [
+      {
+        "unit": "kg",
+        "label": "Rice",
+        "qty": 5,
+        "rate": 60,
+        "amount": 300,
+        "evidence": "Rice 5 kg 60 300",
+        "status": "clear"
+      },
+      {
+        "unit": "kg",
+        "label": "Dal",
+        "qty": 2,
+        "rate": 90,
+        "amount": 180,
+        "evidence": "Dal 2 kg 90 180",
+        "status": "clear"
+      }
+    ],
+    "total": 470,
+    "discount": 10,
+    "percent": null,
+    "footer": "Discount 10\nTotal 470",
+    "warning": "Compare the written discount and total with the photo.",
+    "source": "Lakshmi Stores\n28/12/2026\nItem Qty Rate Amount\nRice 5 kg 60 300\nDal 2 kg 90 180\nDiscount 10\nTotal 470\nPaid",
+    "route": "Check each charge",
+    "second": "Verify if the discount is a flat amount or a percentage."
+  }
+}

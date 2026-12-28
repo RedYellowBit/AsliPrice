@@ -28,7 +28,7 @@ try {
     if (r.url().includes("/api/")) console.log(r.status(), r.url());
   });
   await page.goto(
-    process.env.APP_URL || "http://127.0.0.1:" + server.address().port,
+    (process.env.APP_URL || "http://127.0.0.1:" + server.address().port) + "/?audit",
   );
   const snap = async (name) =>
     page.screenshot({ path: ".local/" + name + ".png" });
