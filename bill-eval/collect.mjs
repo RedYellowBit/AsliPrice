@@ -17,25 +17,39 @@ async function call(path, body, type) {
   const data = await r.json();
   return { ...data, ms: Date.now() - start };
 }
+const fresh = process.argv.includes("--fresh");
 try {
   for (const id of Object.keys(
-    JSON.parse(fs.readFileSync("bill-eval/gold.json")),
+    JSON.parse(
+      fs.readFileSync(fresh ? "bill-eval/v2/gold.json" : "bill-eval/gold.json"),
+    ),
   )) {
     try {
+      const key = fresh && !id.startsWith("c") ? "c" + id : id;
+      if (fresh && key !== id)
+        fs.copyFileSync(
+          (id === "kirana" ? "public/" : "bill-eval/v2/") + id + ".png",
+          ".local/" + key + ".png",
+        );
       const data = await call(
         "bill",
         fs.readFileSync(
-          (id.startsWith("c")
-            ? ".local/"
-            : id === "sample"
-              ? "public/"
-              : "bill-eval/") +
-            id +
-            ".png",
+          fresh
+            ? ".local/" + key + ".png"
+            : (id.startsWith("c")
+                ? ".local/"
+                : id === "sample"
+                  ? "public/"
+                  : "bill-eval/") +
+                id +
+                ".png",
         ),
         "image/png",
       );
-      fs.writeFileSync(".local/" + id + ".json", JSON.stringify(data, null, 2));
+      fs.writeFileSync(
+        ".local/" + key + ".json",
+        JSON.stringify(data, null, 2),
+      );
       console.log(
         id,
         data.ms,

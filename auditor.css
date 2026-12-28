@@ -25,11 +25,11 @@ header a {
 }
 .auditor .intro {
   padding: 6vh 0 0;
-  max-width: 440px;
+  max-width: 480px;
   margin: auto;
 }
 .auditor .intro h1 {
-  font-size: clamp(48px, 9vw, 78px);
+  font-size: clamp(40px, 13vw, 66px);
   line-height: 1.01;
 }
 .auditor .intro p {
@@ -145,6 +145,132 @@ header a {
   display: block;
   text-align: center;
   margin: 24px;
+}
+.auditor .desktop,
+.auditor .mobile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.auditor .mobile {
+  display: none;
+}
+@media (pointer: coarse) {
+  .auditor .desktop {
+    display: none;
+  }
+  .auditor .mobile {
+    display: flex;
+  }
+}
+.auditor .progressPhoto {
+  height: 160px;
+  object-fit: contain;
+}
+.auditor aside img {
+  object-fit: contain;
+  max-height: 59vh;
+  cursor: zoom-in;
+}
+.auditor aside details {
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+.auditor mark {
+  background: #ffe0a1;
+  color: #532d09;
+  padding: 8px;
+  display: block;
+  white-space: pre-line;
+}
+.auditor .workspace {
+  padding: 24px 0;
+  font-variant-numeric: tabular-nums;
+}
+.auditor .workspace h1 {
+  font-size: clamp(30px, 3vw, 40px);
+  margin: 10px 0;
+}
+.auditor .workspace .summary,
+.auditor [role="status"],
+.auditor .equation {
+  font-size: 18px;
+}
+.auditor .item {
+  padding: 10px 0;
+  margin: 6px 0;
+}
+.auditor .item.attention {
+  padding: 10px 12px;
+}
+.auditor .item p {
+  margin: 3px 0;
+}
+.auditor .item .name {
+  padding: 5px 0;
+  border: none;
+  border-bottom: 1px solid #bdc9bf;
+  background: transparent;
+}
+.auditor .item .nums {
+  margin: 4px 0;
+}
+.auditor .item .tools {
+  justify-content: space-between;
+}
+.auditor .evidence,
+.auditor .jump {
+  min-height: 34px;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auditor .evidence {
+  color: #365c50;
+  white-space: pre-line;
+}
+.auditor .hintText {
+  display: block;
+  font-size: 14px;
+}
+.auditor .workspace section,
+.auditor aside {
+  min-width: 0;
+}
+.auditor .voice {
+  padding: 12px 0;
+}
+.auditor button:hover {
+  color: #042e1f;
+}
+.auditor .primary:hover {
+  color: white;
+  background: #0a4738;
+}
+@media (min-width: 880px) {
+  .auditor main.workspace {
+    width: min(1100px, 93%);
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    gap: 5%;
+    align-items: start;
+  }
+  .auditor aside {
+    position: sticky;
+    top: 10px;
+    max-height: 96vh;
+    overflow: auto;
+  }
+  .auditor aside summary {
+    font-size: 17px;
+  }
+  .auditor .item .tools button {
+    min-height: 32px;
+  }
 }
 @media (max-width: 380px) {
   .auditor header div {

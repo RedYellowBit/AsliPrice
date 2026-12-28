@@ -1,10 +1,14 @@
 # AsliPrice · Check a bill
 
-[Open the app](https://asliprice.vercel.app) · [Submission and 60-second demo](SUBMISSION.md) · [Public repository](https://github.com/RedYellowBit/AsliPrice)
+[Open the app](https://asliprice.vercel.app) · [Submission and 87-second demo](SUBMISSION.md) · [Public repository](https://github.com/RedYellowBit/AsliPrice)
 
 Sarvam AI Year-End Hackathon 2026 · Save More Money
 
-Upload one redacted JPG or PNG under 4 MB. Compare the extracted rows with the photo. Correct unclear prices, exclude cancelled lines and add omitted charges or taxes. Confirm only when the list matches. The [synthetic grocery bill](public/sample.png) shows ₹245 in charges and a ₹10 discount. Its printed ₹245 total is ₹10 above the calculated ₹235. [Watch the 60-second demo](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4).
+Photograph a redacted bill or choose one JPG, PNG or WebP up to 20 MB. Large images are resized locally before the 4 MB API upload. Compare each row with the original. Tap **On bill** to see its extracted text next to the photo. Correct uncertain prices, exclude cancelled lines and add omitted charges or taxes. Confirm only when the list matches.
+
+Try the [synthetic kirana bill](public/kirana.png). The soap rate changes from ₹20 to ₹25. Three soaps cost ₹75. The four charges add up to ₹360, but the written ₹10 discount brings the expected total to ₹350. [Watch the 1080p demo](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4).
+
+The [fresh six-bill evaluation](bill-eval/v2/README.md) records 55/59 expected numeric line fields and five exact charge lists. Four bills required review. The two printed photos and four synthetic images do not establish performance on physical Indian handwriting.
 
 ## What the auditor checks
 
@@ -52,6 +56,7 @@ Crop personal information before uploading. Sarvam receives image and audio inpu
 Use Node.js 26. Run `npm ci`, copy `.env.example` to `.env`, and set `SARVAM_API_KEY` locally. Never expose it through a Vite variable. Run `npm run dev` and open http://127.0.0.1:5173. Microphone permission requires localhost or HTTPS.
 
 - `npm test` runs offline regression checks.
+- `node --env-file=.env bill-eval/camera.mjs` checks camera selection, compression of a large PNG and retry handling using intercepted uploads in Chrome.
 - `node --env-file=.env bill-eval/scan.mjs` checks tracked files and build assets for the configured key and common secret patterns. This is not a history scan.
 - `node --env-file=.env bill-eval/browser.mjs` exercises a live synthetic upload in Chrome. For local microphone testing provide a short synthetic English discount question at `.local/en-IN.wav`. With APP_URL set, it skips microphone input and tests upload, review, Hindi audio and edits against the deployment.
 - `npm run build` type-checks and bundles the client. `npm start` serves it with the API.

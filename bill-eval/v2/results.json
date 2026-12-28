@@ -1,0 +1,251 @@
+[
+  {
+    "id": "c12",
+    "ms": 3300,
+    "rows": [
+      [
+        null,
+        null,
+        3.25
+      ],
+      [
+        null,
+        null,
+        14.95
+      ],
+      [
+        null,
+        null,
+        5.95
+      ],
+      [
+        null,
+        null,
+        9.95
+      ],
+      [
+        null,
+        null,
+        15.95
+      ],
+      [
+        null,
+        null,
+        5.46
+      ],
+      [
+        null,
+        null,
+        9.01
+      ]
+    ],
+    "total": null,
+    "discount": null,
+    "percent": null,
+    "matchedFields": 7,
+    "fields": 7,
+    "amountsExact": true,
+    "totalExact": false,
+    "delta": null,
+    "line": null,
+    "correct": null,
+    "expected": 8,
+    "windows": 7,
+    "sarvam": 8
+  },
+  {
+    "id": "c15",
+    "ms": 3070,
+    "rows": [
+      [
+        null,
+        null,
+        27.98
+      ],
+      [
+        1,
+        null,
+        0
+      ],
+      [
+        1,
+        null,
+        3.99
+      ],
+      [
+        1,
+        null,
+        3.99
+      ],
+      [
+        1,
+        null,
+        1.99
+      ],
+      [
+        2,
+        null,
+        0
+      ],
+      [
+        null,
+        null,
+        3.37
+      ]
+    ],
+    "total": 41.32,
+    "discount": null,
+    "percent": null,
+    "matchedFields": 12,
+    "fields": 13,
+    "amountsExact": true,
+    "totalExact": true,
+    "delta": null,
+    "line": null,
+    "correct": null,
+    "expected": 8,
+    "windows": 6,
+    "sarvam": 8
+  },
+  {
+    "id": "kirana",
+    "ms": 3216,
+    "rows": [
+      [
+        2,
+        65,
+        130
+      ],
+      [
+        1,
+        95,
+        95
+      ],
+      [
+        3,
+        null,
+        75
+      ],
+      [
+        2,
+        30,
+        60
+      ]
+    ],
+    "total": 360,
+    "discount": 10,
+    "percent": null,
+    "matchedFields": 11,
+    "fields": 12,
+    "amountsExact": true,
+    "totalExact": true,
+    "delta": null,
+    "line": null,
+    "correct": null,
+    "expected": 5,
+    "windows": 2,
+    "sarvam": 5
+  },
+  {
+    "id": "market",
+    "ms": 2849,
+    "rows": [
+      [
+        1.5,
+        40,
+        60
+      ],
+      [
+        3,
+        22,
+        66
+      ],
+      [
+        2,
+        null,
+        35
+      ]
+    ],
+    "total": 196,
+    "discount": null,
+    "percent": null,
+    "matchedFields": 7,
+    "fields": 9,
+    "amountsExact": false,
+    "totalExact": true,
+    "delta": null,
+    "line": null,
+    "correct": null,
+    "expected": 4,
+    "windows": 0,
+    "sarvam": 4
+  },
+  {
+    "id": "repair",
+    "ms": 2539,
+    "rows": [
+      [
+        2,
+        320,
+        640
+      ],
+      [
+        3,
+        70,
+        240
+      ],
+      [
+        1,
+        150,
+        150
+      ]
+    ],
+    "total": 1030,
+    "discount": null,
+    "percent": null,
+    "matchedFields": 9,
+    "fields": 9,
+    "amountsExact": true,
+    "totalExact": true,
+    "delta": 0,
+    "line": 1,
+    "correct": true,
+    "expected": 4,
+    "windows": 1,
+    "sarvam": 4
+  },
+  {
+    "id": "provisions",
+    "ms": 2465,
+    "rows": [
+      [
+        2,
+        75,
+        150
+      ],
+      [
+        1,
+        90,
+        90
+      ],
+      [
+        4,
+        15,
+        60
+      ]
+    ],
+    "total": 295,
+    "discount": 15,
+    "percent": 5,
+    "matchedFields": 9,
+    "fields": 9,
+    "amountsExact": true,
+    "totalExact": true,
+    "delta": 1000,
+    "line": -1,
+    "correct": true,
+    "expected": 4,
+    "windows": 0,
+    "sarvam": 4
+  }
+]

@@ -6,8 +6,9 @@ import {
   Volume2,
   ArrowRight,
   LoaderCircle,
+  Camera,
 } from "lucide-react";
-import { audit, type Bill, type Row } from "./audit";
+import { audit, rowHint, type Bill, type Row } from "./audit";
 import "./auditor.css";
 
 async function post(path: string, body: Blob) {
@@ -221,6 +222,35 @@ function numberField(
     </label>
   );
 }
+async function prepare(f: Blob) {
+  if (
+    !["image/png", "image/jpeg", "image/webp"].includes(f.type) ||
+    !f.size ||
+    f.size > 20 * 1024 * 1024
+  )
+    throw Error("Choose a JPG, PNG or WebP up to 20 MB.");
+  const bitmap = await createImageBitmap(f);
+  try {
+    const scale = Math.min(1, 3000 / Math.max(bitmap.width, bitmap.height));
+    if (scale === 1 && f.size <= 4194304 && f.type !== "image/webp") return f;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    for (const quality of [0.92, 0.78, 0.6]) {
+      const photo = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/jpeg", quality),
+      );
+      if (photo && photo.size <= 4194304) return photo;
+    }
+    throw Error("Crop the photo to just the bill and retry.");
+  } finally {
+    bitmap.close();
+  }
+}
 export function Auditor() {
   const [bill, change] = useState<Bill>(),
     [photo, preview] = useState(""),
@@ -230,6 +260,28 @@ export function Auditor() {
     [result, finish] = useState<ReturnType<typeof audit>>(),
     [currency, choose] = useState("₹");
   const file = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  const [focus, highlight] = useState("");
+  const [retry, keep] = useState<Blob>();
+  const source = useRef<HTMLDetailsElement>(null);
+  const jump = (evidence: string) => {
+    highlight(evidence);
+    if (source.current) source.current.open = true;
+    requestAnimationFrame(() =>
+      source.current
+        ?.querySelector("mark")
+        ?.scrollIntoView({ block: "nearest", behavior: "smooth" }),
+    );
+  };
+  function evidence(text: string) {
+    return (
+      text && (
+        <button type="button" className="evidence" onClick={() => jump(text)}>
+          On bill · {text}
+        </button>
+      )
+    );
+  }
   useEffect(
     () => () => {
       if (photo) URL.revokeObjectURL(photo);
@@ -247,21 +299,27 @@ export function Auditor() {
   async function upload(f?: Blob) {
     set(true);
     fail("");
+    keep(undefined);
     try {
       if (!f) {
-        const r = await fetch("/sample.png");
+        const r = await fetch("/kirana.png");
         if (!r.ok) throw Error("Example unavailable.");
         f = await r.blob();
       }
-      if (f.size > 4194304 || !["image/jpeg", "image/png"].includes(f.type))
-        throw Error("Choose a JPG or PNG up to 4 MB.");
+      f = await prepare(f);
+      keep(f);
       preview(URL.createObjectURL(f));
       const data: Bill = await post("bill", f);
       choose(data.source.includes("$") ? "$" : "₹");
       change(data);
+      keep(undefined);
       window.scrollTo(0, 0);
     } catch (e) {
-      fail((e as Error).message);
+      fail(
+        (e as Error).name === "InvalidStateError"
+          ? "Could not open the photo. Try another JPG or PNG."
+          : (e as Error).message,
+      );
     } finally {
       set(false);
     }
@@ -279,19 +337,36 @@ export function Auditor() {
   const money = (n: number) =>
     currency + (n / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 });
   const total = result
-    ? "Listed charges less discount come to " +
+    ? (result.discount
+        ? "After the discount, charges come to "
+        : "Charges add up to ") +
       money(result.due) +
       ". The bill shows " +
       money(result.due + result.difference) +
       "."
     : "";
+  const mismatch = result?.lines.findIndex((r) => !!r.difference) ?? -1;
   const summary = result
     ? total +
       (result.difference
-        ? " Check the " + money(Math.abs(result.difference)) + " difference."
-        : result.flag
-          ? " Check the highlighted calculations."
-          : " The totals match.")
+        ? " The written total is " +
+          money(Math.abs(result.difference)) +
+          (result.difference > 0 ? " higher." : " lower.")
+        : mismatch >= 0
+          ? " On line " +
+            (mismatch + 1) +
+            ", quantity times rate gives " +
+            money(result.lines[mismatch].expected!) +
+            ". The written charge is " +
+            money(Math.round(result.lines[mismatch].amount! * 100)) +
+            "."
+          : result.flag
+            ? " The percentage gives a discount of " +
+              money(result.expectedDiscount!) +
+              ". The written discount is " +
+              money(result.discount) +
+              "."
+            : " The totals match.")
     : "";
   return (
     <div className="auditor">
@@ -302,7 +377,7 @@ export function Auditor() {
         </div>
         <a href="?offers">Compare offers</a>
       </header>
-      <main>
+      <main className={bill ? "workspace" : ""}>
         {!bill ? (
           <section className="intro">
             <h1>
@@ -311,14 +386,27 @@ export function Auditor() {
               add up?
             </h1>
             <p>
-              Check quantities, prices and discounts on a shop receipt or
-              handwritten bill.
+              Check each charge and discount on a handwritten bill or shop
+              receipt.
             </p>
+            <input
+              ref={camera}
+              hidden
+              type="file"
+              capture="environment"
+              accept="image/*"
+              aria-label="Camera photo"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) upload(f);
+                e.target.value = "";
+              }}
+            />
             <input
               ref={file}
               hidden
               type="file"
-              accept="image/jpeg,image/png"
+              accept="image/jpeg,image/png,image/webp"
               aria-label="Bill photo"
               onChange={(e) => {
                 const f = e.target.files?.[0];
@@ -328,8 +416,12 @@ export function Auditor() {
             />
             <button
               disabled={busy}
-              className="primary"
-              onClick={() => file.current?.click()}
+              className="primary uploadBill"
+              onClick={() =>
+                matchMedia("(pointer:coarse)").matches
+                  ? camera.current?.click()
+                  : file.current?.click()
+              }
             >
               {busy ? (
                 <>
@@ -338,14 +430,37 @@ export function Auditor() {
                 </>
               ) : (
                 <>
-                  <ImagePlus />
-                  Upload a bill
+                  <span className="desktop">
+                    <ImagePlus /> Upload a bill
+                  </span>
+                  <span className="mobile">
+                    <Camera /> Photograph bill
+                  </span>
                 </>
               )}
             </button>
-            <small>One JPG or PNG · Up to 4 MB</small>
+            <button
+              className="mobile sample"
+              disabled={busy}
+              onClick={() => file.current?.click()}
+            >
+              Choose from photos
+            </button>
+            <small>One JPG, PNG or WebP · Up to 20 MB</small>
+            {busy && photo && (
+              <img
+                className="progressPhoto"
+                src={photo}
+                alt="Bill being read"
+              />
+            )}
+            {!busy && retry && (
+              <button className="sample" onClick={() => upload(retry)}>
+                Retry this photo
+              </button>
+            )}
             <button disabled={busy} className="sample" onClick={() => upload()}>
-              Try a synthetic grocery bill <ArrowRight size={16} />
+              Try a synthetic kirana bill <ArrowRight size={16} />
             </button>
             <p className="privacy">
               Cover personal details first. Sarvam processes your photo and any
@@ -353,215 +468,256 @@ export function Auditor() {
             </p>
           </section>
         ) : (
-          <>
-            <h1>
-              {!result
-                ? "Verify charges"
-                : result.flag
-                  ? "Check the difference"
-                  : "The totals match"}
-            </h1>
-            {result && (
-              <>
-                <p className={result.flag ? "attention" : "summary"}>
-                  {summary}
-                </p>
-                {result.lines.map((r, i) => (
-                  <div
-                    key={i}
-                    className={r.difference ? "attention item" : "item"}
-                  >
-                    <strong>
-                      {r.label} · {money(Math.round(r.amount! * 100))}
-                    </strong>
-                    <p>
-                      {r.expected === null
-                        ? "Quantity × rate unchecked"
-                        : r.qty +
-                          " × " +
-                          currency +
-                          r.rate +
-                          " = " +
-                          money(r.expected)}
-                    </p>
-                    {r.evidence && <small>Read from bill · {r.evidence}</small>}
-                  </div>
-                ))}
-                <p>
-                  Charges {money(result.sum)} − discount{" "}
-                  {money(result.discount)} ={" "}
-                  <strong>{money(result.due)}</strong>
-                </p>
-                {result.expectedDiscount !== null && (
+          <div className="split">
+            <aside>
+              <details
+                ref={source}
+                open={
+                  !!focus ||
+                  bill.route !== "Check each charge" ||
+                  matchMedia("(min-width: 880px)").matches
+                }
+              >
+                <summary>Original bill</summary>
+                <a href={photo} target="_blank" rel="noreferrer">
+                  <img src={photo} alt="Original bill. Tap to enlarge." />
+                </a>
+                {focus && <mark>{focus}</mark>}
+                <details>
+                  <summary>Extracted text</summary>
+                  <pre>{bill.source}</pre>
+                </details>
+              </details>
+            </aside>
+            <section>
+              <h1>
+                {!result
+                  ? "Verify charges"
+                  : result.flag
+                    ? "Arithmetic mismatch"
+                    : "The totals match"}
+              </h1>
+              {result && (
+                <>
                   <p
-                    className={
-                      result.expectedDiscount !== result.discount
-                        ? "attention"
-                        : ""
-                    }
+                    className={result.flag ? "attention" : "summary"}
+                    role="status"
                   >
-                    {bill.percent}% of charges ={" "}
-                    {money(result.expectedDiscount)}
+                    {summary}
                   </p>
-                )}
-                <small>{bill.footer}</small>
-                <p>
-                  Check for rounding, missed items or included tax before asking
-                  the shop.
-                </p>
-                <button
-                  className="sample"
-                  onClick={() => {
-                    finish(undefined);
-                    confirm(false);
-                  }}
-                >
-                  Edit charges
-                </button>
-                <Voice
-                  summary={summary}
-                  discount={
-                    "The discount used is " + money(result.discount) + "."
-                  }
-                  total={total}
-                />
-              </>
-            )}
-            <details open={!result && bill.route !== "Check each charge"}>
-              <summary>Original photo &amp; extracted text</summary>
-              <a href={photo} target="_blank" rel="noreferrer">
-                <img src={photo} alt="Original bill. Tap to enlarge." />
-              </a>
-              <pre>{bill.source}</pre>
-            </details>
-            {!result && (
-              <>
-                <h3>{bill.route}</h3>
-                <p>
-                  Match every row to the photo. Leave absent quantities and
-                  rates blank. Exclude crossed-out charges.
-                </p>
-                {bill.warning && <p className="attention">{bill.warning}</p>}
-                {bill.second && <p>Second reading · {bill.second}</p>}
-                {bill.rows.map((r, i) => (
-                  <section
-                    key={i}
-                    className={
-                      "item " +
-                      (r.status !== "clear" && !r.exclude && !r.checked
-                        ? "attention"
-                        : "")
-                    }
-                  >
-                    <input
-                      aria-label={"Item " + (i + 1)}
-                      className="name"
-                      value={r.label}
-                      onChange={(e) => row(i, { label: e.target.value })}
-                    />
-                    <small>{r.evidence || "Check against the photo"}</small>
-                    {!r.exclude && (
-                      <div className="nums">
-                        {(["qty", "rate", "amount"] as const).map((k, j) => (
-                          <div key={k}>
-                            {numberField(
-                              ["Qty", "Rate", "Charge"][j],
-                              r[k],
-                              (v) => row(i, { [k]: v, checked: false }),
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                    <div className="tools">
-                      {r.status !== "clear" && !r.exclude && (
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={!!r.checked}
-                            onChange={(e) =>
-                              row(i, { checked: e.target.checked })
-                            }
-                          />
-                          {r.status === "crossed"
-                            ? "Keep crossed row"
-                            : "Verified row"}
-                        </label>
+                  {result.flag && (
+                    <p>
+                      Based on the figures you confirmed. Check for rounding,
+                      missed items or included tax before asking the shop.
+                    </p>
+                  )}
+                  <p className="equation">
+                    Charges {money(result.sum)} − discount{" "}
+                    {money(result.discount)} ={" "}
+                    <strong>{money(result.due)}</strong>
+                  </p>
+                  {evidence(bill.footer)}
+                  {result.lines.map((r, i) => (
+                    <div
+                      key={i}
+                      className={r.difference ? "attention item" : "item"}
+                    >
+                      <strong>
+                        {r.label} · {money(Math.round(r.amount! * 100))}
+                      </strong>
+                      <p>
+                        {r.expected === null
+                          ? "Quantity × rate unchecked"
+                          : r.qty +
+                            " × " +
+                            currency +
+                            r.rate +
+                            " = " +
+                            money(r.expected)}
+                      </p>
+                      {!!r.difference && (
+                        <strong>
+                          Line differs by {money(Math.abs(r.difference))}
+                        </strong>
                       )}
-                      <button
-                        onClick={() =>
-                          row(i, { exclude: !r.exclude, checked: false })
-                        }
-                      >
-                        {r.exclude ? "Restore" : "Exclude"}
-                      </button>
+                      {evidence(r.evidence)}
                     </div>
-                  </section>
-                ))}
-                <button
-                  className="sample"
-                  onClick={() =>
-                    edit({
-                      rows: [
-                        ...bill.rows,
-                        {
-                          label: "New charge",
-                          qty: null,
-                          rate: null,
-                          amount: null,
-                          status: "clear",
-                          evidence: "",
-                        },
-                      ],
-                    })
-                  }
-                >
-                  + Add charge or tax
-                </button>
-                <label>
-                  Currency{" "}
-                  <select
-                    value={currency}
-                    onChange={(e) => {
-                      choose(e.target.value);
+                  ))}
+                  {result.expectedDiscount !== null && (
+                    <p
+                      className={
+                        result.expectedDiscount !== result.discount
+                          ? "attention"
+                          : ""
+                      }
+                    >
+                      {bill.percent}% of charges ={" "}
+                      {money(result.expectedDiscount)}
+                    </p>
+                  )}
+                  <button
+                    className="sample"
+                    onClick={() => {
+                      finish(undefined);
                       confirm(false);
                     }}
                   >
-                    <option>₹</option>
-                    <option>$</option>
-                  </select>
-                </label>
-                <p>Use a bill-wide discount only. Leave both blank if none.</p>
-                <small>{bill.footer}</small>
-                <div className="nums">
-                  {numberField("Discount " + currency, bill.discount, (v) =>
-                    edit({ discount: v }),
+                    Edit charges
+                  </button>
+                  <Voice
+                    summary={summary}
+                    discount={
+                      "The discount used is " + money(result.discount) + "."
+                    }
+                    total={total}
+                  />
+                </>
+              )}
+              {!result && (
+                <>
+                  <p>{bill.route}. Exclude cancelled items.</p>
+                  {bill.rows.some((r) => rowHint(r)) && (
+                    <button
+                      className="jump"
+                      onClick={() =>
+                        document
+                          .querySelector(".item.attention")
+                          ?.scrollIntoView({
+                            block: "center",
+                            behavior: "smooth",
+                          })
+                      }
+                    >
+                      Review flagged charges ↓
+                    </button>
                   )}
-                  {numberField("Discount %", bill.percent, (v) =>
-                    edit({ percent: v }),
+                  {bill.warning && <p className="attention">{bill.warning}</p>}
+                  {bill.second && <p>Second reading · {bill.second}</p>}
+                  {bill.rows.map((r, i) => (
+                    <section
+                      key={i}
+                      className={"item " + (rowHint(r) ? "attention" : "")}
+                    >
+                      <input
+                        aria-label={"Item " + (i + 1)}
+                        className="name"
+                        value={r.label}
+                        onChange={(e) => row(i, { label: e.target.value })}
+                      />
+                      {evidence(r.evidence)}
+                      {rowHint(r) && (
+                        <strong className="hintText">{rowHint(r)}</strong>
+                      )}
+                      {!r.exclude && (
+                        <div className="nums">
+                          {(["qty", "rate", "amount"] as const).map((k, j) => (
+                            <div key={k}>
+                              {numberField(
+                                ["Qty", "Rate", "Charge"][j],
+                                r[k],
+                                (v) => row(i, { [k]: v, checked: false }),
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <div className="tools">
+                        {r.status !== "clear" && !r.exclude && (
+                          <label>
+                            <input
+                              type="checkbox"
+                              checked={!!r.checked}
+                              onChange={(e) =>
+                                row(i, { checked: e.target.checked })
+                              }
+                            />
+                            {r.status === "crossed"
+                              ? "Keep crossed row"
+                              : "Verified row"}
+                          </label>
+                        )}
+                        <button
+                          onClick={() =>
+                            row(i, { exclude: !r.exclude, checked: false })
+                          }
+                        >
+                          {r.exclude ? "Restore" : "Exclude"}
+                        </button>
+                      </div>
+                    </section>
+                  ))}
+                  <button
+                    className="sample"
+                    onClick={() =>
+                      edit({
+                        rows: [
+                          ...bill.rows,
+                          {
+                            label: "New charge",
+                            qty: null,
+                            rate: null,
+                            amount: null,
+                            status: "clear",
+                            evidence: "",
+                          },
+                        ],
+                      })
+                    }
+                  >
+                    + Add charge or tax
+                  </button>
+                  <label>
+                    Currency{" "}
+                    <select
+                      value={currency}
+                      onChange={(e) => {
+                        choose(e.target.value);
+                        confirm(false);
+                      }}
+                    >
+                      <option>₹</option>
+                      <option>$</option>
+                    </select>
+                  </label>
+                  <p>
+                    Use a bill-wide discount only. Leave both blank if none.
+                  </p>
+                  {evidence(bill.footer)}
+                  {bill.total === null && (
+                    <p className="attention">
+                      Final total unclear. Enter it from the bill.
+                    </p>
                   )}
-                  {numberField("Bill total", bill.total, (v) =>
-                    edit({ total: v }),
-                  )}
-                </div>
-                <label className="confirm">
-                  <input
-                    type="checkbox"
-                    checked={confirmed}
-                    onChange={(e) => {
-                      fail("");
-                      confirm(e.target.checked);
-                    }}
-                  />{" "}
-                  I checked all charges, exclusions, discounts and the total
-                  against the photo.
-                </label>
-                <button className="primary" onClick={check}>
-                  Check the maths <ArrowRight size={18} />
-                </button>
-              </>
-            )}
-          </>
+                  <div className="nums">
+                    {numberField("Discount " + currency, bill.discount, (v) =>
+                      edit({ discount: v }),
+                    )}
+                    {numberField("Discount %", bill.percent, (v) =>
+                      edit({ percent: v }),
+                    )}
+                    {numberField("Bill total", bill.total, (v) =>
+                      edit({ total: v }),
+                    )}
+                  </div>
+                  <label className="confirm">
+                    <input
+                      type="checkbox"
+                      checked={confirmed}
+                      onChange={(e) => {
+                        fail("");
+                        confirm(e.target.checked);
+                      }}
+                    />{" "}
+                    I checked all charges, exclusions, discounts and the total
+                    against the photo.
+                  </label>
+                  <button className="primary" onClick={check}>
+                    Check the maths <ArrowRight size={18} />
+                  </button>
+                </>
+              )}
+            </section>
+          </div>
         )}
         {error && (
           <p className="attention" role="alert">

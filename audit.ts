@@ -37,6 +37,29 @@ function multiply(n: number, m: number, scale: number) {
     throw Error("Amount too large.");
   return Math.floor((product + scale / 2) / scale);
 }
+export function lineTotal(r: Row) {
+  const qty = r.qty === null ? null : units(r.qty, 1000);
+  const rate = r.rate === null ? null : units(r.rate);
+  return qty === null || rate === null ? null : multiply(qty, rate, 1000);
+}
+export function rowHint(r: Row) {
+  if (r.exclude) return "";
+  if (r.amount === null) return "Unreadable charge · enter the written amount";
+  try {
+    const expected = lineTotal(r);
+    if (expected !== null && expected !== units(r.amount))
+      return (
+        "Possible mismatch · " + r.qty + " × " + r.rate + " = " + expected / 100
+      );
+  } catch {
+    return "Check the number format";
+  }
+  if (r.status === "crossed" && !r.checked)
+    return "Possibly cancelled · exclude or confirm";
+  if (r.status === "uncertain" && !r.checked)
+    return "Unclear entry · compare with the photo";
+  return "";
+}
 export function audit(b: Bill) {
   const rows = b.rows.filter((r) => !r.exclude);
   if (!rows.length || b.total === null)
@@ -49,10 +72,7 @@ export function audit(b: Bill) {
       throw Error("Fill in each charge or exclude the row.");
     const amount = units(r.amount);
     sum += amount;
-    const qty = r.qty === null ? null : units(r.qty, 1000);
-    const rate = r.rate === null ? null : units(r.rate);
-    const expected =
-      qty === null || rate === null ? null : multiply(qty, rate, 1000);
+    const expected = lineTotal(r);
     return {
       ...r,
       expected,

@@ -46,7 +46,11 @@ try {
     page.getByRole("button", { name, exact: true }).click();
   await widths();
   await snap("start");
-  await page.locator("input[type=file]").setInputFiles("public/sample.png");
+  assert.equal(
+    await page.getByLabel("Camera photo").getAttribute("capture"),
+    "environment",
+  );
+  await page.getByLabel("Bill photo").setInputFiles("public/kirana.png");
   await snap("reading");
   await page.locator(".confirm").waitFor({ timeout: 92000 });
   await widths();
@@ -63,6 +67,10 @@ try {
   await snap("review");
   await click("Check the maths");
   await page.getByRole("alert").waitFor();
+  const soap = page.locator(".item").filter({ hasText: /Soap/i }).first();
+  await soap.locator(".evidence").click();
+  await page.locator("mark").waitFor();
+  await soap.getByLabel("Rate").fill("25");
   for (const c of await page.locator(".item input[type=checkbox]").all())
     await c.check();
   await page.locator(".confirm input").check();
@@ -72,7 +80,7 @@ try {
   await widths();
   await page.evaluate(() => window.scrollTo(0, 0));
   await snap("result");
-  assert.match(await page.innerText("main"), /₹235.*₹245.*₹10/);
+  assert.match(await page.innerText("main"), /₹350.*₹360.*₹10/);
   await page.getByLabel("Explanation language").selectOption("hi-IN");
   await click("Listen");
   await page.waitForFunction(
@@ -104,7 +112,7 @@ try {
     }
   }
   await click("Edit charges");
-  await page.getByLabel("Bill total").fill("235");
+  await page.getByLabel("Bill total").fill("350");
   await page.locator(".confirm input").check();
   await click("Check the maths");
   await page.getByRole("heading", { name: "The totals match" }).waitFor();

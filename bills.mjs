@@ -18,6 +18,20 @@ const schema = z.object({
 });
 const prompt =
   'Read one receipt as {"rows":[{"label":"item","qty":number,"rate":number,"amount":number,"evidence":"literal row copied from source","status":"clear|uncertain|crossed"}],"total":number,"discount":number,"percent":number,"footer":"literal discount and final total lines","warning":""}. Preserve duplicates, order and cancellations. Include each charge including added taxes and fees as separate rows. Skip subtotals, payments, suggestions, inclusive taxes and intermediate totals. Use only explicit numbers. Never compute, infer unit prices or default quantities. Missing numbers null. Discount is positive flat bill reduction, percent only bill discount percentage. Mark unclear digits and overwritten rows uncertain. Describe unsupported adjustments, non-bills, missing rows, ambiguous corrections or multiple totals in warning. No markdown.';
+export function layout(s) {
+  return s
+    .replace(/[०-९౦-౯]/g, (c) =>
+      String(c.charCodeAt(0) - (c < "౦" ? 0x966 : 0xc66)),
+    )
+    .replace(/<(s|del|strike)\b[^>]*>([\s\S]*?)<\/\1>/gi, " ~~$2~~ ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (r) => "\n" + compact(r) + "\n")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .split("\n")
+    .map(compact)
+    .filter(Boolean)
+    .join("\n");
+}
 function compact(s) {
   return s
     .replace(/<[^>]*>/g, " ")
@@ -25,7 +39,11 @@ function compact(s) {
     .trim();
 }
 export function grounded(value, excerpt, source) {
-  if (value === null || !excerpt || !compact(source).includes(compact(excerpt)))
+  if (
+    value === null ||
+    !excerpt ||
+    !(" " + compact(source) + " ").includes(" " + compact(excerpt) + " ")
+  )
     return null;
   const numbers = (text) =>
     (
@@ -37,19 +55,14 @@ export function grounded(value, excerpt, source) {
 }
 export async function readBill(source, interpret, sarvam) {
   // Keep table cells on the same line even when the parser pretty-prints HTML.
-  source = source
-    .replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (r) => "\n" + compact(r) + "\n")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .split("\n")
-    .map(compact)
-    .filter(Boolean)
-    .join("\n");
+  source = layout(source);
+  const lines = source.split("\n");
   let bill;
   try {
     bill = schema.parse(
       await interpret(
         prompt +
-          " Never list discount as a charge. A single price at the end of an item is amount only, not rate.",
+          " Preserve Hindi, Telugu and English item names and abbreviations. Use the column headings, adjacent rows and units (kg, pc, pkt) to reconstruct irregular rows. Copy the whole row verbatim including corrections as evidence. ~~ means crossed out. Mark ambiguous columns, overwriting and corrections uncertain. Never list discounts as charges. Discount, Disc, छूट and తగ్గింపు mean reduction. कुल or మొత్తం means total. A single price at the end of an item is amount only, not rate. If a quantity or rate is missing use null. Use the final payable total only.",
         source,
         3200,
       ),
@@ -68,19 +81,39 @@ export async function readBill(source, interpret, sarvam) {
     };
   }
   const issues = [];
+  const used = new Set();
   for (const [i, row] of bill.rows.entries()) {
+    const candidates = lines.filter(
+      (l) => l.startsWith(row.label + " ") && /\d/.test(l),
+    );
+    if (!lines.includes(row.evidence) && candidates.length === 1) {
+      row.evidence = candidates[0];
+      if (row.status === "clear") row.status = "uncertain";
+    }
+    const index = lines.findIndex((l, n) => !used.has(n) && l === row.evidence);
+    if (index !== -1) used.add(index);
+    else if (row.status === "clear") row.status = "uncertain";
     for (const k of ["qty", "rate", "amount"]) {
       const value = grounded(row[k], row.evidence, source);
       if (value !== row[k] && row.status === "clear") row.status = "uncertain";
       row[k] = value;
     }
     if (!compact(source).includes(compact(row.evidence))) row.evidence = "";
+    const name = row.evidence.match(/^([^\d₹$]+?)\s+\d/)?.[1];
+    if (name && /^(item|product|unknown)?$/i.test(row.label)) row.label = name;
     if (
-      (row.evidence.match(/\d+(?:\.\d+)?/g) || []).length > 3 &&
-      row.status === "clear"
+      ((row.evidence.match(/\d+(?:\.\d+)?/g) || []).length > 3 ||
+        /~~|→|->|[?]|cancelled/i.test(row.evidence)) &&
+      row.status !== "crossed"
     ) {
       row.status = "uncertain";
       row.rate = null;
+      // An intermediate price may be an overwritten rate, not the extended amount.
+      if (
+        row.amount !==
+        Number(row.evidence.match(/(?:^|\s)(\d+(?:\.\d+)?)$/)?.[1])
+      )
+        row.amount = null;
     }
     // A single printed price cannot support both unit rate and extended amount.
     if (
@@ -91,8 +124,14 @@ export async function readBill(source, interpret, sarvam) {
       ).length < 2
     )
       row.rate = null;
-    if (row.amount === null && row.evidence.match(/[$₹]\s*\d+\.\d{2}$/))
+    if (
+      row.amount === null &&
+      index !== -1 &&
+      row.evidence.match(/[$₹]\s*\d+\.\d{2}$/)
+    ) {
       row.amount = Number(row.evidence.match(/\d+\.\d{2}$/)[0]);
+      if (row.status === "clear") row.status = "uncertain";
+    }
     if (row.amount === null && row.status === "clear") row.status = "uncertain";
     if (row.status !== "clear") issues.push(i);
   }
@@ -103,21 +142,27 @@ export async function readBill(source, interpret, sarvam) {
     bill[k] = v;
   }
   if (!compact(source).includes(compact(bill.footer))) bill.footer = "";
-  const lines = source.split("\n");
   const totals = lines.filter((l) =>
-    /^(?:(?:grand |net )?total|am(?:oun)?t due)\s*[: ]*\s*(?:rs\.?|[$₹])?\s*\d+(?:\.\d{1,2})?$/i.test(
+    /^(?:(?:grand |net )?total|am(?:oun)?t due|balance due|कुल|మొత్తం)\s*[: ]*\s*(?:rs\.?|[$₹])?\s*\d+(?:\.\d{1,2})?$/i.test(
       l,
     ),
   );
   if (totals.length === 1) {
-    bill.total = Number(totals[0].match(/[\d.]+$/)[0]);
+    bill.total = Number(totals[0].match(/\d+(?:\.\d+)?$/)[0]);
     bill.footer = totals[0];
   }
-  const discounts = lines.filter((l) => /^discount\b/i.test(l));
+  if (totals.length > 1) {
+    bill.total = null;
+    bill.footer = totals.join("\n");
+    bill.warning = "Several totals appear. Enter the final amount due.";
+  }
+  const discounts = lines.filter((l) =>
+    /^(?:discount|disc\.?|छूट|తగ్గింపు)(?:\s|:)/i.test(l),
+  );
   const d =
     discounts.length === 1 &&
     discounts[0].match(
-      /^discount\s*:?\s*(?:(\d+(?:\.\d+)?)%\s*)?(?:[$₹]\s*)?(\d+(?:\.\d+)?)?$/i,
+      /^(?:discount|disc\.?|छूट|తగ్గింపు)\s*:?\s*(?:(\d+(?:\.\d+)?)%\s*)?(?:[$₹]\s*)?(\d+(?:\.\d+)?)?$/i,
     );
   if (d && (d[1] || d[2])) {
     bill.discount = d[2] ? Number(d[2]) : null;
