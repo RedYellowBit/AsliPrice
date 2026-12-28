@@ -6,3 +6,8 @@ dist
 .git
 evaluation
 evaluation-v2
+
+field-study
+.local
+bill-eval
+*.mp4
