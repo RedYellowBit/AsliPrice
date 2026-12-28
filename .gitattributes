@@ -3,3 +3,5 @@ evaluation-v2/** -text
 *.mjs text eol=lf
 *.tsx text eol=lf
 *.ts text eol=lf
+bill-eval/comparison/blind/*.txt text eol=lf
+bill-eval/comparison/gold.json text eol=lf

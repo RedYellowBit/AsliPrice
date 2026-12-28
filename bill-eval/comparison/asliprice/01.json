@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "label": "Oil",
+      "qty": 2,
+      "rate": 320,
+      "amount": 640,
+      "evidence": "Oil 2 320 640",
+      "status": "clear"
+    },
+    {
+      "label": "बोल्ट",
+      "qty": 3,
+      "rate": 70,
+      "amount": 240,
+      "evidence": "बोल्ट 3 70 240",
+      "status": "clear"
+    },
+    {
+      "label": "Lab.",
+      "qty": 1,
+      "rate": 150,
+      "amount": 150,
+      "evidence": "Lab. 1 150 150",
+      "status": "clear"
+    }
+  ],
+  "total": 1030,
+  "discount": null,
+  "percent": null,
+  "footer": "कुल 1030",
+  "warning": "",
+  "source": "SYNTHETIC • TYPESET\nगैरेज / JOB\nOil 2 320 640\nबोल्ट 3 70 240\nLab. 1 150 150\nकुल 1030",
+  "route": "Check each charge",
+  "second": "",
+  "decision": "mismatch",
+  "delta": 0,
+  "lineDifferences": [
+    0,
+    30,
+    0
+  ],
+  "ms": 2946
+}

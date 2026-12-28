@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "label": "item",
+      "qty": 1,
+      "rate": null,
+      "amount": 2.25,
+      "evidence": "1 CHicharon $2.25",
+      "status": "clear"
+    },
+    {
+      "label": "item",
+      "qty": 3,
+      "rate": null,
+      "amount": 6.75,
+      "evidence": "3 Pupusa Queso $6.75",
+      "status": "uncertain"
+    },
+    {
+      "label": "item",
+      "qty": 1,
+      "rate": null,
+      "amount": 7.75,
+      "evidence": "1 Platanos Orden $7.75",
+      "status": "clear"
+    },
+    {
+      "label": "item",
+      "qty": 1,
+      "rate": null,
+      "amount": 1.5,
+      "evidence": "1 Diet coke $1.50",
+      "status": "clear"
+    },
+    {
+      "label": "item",
+      "qty": 2,
+      "rate": 2,
+      "amount": 4,
+      "evidence": "2 Quesadilla salvadorena $4.00",
+      "status": "clear"
+    },
+    {
+      "label": "TAX",
+      "qty": null,
+      "rate": null,
+      "amount": 2.22,
+      "evidence": "TAX: $2.22",
+      "status": "uncertain"
+    }
+  ],
+  "total": 24.47,
+  "discount": null,
+  "percent": null,
+  "footer": "TOTAL: $24.47",
+  "warning": "",
+  "source": "1 CHicharon $2.25\n3 Pupusa Queso $6.75\n1 Platanos Orden $7.75\n1 Diet coke $1.50\n2 Quesadilla salvadorena $4.00\nSUBTOTAL: $22.25\nTAX: $2.22\nTOTAL: $24.47",
+  "route": "Double-check the layout and corrections",
+  "second": "Verify the quantity and price of the Pupusa Queso.",
+  "decision": "review",
+  "delta": null,
+  "ms": 3329
+}

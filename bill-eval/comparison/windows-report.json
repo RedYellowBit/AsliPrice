@@ -1,0 +1,83 @@
+{
+  "system": "windows",
+  "n": 10,
+  "sums": {
+    "textLabels": 25,
+    "tokenHits": 22,
+    "tokenCount": 47
+  },
+  "medianMs": 164,
+  "timed": 10,
+  "cases": [
+    {
+      "id": "01",
+      "ms": 323,
+      "textLabels": 0,
+      "tokenHits": 1,
+      "tokenCount": 4
+    },
+    {
+      "id": "02",
+      "ms": 399,
+      "textLabels": 1,
+      "tokenHits": 2,
+      "tokenCount": 5
+    },
+    {
+      "id": "03",
+      "ms": 124,
+      "textLabels": 6,
+      "tokenHits": 6,
+      "tokenCount": 7
+    },
+    {
+      "id": "04",
+      "ms": 160,
+      "textLabels": 1,
+      "tokenHits": 0,
+      "tokenCount": 3
+    },
+    {
+      "id": "05",
+      "ms": 192,
+      "textLabels": 1,
+      "tokenHits": 0,
+      "tokenCount": 4
+    },
+    {
+      "id": "06",
+      "ms": 168,
+      "textLabels": 7,
+      "tokenHits": 7,
+      "tokenCount": 8
+    },
+    {
+      "id": "07",
+      "ms": 144,
+      "textLabels": 2,
+      "tokenHits": 1,
+      "tokenCount": 3
+    },
+    {
+      "id": "08",
+      "ms": 133,
+      "textLabels": 0,
+      "tokenHits": 0,
+      "tokenCount": 4
+    },
+    {
+      "id": "09",
+      "ms": 180,
+      "textLabels": 3,
+      "tokenHits": 2,
+      "tokenCount": 4
+    },
+    {
+      "id": "10",
+      "ms": 140,
+      "textLabels": 4,
+      "tokenHits": 3,
+      "tokenCount": 5
+    }
+  ]
+}

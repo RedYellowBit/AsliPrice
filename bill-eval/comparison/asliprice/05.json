@@ -1,0 +1,39 @@
+{
+  "rows": [
+    {
+      "label": "టమాటా",
+      "qty": 1.5,
+      "rate": 40,
+      "amount": 60,
+      "evidence": "టమాటా 1.5 kg 40 60",
+      "status": "clear"
+    },
+    {
+      "label": "Onion",
+      "qty": 3,
+      "rate": 22,
+      "amount": 66,
+      "evidence": "Onion 3 22 66",
+      "status": "clear"
+    },
+    {
+      "label": "ఆలు",
+      "qty": 2,
+      "rate": null,
+      "amount": null,
+      "evidence": "ఆలు 2 32 35 70",
+      "status": "uncertain"
+    }
+  ],
+  "total": 196,
+  "discount": null,
+  "percent": null,
+  "footer": "మొత్తం 196",
+  "warning": "Row 3 has four numbers (2 32 35 70); qty inferred as 2 from adjacent row and unit context, rate inferred as 32, amount inferred as 35 with 70 as possible alternate or error. Missing rate or amount for the second value.",
+  "source": "SYNTHETIC • TYPESET\nకూరగాయలు • Market\nటమాటా 1.5 kg 40 60\nOnion 3 22 66\nఆలు 2 32 35 70\nమొత్తం 196",
+  "route": "Double-check the layout and corrections",
+  "second": "Verify the item name and the corresponding price.",
+  "decision": "review",
+  "delta": null,
+  "ms": 3183
+}

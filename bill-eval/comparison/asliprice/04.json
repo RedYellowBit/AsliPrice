@@ -1,0 +1,31 @@
+{
+  "rows": [
+    {
+      "label": "दाल",
+      "qty": 1,
+      "rate": null,
+      "amount": 90,
+      "evidence": "दाल 1 80 90 90",
+      "status": "uncertain"
+    },
+    {
+      "label": "Milk",
+      "qty": 2,
+      "rate": 30,
+      "amount": 60,
+      "evidence": "Milk 2 30 60",
+      "status": "clear"
+    }
+  ],
+  "total": 160,
+  "discount": null,
+  "percent": null,
+  "footer": "कुल Total Rs. 160",
+  "warning": "",
+  "source": "SYNTHETIC PRACTICE BILL\nराशन / Grocery\nItem Qty Rate Amt\nदाल 1 80 90 90\nMilk 2 30 60\nकुल Total Rs. 160",
+  "route": "Double-check the layout and corrections",
+  "second": "Verify the quantity and price of \"दाल\" against the photo.",
+  "decision": "review",
+  "delta": null,
+  "ms": 2793
+}

@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "label": "Coffee",
+      "qty": null,
+      "rate": null,
+      "amount": 3.25,
+      "evidence": "Coffee 3.25",
+      "status": "clear"
+    },
+    {
+      "label": "Enmoladas with Meat pollo",
+      "qty": null,
+      "rate": null,
+      "amount": 14.95,
+      "evidence": "Enmoladas with Meat pollo 14.95",
+      "status": "clear"
+    },
+    {
+      "label": "Chicken Tenders",
+      "qty": null,
+      "rate": null,
+      "amount": 5.95,
+      "evidence": "Chicken Tenders 5.95",
+      "status": "clear"
+    },
+    {
+      "label": "Flautas Chicken",
+      "qty": null,
+      "rate": null,
+      "amount": 9.95,
+      "evidence": "Flautas Chicken 9.95",
+      "status": "clear"
+    },
+    {
+      "label": "Coloradito",
+      "qty": null,
+      "rate": null,
+      "amount": 15.95,
+      "evidence": "Coloradito 15.95",
+      "status": "clear"
+    },
+    {
+      "label": "Tax",
+      "qty": null,
+      "rate": null,
+      "amount": 5.46,
+      "evidence": "Tax 5.46",
+      "status": "clear"
+    }
+  ],
+  "total": null,
+  "discount": null,
+  "percent": null,
+  "footer": "Total 55.51\nTotal 64.52\nBalance Due 64.52",
+  "warning": "Several totals appear. Enter the final amount due.",
+  "source": "Coffee 3.25\nEnmoladas with Meat pollo 14.95\nChicken Tenders 5.95\nFlautas Chicken 9.95\nColoradito 15.95\nSubtotal 50.05\nTax 5.46\nTotal 55.51\nGratuity 18.00% 9.01\nTotal 64.52\nBalance Due 64.52",
+  "route": "Double-check the layout and corrections",
+  "second": "Verify which total amount is listed on the receipt.",
+  "decision": "review",
+  "delta": null,
+  "ms": 3416
+}

@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "label": "బియ్యం",
+      "qty": 2,
+      "rate": 75,
+      "amount": 150,
+      "evidence": "బియ్యం 2 75 150",
+      "status": "clear"
+    },
+    {
+      "label": "Dal",
+      "qty": 1,
+      "rate": 90,
+      "amount": 90,
+      "evidence": "Dal 1 90 90",
+      "status": "clear"
+    },
+    {
+      "label": "Tea pkt",
+      "qty": 4,
+      "rate": 15,
+      "amount": 60,
+      "evidence": "Tea pkt 4 15 60",
+      "status": "clear"
+    }
+  ],
+  "total": 295,
+  "discount": null,
+  "percent": 5,
+  "footer": "Disc 5% 15 Total 295",
+  "warning": "The discount amount of 15 is not explicitly shown as a separate charge row; only the percentage and final total are present. The item 'Tea pkt' has a rate of 15 and amount 60 for quantity 4, which implies a unit price of 15 but the row is taken as given.",
+  "source": "SYNTHETIC • TYPESET\nGeneral Store\nబియ్యం 2 75 150\nDal 1 90 90\nTea pkt 4 15 60\nDisc 5% 15 Total 295",
+  "route": "Double-check the layout and corrections",
+  "second": "Verify if the discount amount is 15 or 5%.",
+  "decision": "mismatch",
+  "delta": 10,
+  "lineDifferences": [
+    0,
+    0,
+    0
+  ],
+  "ms": 3087
+}

@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "label": "item",
+      "qty": 2,
+      "rate": null,
+      "amount": 24,
+      "evidence": "2 HOUSE VODKA $24.00",
+      "status": "clear"
+    },
+    {
+      "label": "item",
+      "qty": 1,
+      "rate": null,
+      "amount": 12,
+      "evidence": "1 HOUSE TEQUILA $12.00",
+      "status": "clear"
+    },
+    {
+      "label": "item",
+      "qty": null,
+      "rate": null,
+      "amount": 3.19,
+      "evidence": "Tax:: $3.19",
+      "status": "clear"
+    },
+    {
+      "label": "item",
+      "qty": null,
+      "rate": null,
+      "amount": 7.2,
+      "evidence": "Gratuity: $7.20",
+      "status": "clear"
+    }
+  ],
+  "total": 46.4,
+  "discount": null,
+  "percent": null,
+  "footer": "Amt Due: $46.40",
+  "warning": "Check the total and any discounts against the photo.",
+  "source": "[about 1]\n2 HOUSE VODKA $24.00\n1 HOUSE TEQUILA $12.00\nSubtotal: $36.00\nTax:: $3.19\nSub w/Tax: $39.19\nGratuity: $7.20\nAmt Due: $46.40",
+  "route": "Check each charge",
+  "second": "Verify the total amount due against the photo.",
+  "decision": "mismatch",
+  "delta": 0.01,
+  "lineDifferences": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "ms": 3946
+}

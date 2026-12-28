@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "label": "Rice",
+      "qty": 2,
+      "rate": 60,
+      "amount": 120,
+      "evidence": "Rice 2 60 120",
+      "status": "clear"
+    },
+    {
+      "label": "Oil",
+      "qty": 1,
+      "rate": 85,
+      "amount": 85,
+      "evidence": "Oil 1 85 85",
+      "status": "clear"
+    },
+    {
+      "label": "Soap",
+      "qty": 2,
+      "rate": 20,
+      "amount": 40,
+      "evidence": "Soap 2 20 40",
+      "status": "clear"
+    }
+  ],
+  "total": 245,
+  "discount": 10,
+  "percent": null,
+  "footer": "Discount 10\nTotal Rs. 245",
+  "warning": "Check the total and any discounts against the photo.",
+  "source": "SYNTHETIC PRACTICE BILL\nKirana Store\nItem Qty Rate Amt\nRice 2 60 120\nOil 1 85 85\nSoap 2 20 40\nDiscount 10\nTotal Rs. 245",
+  "route": "Check each charge",
+  "second": "Verify if the discount is a fixed amount or a percentage.",
+  "decision": "mismatch",
+  "delta": 10,
+  "lineDifferences": [
+    0,
+    0,
+    0
+  ],
+  "ms": 2766
+}

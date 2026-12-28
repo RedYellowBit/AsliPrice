@@ -1,0 +1,47 @@
+{
+  "rows": [
+    {
+      "label": "चावल",
+      "qty": 2,
+      "rate": 65,
+      "amount": 130,
+      "evidence": "चावल 2 65 130",
+      "status": "clear"
+    },
+    {
+      "label": "Oil",
+      "qty": 1,
+      "rate": 95,
+      "amount": 95,
+      "evidence": "Oil 1 95 95",
+      "status": "clear"
+    },
+    {
+      "label": "Soap",
+      "qty": 3,
+      "rate": null,
+      "amount": 75,
+      "evidence": "Soap 3 20 25 75",
+      "status": "uncertain"
+    },
+    {
+      "label": "Milk",
+      "qty": 2,
+      "rate": 30,
+      "amount": 60,
+      "evidence": "Milk 2 30 60",
+      "status": "clear"
+    }
+  ],
+  "total": 360,
+  "discount": 10,
+  "percent": null,
+  "footer": "Discount 10\nTotal Rs. 360",
+  "warning": "",
+  "source": "SYNTHETIC EXAMPLE\nItem Qty Rate Amt.\nचावल 2 65 130\nOil 1 95 95\nSoap 3 20 25 75\nMilk 2 30 60\nDiscount 10\nTotal Rs. 360",
+  "route": "Double-check the layout and corrections",
+  "second": "Verify the quantity and price per unit.",
+  "decision": "review",
+  "delta": null,
+  "ms": 3009
+}

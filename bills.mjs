@@ -19,18 +19,25 @@ const schema = z.object({
 const prompt =
   'Read one receipt as {"rows":[{"label":"item","qty":number,"rate":number,"amount":number,"evidence":"literal row copied from source","status":"clear|uncertain|crossed"}],"total":number,"discount":number,"percent":number,"footer":"literal discount and final total lines","warning":""}. Preserve duplicates, order and cancellations. Include each charge including added taxes and fees as separate rows. Skip subtotals, payments, suggestions, inclusive taxes and intermediate totals. Use only explicit numbers. Never compute, infer unit prices or default quantities. Missing numbers null. Discount is positive flat bill reduction, percent only bill discount percentage. Mark unclear digits and overwritten rows uncertain. Describe unsupported adjustments, non-bills, missing rows, ambiguous corrections or multiple totals in warning. No markdown.';
 export function layout(s) {
-  return s
-    .replace(/[०-९౦-౯]/g, (c) =>
-      String(c.charCodeAt(0) - (c < "౦" ? 0x966 : 0xc66)),
-    )
-    .replace(/<(s|del|strike)\b[^>]*>([\s\S]*?)<\/\1>/gi, " ~~$2~~ ")
-    .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (r) => "\n" + compact(r) + "\n")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .split("\n")
-    .map(compact)
-    .filter(Boolean)
-    .join("\n");
+  return (
+    s
+      .replace(/[०-९౦-౯]/g, (c) =>
+        String(c.charCodeAt(0) - (c < "౦" ? 0x966 : 0xc66)),
+      )
+      .replace(/<(s|del|strike)\b[^>]*>([\s\S]*?)<\/\1>/gi, " ~~$2~~ ")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi, (r) => "\n" + compact(r) + "\n")
+      .replace(/<br\s*\/?>/gi, "\n")
+      // A narrow footer can collapse adjacent discount and total cells into one row.
+      .replace(
+        /((?:^|\n)\s*(?:discount|disc\.?|छूट|తగ్గింపు)[^\n]*?\d)\s+(?=(?:(?:grand |net )?total|कुल|మొత్తం)\s*[: ₹$])/gi,
+        "$1\n",
+      )
+      .split("\n")
+      .map(compact)
+      .filter(Boolean)
+      .join("\n")
+  );
 }
 function compact(s) {
   return s
@@ -52,6 +59,29 @@ export function grounded(value, excerpt, source) {
   return numbers(excerpt).includes(value) && numbers(source).includes(value)
     ? value
     : null;
+}
+// Consume each printed number at most once. A pack count cannot double as a rate.
+export function reconcileRow(row) {
+  const numbers = (
+    row.evidence.match(/\d+(?:,\d{2})*,\d{3}(?:\.\d+)?|\d+(?:\.\d+)?/g) || []
+  ).map((n) => Number(n.replaceAll(",", "")));
+  for (const field of ["amount", "qty", "rate"]) {
+    if (row[field] === null) continue;
+    const pos = numbers.indexOf(row[field]);
+    if (pos >= 0) numbers.splice(pos, 1);
+    else {
+      row[field] = null;
+      if (row.status === "clear") row.status = "uncertain";
+    }
+  }
+  if (/^(item|product|unknown)?$/i.test(row.label)) {
+    const name = row.evidence
+      .replace(/^\d+(?:\.\d+)?\s+(?=\p{L})/u, "")
+      .match(/^([^\d₹$]+?)\s*[$₹]?\d/u)?.[1]
+      ?.replace(/[:\s]+$/, "");
+    if (name && /\p{L}/u.test(name)) row.label = name;
+  }
+  return row;
 }
 export async function readBill(source, interpret, sarvam) {
   // Keep table cells on the same line even when the parser pretty-prints HTML.
@@ -99,8 +129,6 @@ export async function readBill(source, interpret, sarvam) {
       row[k] = value;
     }
     if (!compact(source).includes(compact(row.evidence))) row.evidence = "";
-    const name = row.evidence.match(/^([^\d₹$]+?)\s+\d/)?.[1];
-    if (name && /^(item|product|unknown)?$/i.test(row.label)) row.label = name;
     if (
       ((row.evidence.match(/\d+(?:\.\d+)?/g) || []).length > 3 ||
         /~~|→|->|[?]|cancelled/i.test(row.evidence)) &&
@@ -115,15 +143,6 @@ export async function readBill(source, interpret, sarvam) {
       )
         row.amount = null;
     }
-    // A single printed price cannot support both unit rate and extended amount.
-    if (
-      row.rate !== null &&
-      row.amount === row.rate &&
-      (row.evidence.match(/\d+(?:\.\d+)?/g) || []).filter(
-        (n) => +n === row.rate,
-      ).length < 2
-    )
-      row.rate = null;
     if (
       row.amount === null &&
       index !== -1 &&
@@ -132,6 +151,7 @@ export async function readBill(source, interpret, sarvam) {
       row.amount = Number(row.evidence.match(/\d+\.\d{2}$/)[0]);
       if (row.status === "clear") row.status = "uncertain";
     }
+    reconcileRow(row);
     if (row.amount === null && row.status === "clear") row.status = "uncertain";
     if (row.status !== "clear") issues.push(i);
   }
@@ -168,10 +188,12 @@ export async function readBill(source, interpret, sarvam) {
     bill.discount = d[2] ? Number(d[2]) : null;
     bill.percent = d[1] ? Number(d[1]) : null;
     bill.footer = discounts[0] + "\n" + bill.footer;
+    if (bill.warning && /discount|percent/i.test(bill.warning))
+      bill.warning = "Compare the written discount and total with the photo.";
   }
   for (const line of lines) {
     const fee = line.match(
-      /^(tax|gratuity|service charge)\s*[: ]+\s*[$₹]?\s*(\d+(?:\.\d{1,2})?)$/i,
+      /^(tax|gratuity|service charge)(?:\s+\d+(?:\.\d+)?\s*%)?\s*[: ]+\s*[$₹]?\s*(\d+(?:\.\d{1,2})?)$/i,
     );
     if (
       fee &&
@@ -253,5 +275,11 @@ export async function readBill(source, interpret, sarvam) {
   }
   if (d && (d[1] || d[2]))
     bill.rows = bill.rows.filter((r) => r.evidence !== discounts[0]);
+  if (
+    bill.rows.some((r) => r.status !== "clear") &&
+    /infer|assum|guess/i.test(bill.warning)
+  )
+    bill.warning =
+      "Check the flagged figures against the original before including them.";
   return { ...bill, source, route, second };
 }

@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "label": "Oil",
+      "qty": 2,
+      "rate": 300,
+      "amount": 600,
+      "evidence": "Oil 2 300 600",
+      "status": "clear"
+    },
+    {
+      "label": "Labour",
+      "qty": 1,
+      "rate": 250,
+      "amount": 250,
+      "evidence": "Labour 1 250 250",
+      "status": "clear"
+    }
+  ],
+  "total": 765,
+  "discount": 85,
+  "percent": 10,
+  "footer": "Discount 10% 85\nTotal Rs. 765",
+  "warning": "Check the total and any discounts against the photo.",
+  "source": "SYNTHETIC PRACTICE BILL\nBike service\nItem Qty Rate Amt\nOil 2 300 600\nLabour 1 250 250\nDiscount 10% 85\nTotal Rs. 765",
+  "route": "Check each charge",
+  "second": "Verify if the discount percentage and final total match the printed values on the receipt.",
+  "decision": "match",
+  "delta": 0,
+  "lineDifferences": [
+    0,
+    0
+  ],
+  "ms": 2839
+}
