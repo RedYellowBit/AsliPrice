@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:05,600
+Just the usual groceries today.
+Rice, oil, milk and soap.
+
+2
+00:00:05,600 --> 00:00:11,700
+The shopkeeper weighs, packs,
+and writes out the bill by hand.
+
+3
+00:00:12,300 --> 00:00:16,900
+Hang on. Is that twenty,
+or twenty-five?
+
+4
+00:00:17,000 --> 00:00:21,700
+And did he take off
+the ten-rupee discount?
+
+5
+00:00:22,000 --> 00:00:27,300
+Let’s check this sample bill
+in AsliPrice.
+
+6
+00:00:27,400 --> 00:00:33,700
+Sarvam reads the handwritten table,
+including the crossed-out price.
+
+7
+00:00:34,000 --> 00:00:40,200
+Two numbers, one box.
+It asks me to check the original.
+
+8
+00:00:40,200 --> 00:00:45,000
+Twenty-five. So three soaps
+cost seventy-five.
+
+9
+00:00:45,200 --> 00:00:48,900
+Now, let’s check the total.
+
+10
+00:00:49,000 --> 00:00:55,300
+Three sixty, minus ten, is three fifty.
+The bill still says three sixty.
+
+11
+00:00:56,700 --> 00:01:00,100
+After the discount,
+the charges come to ₹350.
+
+12
+00:01:00,100 --> 00:01:02,700
+The bill shows ₹360.
+
+13
+00:01:02,700 --> 00:01:05,700
+The written total is ₹10 higher.
+
+14
+00:01:05,850 --> 00:01:09,600
+Could you check if there’s
+a discount on my bill?
+
+15
+00:01:10,550 --> 00:01:16,600
+On ten test bills, Sarvam found all
+47 charge and total numbers.
+
+16
+00:01:16,900 --> 00:01:21,800
+But five bills still needed a person
+to check the details.
+
+17
+00:01:23,000 --> 00:01:26,800
+Check your bill at AsliPrice.

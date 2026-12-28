@@ -4,6 +4,10 @@
 
 Sarvam AI Year-End Hackathon 2026 · Save More Money
 
+[Watch in 4:5](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [Footage and audio credits](DEMO.md) · [Ten-bill comparison](bill-eval/comparison/README.md) · [Blind ChatGPT upload pack](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/bill-eval/comparison/ChatGPT-blind.zip)
+
+On ten previously used images, the comparison build recovered 35 of 37 written charges, identified four of six arithmetic discrepancies and withheld five decisions for review. ChatGPT results are pending. The replay includes seven synthetic bills and three redacted printed receipts. It does not establish performance on real Indian handwriting.
+
 Photograph a redacted bill or choose one JPG, PNG or WebP up to 20 MB. Large images are resized locally before the 4 MB API upload. Compare each row with the original. Tap **On bill** to see its extracted text next to the photo. Correct uncertain prices, exclude cancelled lines and add omitted charges or taxes. Confirm only when the list matches.
 
 Try the [synthetic kirana bill](public/kirana.png). The soap rate changes from ₹20 to ₹25. Three soaps cost ₹75. The four charges add up to ₹360, but the written ₹10 discount brings the expected total to ₹350. [Watch the 1080p demo](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4).
