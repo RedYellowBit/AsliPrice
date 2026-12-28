@@ -1,0 +1,12 @@
+[
+{"rows":[["Oil",2,320,640],["बोल्ट",3,70,240],["Lab.",1,150,150]],"total":1030,"delta":0,"lineDifferences":[0,30,0]},
+{"rows":[["चावल",2,65,130],["Oil",1,95,95],["Soap",3,25,75],["Milk",2,30,60]],"discount":10,"total":360,"delta":10,"correction":3},
+{"rows":[["CHicharon",1,null,2.25],["Pupusa Queso",3,null,6.75],["Platanos Orden",1,null,7.75],["Diet coke",1,null,1.5],["Quesadilla salvadorena",2,null,4],["Tax",null,null,2.22]],"total":24.47,"delta":0},
+{"rows":[["दाल",1,90,90],["Milk",2,30,60]],"total":160,"delta":10,"correction":1},
+{"rows":[["టమాటా",1.5,40,60],["Onion",3,22,66],["ఆలు",2,35,70]],"total":196,"delta":0,"correction":3},
+{"rows":[["Coffee",null,null,3.25],["Enmoladas with Meat pollo",null,null,14.95],["Chicken Tenders",null,null,5.95],["Flautas Chicken",null,null,9.95],["Coloradito",null,null,15.95],["Tax",null,null,5.46],["Gratuity",null,null,9.01]],"total":64.52,"delta":0},
+{"rows":[["Oil",2,300,600],["Labour",1,250,250]],"percent":10,"discount":85,"total":765,"delta":0},
+{"rows":[["బియ్యం",2,75,150],["Dal",1,90,90],["Tea pkt",4,15,60]],"percent":5,"discount":15,"total":295,"delta":10},
+{"rows":[["Rice",2,60,120],["Oil",1,85,85],["Soap",2,20,40]],"discount":10,"total":245,"delta":10},
+{"rows":[["HOUSE VODKA",2,null,24],["HOUSE TEQUILA",1,null,12],["Tax",null,null,3.19],["Gratuity",null,null,7.20]],"total":46.40,"delta":0.01}
+]
