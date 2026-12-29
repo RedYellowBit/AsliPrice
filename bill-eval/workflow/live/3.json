@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "ms": 2784,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Lotus Supply",
+    "date": "28/12/2026",
+    "payment": null,
+    "rows": [
+      {
+        "unit": "kg",
+        "label": "Rice",
+        "qty": 1,
+        "rate": 61,
+        "amount": 61,
+        "evidence": "Rice 1 kg 61 61",
+        "status": "clear"
+      },
+      {
+        "unit": "g",
+        "label": "Tea",
+        "qty": 500,
+        "rate": 0.6,
+        "amount": 300,
+        "evidence": "Tea 500g 0.6 300",
+        "status": "clear"
+      }
+    ],
+    "total": 356,
+    "discount": 5,
+    "percent": null,
+    "footer": "Discount 5\nTotal 356",
+    "warning": "",
+    "source": "Lotus Supply\nInvoice No: K253\n28/12/2026\nProduct Qty Rate Amount\nRice 1 kg 61 61\nTea 500g 0.6 300\nDiscount 5\nTotal 356\nCredit\nSYNTHETIC / TEST ONLY",
+    "route": "Check each charge",
+    "second": ""
+  }
+}

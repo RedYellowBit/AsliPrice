@@ -5,3 +5,4 @@ evaluation-v2/** -text
 *.ts text eol=lf
 bill-eval/comparison/blind/*.txt text eol=lf
 bill-eval/comparison/gold.json text eol=lf
+bill-eval/workflow/expected.json text eol=crlf

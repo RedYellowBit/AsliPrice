@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "ms": 2745,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Padma Stores",
+    "date": "29/12/2026",
+    "payment": "Paid",
+    "rows": [
+      {
+        "unit": "kg",
+        "label": "Rice",
+        "qty": 6,
+        "rate": 127,
+        "amount": 762,
+        "evidence": "Rice 6 kg 127 762",
+        "status": "clear"
+      },
+      {
+        "unit": "g",
+        "label": "Tea",
+        "qty": 150,
+        "rate": 0.6,
+        "amount": 90,
+        "evidence": "Tea 150 g 0.6 90",
+        "status": "clear"
+      }
+    ],
+    "total": 852,
+    "discount": null,
+    "percent": null,
+    "footer": "Total 852",
+    "warning": "",
+    "source": "Padma Stores\nInvoice No: K969\n29/12/2026\nProduct Qty Rate Amount\nRice 6 kg 127 762\nTea 150 g 0.6 90\nTotal 852\nPaid\nSYNTHETIC / TEST ONLY",
+    "route": "Check each charge",
+    "second": ""
+  }
+}

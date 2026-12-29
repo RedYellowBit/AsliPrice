@@ -16,7 +16,11 @@ import { audit, rowHint, type Bill, type Row } from "./audit";
 import {
   draft,
   approve,
+  sameBill,
+  matchesInvoice,
   ledger,
+  unpaid,
+  supplierDues,
   matchingFigures,
   answer,
   totals,
@@ -162,13 +166,63 @@ export function Shop() {
     URL.revokeObjectURL(job.url);
     return read(jobs.slice(1));
   }
-  async function file(f: File) {
+  async function turn() {
+    if (
+      job.data &&
+      !confirm(
+        tr(
+          "Rotate and read again? Unsaved edits will be lost.",
+          "మళ్లీ చదవాలా? మార్పులు పోతాయి.",
+          "फिर पढ़ें? बदलाव हट जाएँगे।",
+        ),
+      )
+    )
+      return;
+    B("…");
+    try {
+      const bitmap = await createImageBitmap(job.blob);
+      const canvas = document.createElement("canvas");
+      canvas.width = bitmap.height;
+      canvas.height = bitmap.width;
+      const ctx = canvas.getContext("2d")!;
+      ctx.translate(canvas.width, 0);
+      ctx.rotate(Math.PI / 2);
+      ctx.drawImage(bitmap, 0, 0);
+      bitmap.close();
+      const blob = await new Promise<Blob | null>((ok) =>
+        canvas.toBlob(ok, "image/jpeg", 0.92),
+      );
+      if (!blob || blob.size > 4194304) throw Error();
+      const rotated = { blob, url: URL.createObjectURL(blob) };
+      URL.revokeObjectURL(job.url);
+      await read([rotated, ...jobs.slice(1)]);
+    } catch {
+      E(failure);
+    } finally {
+      B("");
+    }
+  }
+  async function file(files: File[]) {
+    const f = files[0];
     E("");
     B(tr("Finding bills…", "బిల్లులు వెతుకుతున్నాం…", "बिल खोज रहे हैं…"));
     try {
       if (f.type.startsWith("image/")) {
-        const blob = await prepare(f);
-        await read([{ blob, url: URL.createObjectURL(blob) }]);
+        if (files.length > 10) {
+          E(
+            tr(
+              "Choose up to 10 photos.",
+              "10 ఫోటోల వరకు ఎంచుకోండి.",
+              "10 तक फ़ोटो चुनें।",
+            ),
+          );
+          return;
+        }
+        const blobs: Blob[] = [];
+        for (const image of files) blobs.push(await prepare(image));
+        await read(
+          blobs.map((blob) => ({ blob, url: URL.createObjectURL(blob) })),
+        );
         return;
       }
       if (f.size > 200 * 1024 * 1024) throw Error();
@@ -244,7 +298,7 @@ export function Shop() {
           " " +
           entry.supplier +
           " " +
-          rupees(entry.paise),
+          rupees(action === "settle" ? unpaid(entry) : entry.paise),
       )
     )
       return;
@@ -334,11 +388,12 @@ export function Shop() {
           disabled={locked}
           type="file"
           accept={kind}
+          multiple={kind === "image/*"}
           capture={record ? "environment" : undefined}
           onChange={(e) => {
-            const f = e.target.files?.[0];
+            const f = Array.from(e.target.files ?? []);
             e.target.value = "";
-            if (f) file(f);
+            if (f.length) file(f);
           }}
         />
       </label>
@@ -434,7 +489,11 @@ export function Shop() {
             )}
             {picker(tr("Choose video", "వీడియో ఎంచుకోండి", "वीडियो चुनें"), "video/*")}
             {picker(
-              tr("One bill photo", "ఒక బిల్లు ఫోటో", "एक बिल की फ़ोटो"),
+              tr(
+                "Bill photos · up to 10",
+                "బిల్లు ఫోటోలు · 10 వరకు",
+                "बिल की फ़ोटो · 10 तक",
+              ),
               "image/*",
             )}
             <p>
@@ -513,7 +572,7 @@ export function Shop() {
             {data ? (
               <Review
                 key={job.url}
-                {...{ data, tr, job, paid, due, save, locked, records }}
+                {...{ data, tr, job, paid, due, save, locked, records, turn }}
                 update={(data) => {
                   E("");
                   J([{ ...job, data }, ...jobs.slice(1)]);
@@ -525,6 +584,11 @@ export function Shop() {
             {!locked && !data && (
               <button onClick={() => read(jobs)}>
                 {tr("Retry", "మళ్ళీ", "फिर कोशिश")}
+              </button>
+            )}
+            {!locked && !data && (
+              <button onClick={turn}>
+                {tr("Rotate 90° and retry", "90° తిప్పి చదవండి", "90° घुमाकर पढ़ें")}
               </button>
             )}
             {!locked && (
@@ -554,6 +618,22 @@ export function Shop() {
             {page === "book" ? (
               <>
                 {balance}
+                {supplierDues(records).length > 0 && (
+                  <details className="dues">
+                    <summary>
+                      {tr(
+                        "Due by supplier",
+                        "సరఫరాదారు బకాయిలు",
+                        "सप्लायर का बकाया",
+                      )}
+                    </summary>
+                    {supplierDues(records).map((g) => (
+                      <p key={g.supplier}>
+                        {g.supplier} · {rupees(g.paise)}
+                      </p>
+                    ))}
+                  </details>
+                )}
                 {records.map((e) => (
                   <details key={e.id} className="entry">
                     <summary>
@@ -561,7 +641,8 @@ export function Shop() {
                         {e.supplier} <span>{rupees(e.paise)}</span>
                       </b>
                       <small>
-                        {e.date} · {e.paid ? paid : due}
+                        {e.date} {e.invoice && "· " + e.invoice} ·{" "}
+                        {e.paid ? paid : due + " " + rupees(unpaid(e))}
                       </small>
                     </summary>
                     {e.rows.map((r, i) => (
@@ -571,6 +652,11 @@ export function Shop() {
                       </p>
                     ))}
                     {!!e.discount && <p>− {rupees(e.discount)}</p>}
+                    {!e.paid && !!e.partPaise && (
+                      <p>
+                        {paid} {rupees(e.partPaise)}
+                      </p>
+                    )}
                     <details>
                       <summary>
                         {tr("Original text", "అసలు వివరాలు", "मूल पाठ")}
@@ -700,6 +786,7 @@ export function Shop() {
 }
 
 function Review({
+  turn,
   data,
   update,
   tr,
@@ -719,6 +806,7 @@ function Review({
   save: () => void;
   locked: boolean;
   records: Entry[];
+  turn: () => void;
 }) {
   const b = data.bill;
   const patch = (d: Partial<Draft>) => update({ ...data, ...d });
@@ -763,7 +851,7 @@ function Review({
   function line(r: Row, i: number) {
     const hint = rowHint(r);
     return (
-      <div className={hint ? "exception" : "product"} key={i}>
+      <div className={hint ? "exception" : "product"} key={i} data-line={i}>
         <b>{r.evidence || r.label}</b>
         {hint && (
           <p>
@@ -812,19 +900,28 @@ function Review({
       </div>
     );
   }
-  let result, entry;
+  let result, entry: Entry | undefined;
   try {
     result = audit(b);
     entry = approve(data);
   } catch {}
-  const duplicate = entry && records.some((r) => r.id === entry.id);
+  const duplicate = records.some(
+    (r) => matchesInvoice(r, data) || (entry && sameBill(r, entry)),
+  );
   const title = tr("Bill total", "బిల్లు మొత్తం", "बिल कुल");
   const fix = !!result?.flag || b.total === null;
   return (
     <>
-      {field(tr("Supplier", "సరఫరాదారు", "सप्लायर"), data.supplier, (supplier) =>
-        patch({ supplier }),
-      )}
+      <div className="pair">
+        {field(tr("Supplier", "సరఫరాదారు", "सप्लायर"), data.supplier, (supplier) =>
+          patch({ supplier }),
+        )}
+        {field(
+          tr("Invoice no. (if shown)", "బిల్లు నం.", "बिल नंबर"),
+          data.invoice || "",
+          (invoice) => patch({ invoice }),
+        )}
+      </div>
       <div className="pair">
         <label>
           {tr("Bill date", "తేదీ", "तारीख")}
@@ -841,15 +938,44 @@ function Review({
             value={data.payment}
             onChange={(e) => patch({ payment: e.target.value })}
           >
-            <option value="">—</option>
+            <option value="">{tr("Choose", "ఎంచుకోండి", "चुनें")}</option>
             <option value="paid">{paid}</option>
             <option value="due">{due}</option>
+            <option value="partial">{tr("Part paid", "పాక్షికం", "आंशिक")}</option>
           </select>
         </label>
       </div>
+      {data.payment === "partial" && (
+        <>
+          {num(
+            tr("Amount paid ₹", "చెల్లించిన మొత్తం ₹", "चुकाई राशि ₹"),
+            data.paidAmount ?? null,
+            (paidAmount) => patch({ paidAmount }),
+          )}
+          {entry ? (
+            <b>
+              {due} {rupees(unpaid(entry))}
+            </b>
+          ) : (
+            result &&
+            !result.flag && (
+              <p>
+                {tr(
+                  "Enter the part paid, below the bill total.",
+                  "చెల్లించిన భాగం నమోదు చేయండి.",
+                  "कुल से कम चुकाई राशि भरें।",
+                )}
+              </p>
+            )
+          )}
+        </>
+      )}
       <details className="proof">
         <summary>{tr("Original bill", "అసలు బిల్లు", "मूल बिल")}</summary>
         <img src={job.url} alt={title} />
+        <button disabled={locked} onClick={turn}>
+          {tr("Rotate 90° and retry", "90° తిప్పి చదవండి", "90° घुमाकर पढ़ें")}
+        </button>
         <pre>{b.source}</pre>
         {b.warning && <p>{b.warning}</p>}
         {b.second && <p>{b.second}</p>}
@@ -864,16 +990,18 @@ function Review({
         </p>
       )}
       {b.rows.map((r, i) => issues[i] && line(r, i))}
-      {b.rows.some((r) => !r.exclude && r.qty === null) && (
+      {b.rows.some(
+        (r) => !r.exclude && (r.qty === null || !r.unit?.trim()),
+      ) && (
         <p>
           {tr(
-            "Missing quantities won't enter inventory. Check all charges below.",
-            "పరిమాణం లేని వస్తువులు జాబితాలో చేరవు. వివరాలు చూడండి.",
-            "बिना मात्रा वाली मदें खरीद सूची में नहीं जुड़ेंगी। विवरण जाँचें।",
+            "Add missing quantities and units below to include them in inventory.",
+            "జాబితా కోసం పరిమాణం, యూనిట్ నమోదు చేయండి.",
+            "खरीद सूची के लिए मात्रा और इकाई भरें।",
           )}
         </p>
       )}
-      <details className="edit">
+      <details className="edit" open={fix || !b.rows.length || undefined}>
         <summary>
           {tr("Check all charges", "అన్ని వివరాలు", "सभी मदें देखें")} (
           {b.rows.filter((r) => !r.exclude).length})
@@ -928,9 +1056,17 @@ function Review({
       ) : duplicate ? (
         <p role="alert">
           {tr(
-            "Already saved. Skip this bill.",
-            "ఇప్పటికే సేవ్ అయింది.",
-            "पहले से दर्ज है।",
+            "Already saved. Check supplier and invoice number before skipping.",
+            "ఇప్పటికే సేవ్ అయింది. సరఫరాదారు, బిల్లు నంబర్ చూడండి.",
+            "पहले से दर्ज है। सप्लायर और बिल नंबर जाँचें।",
+          )}
+        </p>
+      ) : !data.payment ? (
+        <p role="alert">
+          {tr(
+            "Choose payment status. If unknown, skip this bill.",
+            "చెల్లింపు తెలియకపోతే బిల్లు వదలండి.",
+            "भुगतान की स्थिति चुनें। पता नहीं तो बिल छोड़ें।",
           )}
         </p>
       ) : !entry ? (

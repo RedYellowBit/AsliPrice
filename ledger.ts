@@ -1,12 +1,16 @@
 import { audit, type Bill, type Row } from "./audit.ts";
 
 export type Draft = {
+  invoice?: string;
+  paidAmount?: number | null;
   bill: Bill;
   supplier: string;
   date: string;
   payment: string;
 };
 export type Entry = {
+  invoice?: string;
+  partPaise?: number;
   id: string;
   supplier: string;
   date: string;
@@ -33,6 +37,23 @@ export function invoiceDate(value: string) {
     : "";
 }
 export function draft(bill: Bill): Draft {
+  const lines = bill.source.split("\n").map((s) => s.trim());
+  const numbers = lines
+    .map(
+      (s) =>
+        s.match(
+          /^(?:tax\s+)?(?:invoice|bill|inv\.?)\s*(?:no\.?|number|#|id)\s*[:#-]?\s*([a-z0-9][a-z0-9./_-]{0,47})(?=\s|$)/i,
+        )?.[1],
+    )
+    .filter((x) => x && /\d/.test(x));
+  const parts = lines
+    .map(
+      (s) =>
+        s.match(
+          /^(?:part(?:ially)?\s+paid|advance paid|part payment)\s*:?\s*(?:₹|rs\.?)?\s*(\d+(?:\.\d{1,2})?)$/i,
+        )?.[1],
+    )
+    .filter(Boolean);
   const statuses = bill.source
     .split("\n")
     .map((s) => s.trim().replace(/^payment(?: status)?\s*:?\s*/i, ""))
@@ -42,41 +63,95 @@ export function draft(bill: Bill): Draft {
   const status = statuses[0] || "";
   const literal =
     statuses.length === 1 &&
-    !/partial|advance|balance|credit note/i.test(bill.source);
+    !/part(?:ial| paid| payment)|advance|balance|credit note|amount paid|amount due|paid\s*[:₹]?\s*\d|बकाया|మిగిలిన/i.test(
+      bill.source,
+    );
   return {
     bill,
+    invoice: numbers.length === 1 ? numbers[0] : "",
+    paidAmount: parts.length === 1 ? Number(parts[0]) : null,
     supplier: bill.supplier?.trim() || "",
     date: invoiceDate(bill.date || ""),
     payment:
-      literal && /^(paid|చెల్లించారు|भुगतान किया)$/i.test(status)
-        ? "paid"
-        : literal && /^(unpaid|credit|బాకీ|उधार)$/i.test(status)
-          ? "due"
-          : "",
+      parts.length === 1 && !statuses.length
+        ? "partial"
+        : literal && /^(paid|చెల్లించారు|भुगतान किया)$/i.test(status)
+          ? "paid"
+          : literal && /^(unpaid|credit|బాకీ|उधार)$/i.test(status)
+            ? "due"
+            : "",
   };
 }
 const norm = (s: string) => s.trim().replace(/\s+/g, " ").toLowerCase();
-export function approve({ supplier, date, payment, bill }: Draft): Entry {
+function fingerprint(
+  supplier: string,
+  date: string,
+  paise: number,
+  rows: Row[],
+) {
+  return JSON.stringify([
+    norm(supplier),
+    date,
+    paise,
+    rows.map((r) => [norm(r.label), r.amount]).sort(),
+  ]);
+}
+export function matchesInvoice(
+  a: Entry,
+  b: Pick<Draft, "supplier" | "invoice">,
+) {
+  return (
+    !!a.invoice &&
+    !!b.invoice?.trim() &&
+    norm(a.supplier) === norm(b.supplier) &&
+    norm(a.invoice) === norm(b.invoice)
+  );
+}
+export function sameBill(a: Entry, b: Entry) {
+  if (a.id === b.id) return true;
+  if (a.invoice && b.invoice) return false;
+  return (
+    fingerprint(a.supplier, a.date, a.paise, a.rows) ===
+    fingerprint(b.supplier, b.date, b.paise, b.rows)
+  );
+}
+export function approve({
+  supplier,
+  date,
+  payment,
+  bill,
+  invoice = "",
+  paidAmount,
+}: Draft): Entry {
   const result = audit(bill);
+  const partPaise =
+    payment === "partial" ? Math.round((paidAmount ?? 0) * 100) : 0;
+  if (
+    payment === "partial" &&
+    (!Number.isSafeInteger(partPaise) ||
+      partPaise <= 0 ||
+      partPaise >= result.due ||
+      Math.abs((paidAmount ?? 0) * 100 - partPaise) > 1e-6)
+  )
+    throw Error("payment");
   if (
     !supplier.trim() ||
     !date ||
     invoiceDate(date) !== date ||
     date > today() ||
-    !["paid", "due"].includes(payment) ||
+    !["paid", "due", "partial"].includes(payment) ||
     result.flag ||
     result.lines.some((r) => !r.label.trim())
   )
     throw Error("review");
   const rows = bill.rows.filter((r) => !r.exclude);
-  const id = JSON.stringify([
-    norm(supplier),
-    date,
-    result.due,
-    rows.map((r) => [norm(r.label), r.amount]).sort(),
-  ]);
+  const id = invoice.trim()
+    ? JSON.stringify(["invoice", norm(supplier), norm(invoice)])
+    : fingerprint(supplier, date, result.due, rows);
   return {
     supplier: supplier.trim(),
+    invoice: invoice.trim(),
+    partPaise,
     date,
     paid: payment === "paid",
     paise: result.due,
@@ -89,11 +164,24 @@ export function approve({ supplier, date, payment, bill }: Draft): Entry {
 export function rupees(p: number) {
   return "₹" + (p / 100).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
+export function unpaid(e: Entry) {
+  return e.paid ? 0 : e.paise - (e.partPaise ?? 0);
+}
+export function supplierDues(records: Entry[]) {
+  const groups = new Map<string, { supplier: string; paise: number }>();
+  for (const e of records) {
+    const k = norm(e.supplier);
+    const group = groups.get(k) ?? { supplier: e.supplier, paise: 0 };
+    group.paise += unpaid(e);
+    groups.set(k, group);
+  }
+  return [...groups.values()].filter((g) => g.paise > 0);
+}
 export function totals(records: Entry[], day = today()) {
   return records.reduce(
     (s, r) => ({
       today: s.today + (r.date === day ? r.paise : 0),
-      due: s.due + (r.paid ? 0 : r.paise),
+      due: s.due + unpaid(r),
     }),
     { today: 0, due: 0 },
   );
@@ -116,6 +204,7 @@ export function inventory(records: Entry[]) {
       )
         continue;
       const unit = row.unit?.trim() || "";
+      if (!unit) continue;
       const key = JSON.stringify([norm(row.label), norm(unit)]);
       const item = items.get(key) ?? {
         name: row.label,
@@ -178,12 +267,15 @@ export function csv(records: Entry[]) {
         "Amount",
         "Discount (first line)",
         "Total (first line)",
+        "Invoice",
+        "Paid (first line)",
+        "Outstanding (first line)",
       ],
       ...records.flatMap((e) =>
         e.rows.map((r, i) => [
           e.date,
           e.supplier,
-          e.paid ? "Paid" : "Due",
+          e.paid ? "Paid" : e.partPaise ? "Partial" : "Due",
           r.label,
           r.qty,
           r.unit,
@@ -191,6 +283,9 @@ export function csv(records: Entry[]) {
           r.amount,
           i ? "" : e.discount / 100,
           i ? "" : e.paise / 100,
+          e.invoice,
+          i ? "" : (e.paise - unpaid(e)) / 100,
+          i ? "" : unpaid(e) / 100,
         ]),
       ),
     ]
@@ -229,7 +324,18 @@ export function ledger(
       const store = tx.objectStore("purchases");
       let q: IDBRequest<Entry[]>;
       if (entry) {
-        if (action === "add") store.add(entry);
+        if (action === "add") {
+          const current = store.getAll();
+          current.onsuccess = () => {
+            if (current.result.some((old) => sameBill(old, entry))) {
+              reject(new DOMException("Already saved", "ConstraintError"));
+              tx.abort();
+              return;
+            }
+            store.add(entry);
+            q = store.getAll();
+          };
+        }
         if (action === "remove") store.delete(entry.id);
         if (action === "settle") {
           const find = store.get(entry.id);
@@ -240,7 +346,8 @@ export function ledger(
           };
         }
       }
-      if (!entry || action !== "settle") q = store.getAll();
+      if (!entry || action === "remove" || action === "list")
+        q = store.getAll();
       tx.oncomplete = () =>
         resolve(q.result.sort((a, b) => b.date.localeCompare(a.date)));
       tx.onabort = () => reject(tx.error);

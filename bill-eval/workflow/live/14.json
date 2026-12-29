@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "ms": 11,
+  "events": [],
+  "bill": {
+    "supplier": "Padma Stores",
+    "date": "28/12/2026",
+    "payment": null,
+    "rows": [
+      {
+        "unit": "pkt",
+        "label": "Rice",
+        "qty": 6,
+        "rate": null,
+        "amount": 300,
+        "evidence": "Rice 6 pkt 58 50 300",
+        "status": "uncertain"
+      },
+      {
+        "unit": "kg",
+        "label": "Dal",
+        "qty": 7,
+        "rate": 45,
+        "amount": 315,
+        "evidence": "Dal 7 kg 45 315",
+        "status": "clear"
+      }
+    ],
+    "total": 605,
+    "discount": 10,
+    "percent": null,
+    "footer": "Discount 10\nTotal 605",
+    "warning": "",
+    "source": "Padma Stores\nInvoice No: K855\n28/12/2026\nProduct Qty Rate Amount\nRice 6 pkt 58 50 300\nDal 7 kg 45 315\nDiscount 10\nTotal 605\nCredit\nSYNTHETIC / TEST ONLY",
+    "route": "Double-check the layout and corrections",
+    "second": "Verify the quantity, unit price, and total amount."
+  }
+}

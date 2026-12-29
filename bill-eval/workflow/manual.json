@@ -1,0 +1,24 @@
+{
+  "m1": "2026-12-29 07:47:52 UTC",
+  "mb1": "2026-12-28\nPadma Stores,K462,Rice,3,kg,41,123,Tea,500,g,0.6,300,0,423,423\nSurya Foods,K907,Rice,3,pkt,101,303,Salt,4,pkt,126,504,5,802,267\nLotus Supply,K253,Rice,1,kg,61,61,Tea,500,g,0.6,300,5,356,0\nSurya Foods,K571,Rice,5,kg,125,625,Tea,500,g,0.6,300,5,920,920\nLotus Supply,K972,Rice,6,pkt,131,786,Tea,500,g,0.6,300,10,1076,358\nPadma Stores,K855,Rice,6,pkt,50,300,Dal,7,kg,45,315,10,605,0\nSurya Foods,K599,Rice,2,kg,109,218,Dal,3,kg,45,135,10,343,343\nPadma Stores,K528,Rice,4,pkt,91,364,Salt,6,pkt,76,456,5,815,0",
+  "balances1": [
+    1420,
+    535,
+    1074,
+    5340
+  ],
+  "end1": "2026-12-29 07:48:12 UTC",
+  "hist1": "Rice kg K462 3@41, K253 1@61, K571 5@125, K599 2@109; 11 kg. Rice pkt K907 3@101 K972 6@131 K855 6@50 K528 4@91; 19 pkt",
+  "h1": "2026-12-29 07:48:19 UTC",
+  "m2": "2026-12-29 07:48:25 UTC",
+  "mb2": "2026-12-29\nPadma Stores,K912,Rice,2,kg,104,208,Tea,500,g,0.6,300,5,503,0\nSurya Foods,K803,Rice,1,pkt,114,114,Dal,3,kg,126,378,5,487,162\nPadma Stores,K969,Rice,6,kg,127,762,Tea,150,g,0.6,90,0,852,852\nSurya Foods,K612,Rice,5,pkt,58,290,Salt,1,pkt,108,108,10,388,388",
+  "balances2": [
+    1923,
+    860,
+    1074,
+    7570
+  ],
+  "end2": "2026-12-29 07:48:43 UTC",
+  "hist2": "Rice kg K912 2@104, K969 6@127 cumulative 19kg; pkt K803 1@114 K612 5@58 cumulative 25pkt",
+  "h2": "2026-12-29 07:48:53 UTC"
+}

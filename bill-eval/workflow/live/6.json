@@ -1,0 +1,38 @@
+{
+  "status": 200,
+  "ms": 5,
+  "events": [],
+  "bill": {
+    "supplier": "Surya Foods",
+    "date": "28/12/2026",
+    "payment": "Part paid",
+    "rows": [
+      {
+        "unit": "pkt",
+        "label": "Rice",
+        "qty": 3,
+        "rate": 101,
+        "amount": 303,
+        "evidence": "Rice 3 pkt 101 303",
+        "status": "clear"
+      },
+      {
+        "unit": "pkt",
+        "label": "Salt",
+        "qty": 4,
+        "rate": 126,
+        "amount": 504,
+        "evidence": "Salt 4 pkt 126 504",
+        "status": "clear"
+      }
+    ],
+    "total": 802,
+    "discount": 5,
+    "percent": null,
+    "footer": "Discount 5\nTotal 802",
+    "warning": "Part paid: 267 indicates a partial payment of 267 but the final payable total is not explicitly stated; the total 802 and part paid 267 are both present but the remaining balance is not explicitly given as a separate line.",
+    "source": "Surya Foods\nInvoice No: K907 28/12/2026\nProduct Qty Rate Amount\nRice 3 pkt 101 303\nSalt 4 pkt 126 504\nDiscount 5\nTotal 802\nPart paid: 267\nSYNTHETIC / TEST ONLY",
+    "route": "Double-check the layout and corrections",
+    "second": "Verify if the discount is 5 units or 5 percent."
+  }
+}

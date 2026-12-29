@@ -32,7 +32,13 @@ export function features(rgba: Uint8ClampedArray) {
   };
 }
 export function similarity(a: Frame, b: Frame) {
-  return a.signature.reduce((s, v, i) => s + v * b.signature[i], 0);
+  const dot = a.signature.reduce((s, v, i) => s + v * b.signature[i], 0);
+  if (dot > 0.87 || a.signature.length !== 768) return dot;
+  // A camera flip can put the same invoice upside down.
+  return Math.max(
+    dot,
+    a.signature.reduce((s, v, i) => s + v * b.signature[767 - i], 0),
+  );
 }
 export function choose(frames: Frame[]) {
   const winners: Frame[] = [];

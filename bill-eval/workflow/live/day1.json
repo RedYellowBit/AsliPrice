@@ -1,0 +1,307 @@
+{
+  "day": 1,
+  "posting": 34568,
+  "lookup": 167,
+  "actions": [
+    "scan",
+    "batch",
+    "evidence",
+    "close",
+    "save",
+    "evidence",
+    "close",
+    "save",
+    "evidence",
+    "close",
+    "save",
+    "evidence",
+    "close",
+    "save",
+    "evidence",
+    "close",
+    "save",
+    "evidence",
+    "close",
+    "skip-duplicate",
+    "evidence",
+    "close",
+    "field:Rate",
+    "verify",
+    "save",
+    "evidence",
+    "close",
+    "save",
+    "evidence",
+    "close",
+    "save",
+    "evidence",
+    "close",
+    "skip-duplicate",
+    "supplier-balances",
+    "inventory",
+    "open-history",
+    "open-history"
+  ],
+  "postingActions": 35,
+  "fields": 1,
+  "dues": [
+    "Lotus Supply · ₹1,074",
+    "Padma Stores · ₹1,420",
+    "Surya Foods · ₹535"
+  ],
+  "history": [
+    "Rice\n11 kg\nLotus Supply\n\n2026-12-28 · Lotus Supply · 1 kg × ₹61 → ₹61\n\n2026-12-28 · Padma Stores · 3 kg × ₹41 → ₹123\n\n2026-12-28 · Surya Foods · 5 kg × ₹125 → ₹625\n\n2026-12-28 · Surya Foods · 2 kg × ₹109 → ₹218",
+    "Rice\n19 pkt\nLotus Supply\n\n2026-12-28 · Lotus Supply · 6 pkt × ₹131 → ₹786\n\n2026-12-28 · Padma Stores · 4 pkt × ₹91 → ₹364\n\n2026-12-28 · Padma Stores · 6 pkt × ₹50 → ₹300\n\n2026-12-28 · Surya Foods · 3 pkt × ₹101 → ₹303"
+  ],
+  "saved": [
+    {
+      "supplier": "Lotus Supply",
+      "invoice": "K253",
+      "partPaise": 0,
+      "date": "2026-12-28",
+      "paid": false,
+      "paise": 35600,
+      "discount": 500,
+      "rows": [
+        {
+          "unit": "kg",
+          "label": "Rice",
+          "qty": 1,
+          "rate": 61,
+          "amount": 61,
+          "evidence": "Rice 1 kg 61 61",
+          "status": "clear"
+        },
+        {
+          "unit": "g",
+          "label": "Tea",
+          "qty": 500,
+          "rate": 0.6,
+          "amount": 300,
+          "evidence": "Tea 500g 0.6 300",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"lotus supply\",\"k253\"]",
+      "source": "Lotus Supply\nInvoice No: K253\n28/12/2026\nProduct Qty Rate Amount\nRice 1 kg 61 61\nTea 500g 0.6 300\nDiscount 5\nTotal 356\nCredit\nSYNTHETIC / TEST ONLY"
+    },
+    {
+      "supplier": "Lotus Supply",
+      "invoice": "K972",
+      "partPaise": 35800,
+      "date": "2026-12-28",
+      "paid": false,
+      "paise": 107600,
+      "discount": 1000,
+      "rows": [
+        {
+          "unit": "pkt",
+          "label": "Rice",
+          "qty": 6,
+          "rate": 131,
+          "amount": 786,
+          "evidence": "Rice 6 pkt 131 786",
+          "status": "clear"
+        },
+        {
+          "unit": "g",
+          "label": "Tea",
+          "qty": 500,
+          "rate": 0.6,
+          "amount": 300,
+          "evidence": "Tea 500 g 0.6 300",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"lotus supply\",\"k972\"]",
+      "source": "Lotus Supply\nInvoice No: K972\n28/12/2026\nProduct Qty Rate Amount\nRice 6 pkt 131 786\nTea 500 g 0.6 300\nDiscount 10\nTotal 1076\nPart paid: 358\nSYNTHETIC / TEST ONLY"
+    },
+    {
+      "supplier": "Padma Stores",
+      "invoice": "K462",
+      "partPaise": 0,
+      "date": "2026-12-28",
+      "paid": true,
+      "paise": 42300,
+      "discount": 0,
+      "rows": [
+        {
+          "unit": "kg",
+          "label": "Rice",
+          "qty": 3,
+          "rate": 41,
+          "amount": 123,
+          "evidence": "Rice 3 kg 41 123",
+          "status": "clear"
+        },
+        {
+          "unit": "g",
+          "label": "Tea",
+          "qty": 500,
+          "rate": 0.6,
+          "amount": 300,
+          "evidence": "Tea 500 g 0.6 300",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"padma stores\",\"k462\"]",
+      "source": "Padma Stores\nInvoice No: K462 28/12/2026\nProduct Qty Rate Amount\nRice 3 kg 41 123\nTea 500 g 0.6 300\nTotal 423\nPaid\nSYNTHETIC / TEST ONLY"
+    },
+    {
+      "supplier": "Padma Stores",
+      "invoice": "K528",
+      "partPaise": 0,
+      "date": "2026-12-28",
+      "paid": false,
+      "paise": 81500,
+      "discount": 500,
+      "rows": [
+        {
+          "unit": "pkt",
+          "label": "Rice",
+          "qty": 4,
+          "rate": 91,
+          "amount": 364,
+          "evidence": "Rice 4 pkt 91 364",
+          "status": "clear"
+        },
+        {
+          "unit": "pkt",
+          "label": "Salt",
+          "qty": 6,
+          "rate": 76,
+          "amount": 456,
+          "evidence": "Salt 6 pkt 76 456",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"padma stores\",\"k528\"]",
+      "source": "Padma Stores\nInvoice No: K528 28/12/2026\nProduct Qty Rate Amount\nRice 4 pkt 91 364\nSalt 6 pkt 76 456\nDiscount 5\nTotal 815\nCredit\nSYNTHETIC / TEST ONLY"
+    },
+    {
+      "supplier": "Padma Stores",
+      "invoice": "K855",
+      "partPaise": 0,
+      "date": "2026-12-28",
+      "paid": false,
+      "paise": 60500,
+      "discount": 1000,
+      "rows": [
+        {
+          "unit": "pkt",
+          "label": "Rice",
+          "qty": 6,
+          "rate": 50,
+          "amount": 300,
+          "evidence": "Rice 6 pkt 58 50 300",
+          "status": "uncertain",
+          "checked": true
+        },
+        {
+          "unit": "kg",
+          "label": "Dal",
+          "qty": 7,
+          "rate": 45,
+          "amount": 315,
+          "evidence": "Dal 7 kg 45 315",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"padma stores\",\"k855\"]",
+      "source": "Padma Stores\nInvoice No: K855\n28/12/2026\nProduct Qty Rate Amount\nRice 6 pkt 58 50 300\nDal 7 kg 45 315\nDiscount 10\nTotal 605\nCredit\nSYNTHETIC / TEST ONLY"
+    },
+    {
+      "supplier": "Surya Foods",
+      "invoice": "K571",
+      "partPaise": 0,
+      "date": "2026-12-28",
+      "paid": true,
+      "paise": 92000,
+      "discount": 500,
+      "rows": [
+        {
+          "unit": "kg",
+          "label": "Rice",
+          "qty": 5,
+          "rate": 125,
+          "amount": 625,
+          "evidence": "Rice 5 kg 125 625",
+          "status": "clear"
+        },
+        {
+          "unit": "g",
+          "label": "Tea",
+          "qty": 500,
+          "rate": 0.6,
+          "amount": 300,
+          "evidence": "Tea 500 g 0.6 300",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"surya foods\",\"k571\"]",
+      "source": "Surya Foods\nInvoice No: K571 28/12/2026\nProduct Qty Rate Amount\nRice 5 kg 125 625\nTea 500 g 0.6 300\nDiscount 5\nTotal 920\nPaid\nSYNTHETIC / TEST ONLY"
+    },
+    {
+      "supplier": "Surya Foods",
+      "invoice": "K599",
+      "partPaise": 0,
+      "date": "2026-12-28",
+      "paid": true,
+      "paise": 34300,
+      "discount": 1000,
+      "rows": [
+        {
+          "unit": "kg",
+          "label": "Rice",
+          "qty": 2,
+          "rate": 109,
+          "amount": 218,
+          "evidence": "Rice 2 kg 109 218",
+          "status": "clear"
+        },
+        {
+          "unit": "kg",
+          "label": "Dal",
+          "qty": 3,
+          "rate": 45,
+          "amount": 135,
+          "evidence": "Dal 3 kg 45 135",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"surya foods\",\"k599\"]",
+      "source": "Surya Foods\nInvoice No: K599\n28/12/2026\nProduct Qty Rate Amount\nRice 2 kg 109 218\nDal 3 kg 45 135\nDiscount 10\nTotal 343\nPaid\nSYNTHETIC / TEST ONLY"
+    },
+    {
+      "supplier": "Surya Foods",
+      "invoice": "K907",
+      "partPaise": 26700,
+      "date": "2026-12-28",
+      "paid": false,
+      "paise": 80200,
+      "discount": 500,
+      "rows": [
+        {
+          "unit": "pkt",
+          "label": "Rice",
+          "qty": 3,
+          "rate": 101,
+          "amount": 303,
+          "evidence": "Rice 3 pkt 101 303",
+          "status": "clear"
+        },
+        {
+          "unit": "pkt",
+          "label": "Salt",
+          "qty": 4,
+          "rate": 126,
+          "amount": 504,
+          "evidence": "Salt 4 pkt 126 504",
+          "status": "clear"
+        }
+      ],
+      "id": "[\"invoice\",\"surya foods\",\"k907\"]",
+      "source": "Surya Foods\nInvoice No: K907 28/12/2026\nProduct Qty Rate Amount\nRice 3 pkt 101 303\nSalt 4 pkt 126 504\nDiscount 5\nTotal 802\nPart paid: 267\nSYNTHETIC / TEST ONLY"
+    }
+  ]
+}

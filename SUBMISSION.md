@@ -15,8 +15,12 @@ AsliPrice helps a kirana shopkeeper turn a short video of supplier bills into a 
 5. Check the two khata entries and expand rice in **Inventory**. The recorded purchases total 7 kg across both suppliers. The home screen counts purchases on their invoice date, so ₹960 appears under today's purchases only on 28 December in India.
 6. From home choose Telugu and **Ask by voice**. Ask “సరఫరాదారులకు నేను ఇంకా ఎంత చెల్లించాలి?” The two test bills alone leave ₹490 due. Mark the second bill paid only to test full settlement. The outstanding amount becomes zero.
 
+## Two-day bookkeeping test
+
+The [measured workflow](bill-eval/workflow/README.md) used ten synthetic supplier images followed by five more. After one rate correction and three duplicate skips, the 12 purchases totalled ₹7,570 with ₹3,857 outstanding. The calculator and text register agreed. Automation reduced retyping in this exercise. Human speed and [ChatGPT spreadsheet performance](bill-eval/workflow/CHATGPT.md) remain unmeasured.
+
 ## Scope
 
 The [eight integration paths](README.md#live-integration-paths) serve document reading, interpretation, uncertainty review, speech and drafting. The browser decides whether arithmetic balances. No model can approve a record. The [auditor](https://asliprice.vercel.app/?audit) retains the editable Dictate message. [Compare offers](https://asliprice.vercel.app/?offers) remains available under Other tools.
 
-This prototype keeps a single INR purchase register per browser profile. Keep paper originals and export CSV regularly. Partial payments, sales and remaining stock are outside this release. [Radha’s evening at the kirana store](DEMO.md) is an illustrated dramatization with real application recordings and synthetic bills. The [earlier ten-image comparison](bill-eval/comparison/README.md) and [other results](bill-eval/README.md) are separate from the shop exercise. Physical handwritten Indian bills and an independent ChatGPT comparison remain unverified.
+This prototype keeps a single INR purchase register per browser profile. Keep paper originals and export CSV regularly. Confirm part payments at entry and view the remainder by supplier. Later settlement is in full only. Sales and remaining stock are outside this release. [Radha’s evening at the kirana store](DEMO.md) is an illustrated dramatization with real application recordings and synthetic bills. The [earlier ten-image comparison](bill-eval/comparison/README.md) and [other results](bill-eval/README.md) are separate from the shop exercise. Physical handwritten Indian bills and an independent ChatGPT comparison remain unverified.

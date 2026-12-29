@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "ms": 2902,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Surya Foods",
+    "date": "28/12/2026",
+    "payment": "Paid",
+    "rows": [
+      {
+        "unit": "kg",
+        "label": "Rice",
+        "qty": 2,
+        "rate": 109,
+        "amount": 218,
+        "evidence": "Rice 2 kg 109 218",
+        "status": "clear"
+      },
+      {
+        "unit": "kg",
+        "label": "Dal",
+        "qty": 3,
+        "rate": 45,
+        "amount": 135,
+        "evidence": "Dal 3 kg 45 135",
+        "status": "clear"
+      }
+    ],
+    "total": 343,
+    "discount": 10,
+    "percent": null,
+    "footer": "Discount 10\nTotal 343",
+    "warning": "",
+    "source": "Surya Foods\nInvoice No: K599\n28/12/2026\nProduct Qty Rate Amount\nRice 2 kg 109 218\nDal 3 kg 45 135\nDiscount 10\nTotal 343\nPaid\nSYNTHETIC / TEST ONLY",
+    "route": "Check each charge",
+    "second": ""
+  }
+}

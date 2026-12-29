@@ -7,6 +7,7 @@ const { default: app } = await import("../../server.mjs");
 const s = app.listen(0, "127.0.0.1");
 await new Promise((r) => s.once("listening", r));
 const voice = process.argv.includes("--voice");
+const hindi = process.argv.includes("--hindi");
 const browser = await chromium.launch({
   channel: "chrome",
   args: voice
@@ -14,7 +15,11 @@ const browser = await chromium.launch({
         "--use-fake-ui-for-media-stream",
         "--use-fake-device-for-media-stream",
         "--use-file-for-fake-audio-capture=" +
-          resolve("bill-eval/shop/question-te.wav") +
+          resolve(
+            hindi
+              ? "bill-eval/workflow/question-hi.wav"
+              : "bill-eval/shop/question-te.wav",
+          ) +
           "%noloop",
       ]
     : [],
@@ -131,7 +136,7 @@ try {
   assert.equal(data.split("\r\n").length, 5);
   if (voice) {
     await btn("Home").tap();
-    await p.locator(".top select").selectOption("te-IN");
+    await p.locator(".top select").selectOption(hindi ? "hi-IN" : "te-IN");
     await p.locator("button.big").last().tap();
     await p.locator("button.primary").tap();
     await p.waitForTimeout(4200);
@@ -140,8 +145,11 @@ try {
     await p.waitForFunction(
       () => document.querySelector("audio")?.duration > 0,
     );
-    assert.match(await p.locator("h2").innerText(), /490|౪౯౦/);
-    console.log("Telugu voice", await p.locator("h2").innerText());
+    assert.match(await p.locator("h2").innerText(), /490|౪౯౦|४९०/);
+    console.log(
+      hindi ? "Hindi voice" : "Telugu voice",
+      await p.locator("h2").innerText(),
+    );
     await fits();
     await p.locator(".top select").selectOption("en-IN");
     await btn("Home").tap();
@@ -160,10 +168,28 @@ try {
     () => document.querySelectorAll(".balance strong")[1]?.textContent === "₹0",
   );
   if (!process.argv.includes("--live")) {
+    let failures = 0;
+    await p.route(
+      "**/api/bill",
+      (route) => {
+        failures++;
+        return failures === 1
+          ? route.abort("connectionreset")
+          : route.fulfill({ status: 502, body: "Unavailable" });
+      },
+      { times: 2 },
+    );
     await btn("Scan bills").tap();
     await p
       .locator('input[accept="image/*"]')
       .setInputFiles("bill-eval/shop/0.jpg");
+    for (const label of ["Rotate 90° and retry", "Retry"]) {
+      await btn(label).waitFor();
+      assert.equal(await save.count(), 0);
+      assert.equal(await count(), 2);
+      await btn(label).tap();
+    }
+    assert.equal(failures, 2);
     await p.getByText(/Already saved/).waitFor();
     assert.ok(await save.isDisabled());
     assert.equal(await count(), 2);

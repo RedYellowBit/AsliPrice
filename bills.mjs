@@ -1,13 +1,23 @@
 import { z } from "zod";
-const amount = z.number().min(0).max(1e7).nullable();
+// Missing numbers must remain unknown. A missing key must not discard sibling rows.
+const amount = z.number().min(0).max(1e7).nullable().default(null);
+const optionalText = (limit) =>
+  z
+    .string()
+    .max(limit)
+    .nullish()
+    .transform((s) => s ?? "");
 const entry = z.object({
   unit: z.string().max(24).nullish(),
   label: z.string().max(100),
   qty: amount,
   rate: amount,
   amount,
-  evidence: z.string().max(500),
-  status: z.enum(["clear", "uncertain", "crossed"]),
+  evidence: optionalText(500),
+  status: z
+    .enum(["clear", "uncertain", "crossed"])
+    .nullish()
+    .transform((s) => s ?? "uncertain"),
 });
 const schema = z.object({
   supplier: z.string().max(120).nullish(),
@@ -17,8 +27,8 @@ const schema = z.object({
   total: amount,
   discount: amount,
   percent: amount,
-  footer: z.string().max(800),
-  warning: z.string().max(400),
+  footer: optionalText(800),
+  warning: optionalText(400),
 });
 const prompt =
   'Read one receipt as {"rows":[{"label":"item","qty":number,"rate":number,"amount":number,"evidence":"literal row copied from source","status":"clear|uncertain|crossed"}],"total":number,"discount":number,"percent":number,"footer":"literal discount and final total lines","warning":""}. Preserve duplicates, order and cancellations. Include each charge including added taxes and fees as separate rows. Skip subtotals, payments, suggestions, inclusive taxes and intermediate totals. Use only explicit numbers. Never compute, infer unit prices or default quantities. Missing numbers null. Discount is positive flat bill reduction, percent only bill discount percentage. Mark unclear digits and overwritten rows uncertain. Describe unsupported adjustments, non-bills, missing rows, ambiguous corrections or multiple totals in warning. No markdown.';
@@ -188,14 +198,25 @@ export async function readBill(source, interpret, sarvam) {
     bill[k] = v;
   }
   if (!compact(source).includes(compact(bill.footer))) bill.footer = "";
-  const totals = lines.filter((l) =>
-    /^(?:(?:grand |net )?total|am(?:oun)?t due|balance due|कुल|మొత్తం)\s*[: ]*\s*(?:rs\.?|[$₹])?\s*\d+(?:\.\d{1,2})?$/i.test(
+  const partial = lines.some((l) =>
+    /^(?:part(?:ially)?\s+paid|advance paid|amount paid|part payment)\b/i.test(
       l,
     ),
+  );
+  const totals = lines.filter(
+    (l) =>
+      !(partial && /^(?:balance|amount|amt)\s+due\b/i.test(l)) &&
+      /^(?:(?:grand |net )?total|am(?:oun)?t due|balance due|कुल|మొత్తం)\s*[: ]*\s*(?:rs\.?|[$₹])?\s*\d+(?:\.\d{1,2})?$/i.test(
+        l,
+      ),
   );
   if (totals.length === 1) {
     bill.total = Number(totals[0].match(/\d+(?:\.\d+)?$/)[0]);
     bill.footer = totals[0];
+  }
+  if (partial && !totals.length) {
+    bill.total = null;
+    bill.warning = "Confirm the full invoice total before deducting payments.";
   }
   if (totals.length > 1) {
     bill.total = null;

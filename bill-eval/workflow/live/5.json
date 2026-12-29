@@ -1,0 +1,55 @@
+{
+  "status": 200,
+  "ms": 4198,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ],
+    [
+      "gemma4",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Lotus Supply",
+    "date": "28/12/2026",
+    "payment": null,
+    "rows": [
+      {
+        "unit": "pkt",
+        "label": "Rice",
+        "qty": 6,
+        "rate": 131,
+        "amount": 786,
+        "evidence": "Rice 6 pkt 131 786",
+        "status": "clear"
+      },
+      {
+        "unit": "g",
+        "label": "Tea",
+        "qty": 500,
+        "rate": 0.6,
+        "amount": 300,
+        "evidence": "Tea 500 g 0.6 300",
+        "status": "clear"
+      }
+    ],
+    "total": 1076,
+    "discount": 10,
+    "percent": null,
+    "footer": "Discount 10\nTotal 1076",
+    "warning": "Compare the written discount and total with the photo.",
+    "source": "Lotus Supply\nInvoice No: K972\n28/12/2026\nProduct Qty Rate Amount\nRice 6 pkt 131 786\nTea 500 g 0.6 300\nDiscount 10\nTotal 1076\nPart paid: 358\nSYNTHETIC / TEST ONLY",
+    "route": "Double-check the layout and corrections",
+    "second": "Verify if the discount is a flat amount or a percentage."
+  }
+}

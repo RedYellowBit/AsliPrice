@@ -1,0 +1,55 @@
+{
+  "status": 200,
+  "ms": 3257,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ],
+    [
+      "gemma4",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Surya Foods",
+    "date": "29/12/2026",
+    "payment": null,
+    "rows": [
+      {
+        "unit": "pkt",
+        "label": "Rice",
+        "qty": 1,
+        "rate": 114,
+        "amount": 114,
+        "evidence": "Rice 1 pkt 114 114",
+        "status": "clear"
+      },
+      {
+        "unit": "kg",
+        "label": "Dal",
+        "qty": 3,
+        "rate": 126,
+        "amount": 378,
+        "evidence": "Dal 3 kg 126 378",
+        "status": "clear"
+      }
+    ],
+    "total": 487,
+    "discount": 5,
+    "percent": null,
+    "footer": "Discount 5\nTotal 487",
+    "warning": "Part paid is an explicit payment status of part paid. No warning.",
+    "source": "Surya Foods\nInvoice No: K803 29/12/2026\nProduct Qty Rate Amount\nRice 1 pkt 114 114\nDal 3 kg 126 378\nDiscount 5\nTotal 487\nPart paid: 162\nSYNTHETIC / TEST ONLY",
+    "route": "Double-check the layout and corrections",
+    "second": "Verify if the discount is 5 units of currency or 5 percent."
+  }
+}

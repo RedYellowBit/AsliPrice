@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "ms": 3459,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Surya Foods",
+    "date": "28/12/2026",
+    "payment": "Paid",
+    "rows": [
+      {
+        "unit": "kg",
+        "label": "Rice",
+        "qty": 5,
+        "rate": 125,
+        "amount": 625,
+        "evidence": "Rice 5 kg 125 625",
+        "status": "clear"
+      },
+      {
+        "unit": "g",
+        "label": "Tea",
+        "qty": 500,
+        "rate": 0.6,
+        "amount": 300,
+        "evidence": "Tea 500 g 0.6 300",
+        "status": "clear"
+      }
+    ],
+    "total": 920,
+    "discount": 5,
+    "percent": null,
+    "footer": "Discount 5\nTotal 920",
+    "warning": "",
+    "source": "Surya Foods\nInvoice No: K571 28/12/2026\nProduct Qty Rate Amount\nRice 5 kg 125 625\nTea 500 g 0.6 300\nDiscount 5\nTotal 920\nPaid\nSYNTHETIC / TEST ONLY",
+    "route": "Check each charge",
+    "second": ""
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": 200,
+  "ms": 3015,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Padma Stores",
+    "date": "28/12/2026",
+    "payment": "Credit",
+    "rows": [
+      {
+        "unit": "pkt",
+        "label": "Rice",
+        "qty": 4,
+        "rate": 91,
+        "amount": 364,
+        "evidence": "Rice 4 pkt 91 364",
+        "status": "clear"
+      },
+      {
+        "unit": "pkt",
+        "label": "Salt",
+        "qty": 6,
+        "rate": 76,
+        "amount": 456,
+        "evidence": "Salt 6 pkt 76 456",
+        "status": "clear"
+      }
+    ],
+    "total": 815,
+    "discount": 5,
+    "percent": null,
+    "footer": "Discount 5\nTotal 815",
+    "warning": "",
+    "source": "Padma Stores\nInvoice No: K528 28/12/2026\nProduct Qty Rate Amount\nRice 4 pkt 91 364\nSalt 6 pkt 76 456\nDiscount 5\nTotal 815\nCredit\nSYNTHETIC / TEST ONLY",
+    "route": "Check each charge",
+    "second": ""
+  }
+}

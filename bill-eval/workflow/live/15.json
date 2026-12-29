@@ -1,0 +1,55 @@
+{
+  "status": 200,
+  "ms": 3086,
+  "events": [
+    [
+      "doc-ai/v1",
+      201
+    ],
+    [
+      "sarvam-105b",
+      200
+    ],
+    [
+      "sarvam-prism",
+      200
+    ],
+    [
+      "gemma4",
+      200
+    ]
+  ],
+  "bill": {
+    "supplier": "Surya Foods",
+    "date": "29/12/2026",
+    "payment": "Paid",
+    "rows": [
+      {
+        "unit": "pkt",
+        "label": "Rice",
+        "qty": 5,
+        "rate": 58,
+        "amount": 290,
+        "evidence": "Rice 5 pkt 58 290",
+        "status": "clear"
+      },
+      {
+        "unit": "pkt",
+        "label": "Salt",
+        "qty": 1,
+        "rate": 108,
+        "amount": 108,
+        "evidence": "Salt 1 pkt 108 108",
+        "status": "clear"
+      }
+    ],
+    "total": 388,
+    "discount": 10,
+    "percent": null,
+    "footer": "Discount 10\nTotal 388",
+    "warning": "Compare the written discount and total with the photo.",
+    "source": "Surya Foods\nInvoice No: K612 29/12/2026\nProduct Qty Rate Amount\nRice 5 pkt 58 290\nSalt 1 pkt 108 108\nDiscount 10\nTotal 388\nPaid\nSYNTHETIC / TEST ONLY",
+    "route": "Check each charge",
+    "second": "Verify if the discount is a flat amount or a percentage."
+  }
+}

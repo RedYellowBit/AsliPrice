@@ -193,7 +193,7 @@ app.use(
     clients.set(ip, count);
     next();
   },
-  express.raw({ type: () => true, limit: "4mb" }),
+  express.raw({ type: () => true, limit: "4mb", inflate: false }),
 );
 
 app.post("/api/:action", async (req, res) => {
