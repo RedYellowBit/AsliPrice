@@ -54,7 +54,6 @@ try {
   await snap("reading");
   await page.locator(".confirm").waitFor({ timeout: 92000 });
   await widths();
-  console.log(await page.locator("main").innerText());
   await page
     .locator("details")
     .first()
@@ -99,13 +98,11 @@ try {
       await click("Stop recording");
       if (action === "Ask") {
         await page.getByText(/Heard/).waitFor();
-        console.log(await page.innerText(".voice"));
         await snap("ask");
       } else {
         await page.waitForFunction(
           () => document.querySelector("textarea").value.length > 0,
         );
-        console.log(await page.inputValue("textarea"));
         await page.locator("textarea").scrollIntoViewIfNeeded();
         await snap("draft");
       }

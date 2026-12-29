@@ -42,7 +42,6 @@ try {
   } else {
     await page.getByText("Read offers").click();
     await page.locator(".terms,.warn").first().waitFor({ timeout: 95000 });
-    console.log(offers);
     await checkWidth();
     for (const select of await page
       .locator(".terms > label:not(.benefit) select")
@@ -57,7 +56,6 @@ try {
     await fee.fill("10");
     await page.locator("fieldset > .check input").check();
     await page.getByText("Compare offers").click();
-    console.log(await page.locator("article").innerText());
     await checkWidth();
     assert.match(
       await page.locator("article").innerText(),

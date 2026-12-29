@@ -44,7 +44,7 @@ The [original snapshot](https://github.com/RedYellowBit/AsliPrice/tree/a886fd1a6
 
 [Raw observations](observed.jsonl) · [Case results](results.csv) · [Metrics](results.json). All 22 paired outcomes were checked against the built browser UI at 360 px with recorded responses. Standalone ID 15 was assessed through the calculator only. No synthetic cases entered the benchmark.
 
-From a clean checkout with Node 26, Chrome and Git, run these commands in PowerShell from the project root. Offline replay uses the original source checked against its archived hashes. It writes separate replay files.
+Use a separate checkout of [fb17e18](https://github.com/RedYellowBit/AsliPrice/tree/fb17e18d63bbe8fdc27dbe607301238aa1ecb7d1) with the **benchmark-v1** tag available. The source hashes are specific to that revision. With Node 26, Chrome and Git, run these commands in PowerShell from that checkout's root. Offline replay writes separate replay files.
 
 ```powershell
 npm ci

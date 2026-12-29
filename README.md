@@ -88,9 +88,15 @@ Use Node.js 26. Run `npm ci`, copy `.env.example` to `.env`, and set `SARVAM_API
 - `node smoke.mjs` runs an optional Chrome test against the running local server. It uses the two example screenshots and makes billable Sarvam calls on a cold cache. Set `OFFLINE_ONLY=1` for layout and interrupted-request checks without Sarvam calls. Set `APP_URL` to test a deployment.
 - For Vercel use the Vite preset, set the key as a sensitive production variable, and deploy with `vercel --prod`. The function in `api/` serves the Express endpoints. The original deployment used the CLI.
 
-## Verification · December 25, 2026
+## Release verification · December 29, 2026
 
-The [updated benchmark](evaluation-v2/README.md) compares the fixes to the [frozen baseline](https://github.com/RedYellowBit/AsliPrice/tree/benchmark-v1/evaluation). Run the original evaluation scripts only in a checkout of that tag. The current build passed 32 offline tests. All 15 original pair decisions matched on replay. Five of seven fresh pairs matched, with two unresolved comparisons.
+Node 26 clean installation, 59 offline tests, the production build, controlled mobile and camera tests, and the [two-day register replay](bill-eval/workflow/README.md) passed on Windows. The [ten-image scorer](bill-eval/comparison/README.md) reproduced the archived reports. Chrome replay uses recorded service outputs. The browser driver reads the manual register to correct fields after extraction. Its elapsed time excludes human decision-making. The independent ChatGPT comparison remains pending.
+
+Trace document parsing, interpretation, speech recognition, translation, synthesis and dictation in [server.mjs](server.mjs). [bills.mjs](bills.mjs) applies Prism routing and optional Gemma review. [Shop](Shop.tsx) and the [auditor](Auditor.tsx) present the results. [Recorded supplier responses](bill-eval/workflow/live) include document service events. Speech checks and their limits are documented in the [workflow report](bill-eval/workflow/README.md#release-checks).
+
+## Offer verification · December 25, 2026
+
+The [updated offer benchmark](evaluation-v2/README.md) compares revision `fb17e18` to the [frozen baseline](https://github.com/RedYellowBit/AsliPrice/tree/benchmark-v1/evaluation). Use those respective revisions for historical scripts. All 15 original pair decisions matched on replay. Five of seven fresh pairs matched, with two unresolved comparisons.
 
 The earlier live example flow returned ₹150 net savings for B and a ₹60 advantage. The browser test checked horizontal fit at 320, 390 and 1280 pixels, interrupted both uploads, retried with the images retained and verified that an unanswered fee blocked comparison. A live Hindi voice request returned the expected 116. Browser emulation does not cover physical devices.
 

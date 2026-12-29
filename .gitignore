@@ -8,3 +8,12 @@ dist/
 
 field-study/
 .local/
+.npmrc
+.envrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
+evaluation-v2/replay.csv
+evaluation-v2/replay.json

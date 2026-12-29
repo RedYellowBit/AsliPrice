@@ -31,6 +31,8 @@ The calculator run finished the first batch sooner and needed no network. In Asl
 
 ## Reproduce and check
 
+The test driver has a fixed photo-to-register mapping, including which images repeat, and supplies the known dates and corrected values during review. It only clicks **Skip bill** for duplicates when the application displays the duplicate warning. The mapping is test-only. Evaluate extraction on the saved first responses before any corrections. The final register measures assisted posting with known corrections, so it cannot establish autonomous extraction accuracy or the effort required to spot an error.
+
 From the repository root run `python bill-eval/workflow/verify.py` to check the packs, hashes, Decimal arithmetic, both registers, supplier balances and grouped rice quantities independently of the app. Use a normal Git checkout for the original Windows key line endings. Run `npm run build` then `node --env-file=.env bill-eval/workflow/run.mjs` for offline replay with Chrome. Add `--live` only for a new credit-consuming run. Outputs go to a new ignored directory. Do not regenerate fixtures or overwrite the archived results.
 
 ## Release checks

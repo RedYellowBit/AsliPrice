@@ -63,7 +63,7 @@ try {
     assert.ok(res.ok);
     const record = { ms: Date.now() - begin, bill: await res.json() };
     fs.writeFileSync(dir + i + ".json", JSON.stringify(record, null, 2));
-    console.log(record.ms, JSON.stringify(record.bill));
+    console.log("Frame", i, record.ms, "ms");
   }
 } finally {
   await browser.close();

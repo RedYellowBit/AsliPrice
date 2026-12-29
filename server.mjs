@@ -299,9 +299,33 @@ app.use("/api", (err, req, res, next) => {
     );
 });
 if (process.argv.includes("--dev")) {
-  const { createServer } = await import("vite");
+  const { createServer, normalizePath } = await import("vite");
+  // Match private folders inside this checkout, even when its parent is named .local.
+  const root = normalizePath(process.cwd()).replace(/([*?\[\]{}()!+@])/g, "\\$1");
   app.use(
-    (await createServer({ server: { middlewareMode: true } })).middlewares,
+    (
+      await createServer({
+        server: {
+          middlewareMode: true,
+          fs: {
+            // Git exclusions alone do not keep private files off the dev server.
+            deny: [
+              ".env",
+              ".env.*",
+              ".npmrc",
+              ".yarnrc.yml",
+              "*.{crt,pem,key,p12,pfx,cer,der}",
+              "**/.git/**",
+              ".envrc",
+              ".netrc",
+              `${root}/.local/**`,
+              `${root}/.vercel/**`,
+              `${root}/field-study/**`,
+            ],
+          },
+        },
+      })
+    ).middlewares,
   );
 } else app.use(express.static("dist"));
 export default app;

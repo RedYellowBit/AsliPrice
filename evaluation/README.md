@@ -53,7 +53,7 @@ Nearest-rank percentiles, one trial each. Image timing covers fetch to parsed re
 
 ## Reproduce
 
-From the repository root with Node 26 and installed dependencies, run the following. The scripts verify SHA-256 hashes, including the exact source bytes. Preserve original line endings.
+Use a separate checkout of the **benchmark-v1** tag with Node 26. From that checkout's root, run the following. The scripts verify SHA-256 hashes, including the exact source bytes. Preserve original line endings. Running the scorer against the current application fails the source check by design.
 
 ```sh
 node evaluation/score.mjs

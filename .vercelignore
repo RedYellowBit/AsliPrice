@@ -9,5 +9,11 @@ evaluation-v2
 
 field-study
 .local
+.npmrc
+.netrc
+*.pem
+*.key
+*.p12
+*.pfx
 bill-eval
 *.mp4
