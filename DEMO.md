@@ -1,25 +1,24 @@
-# AsliPrice · Film notes
+# Radha’s evening at the kirana store
 
-[Landscape 1920 × 1080](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4) · [Social 1080 × 1350](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [English subtitles](AsliPrice.srt)
+[Landscape · 1920 × 1080](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4) · [Social · 1080 × 1350](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [English subtitles](AsliPrice.srt)
 
-[Previous landscape master](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/d2be8a07a2a489605db79c337408a1cd9d00a41a/AsliPrice.mp4) · [Previous social master](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/d2be8a07a2a489605db79c337408a1cd9d00a41a/AsliPrice-social.mp4) · [Earlier credits](https://github.com/RedYellowBit/AsliPrice/blob/d2be8a07a2a489605db79c337408a1cd9d00a41a/DEMO.md)
+Radha asks about a missing discount during the evening rush. When Uncle checks the figures, she notices a second problem on his counter. The supplier bills are piling up beside his handwritten khata.
 
-## What was filmed
+## What the film shows
 
-The opening and return to work use tight indoor grocery and calculation shots. No testimonial or real customer is depicted. A matching South Indian cast and a continuous on-location shoot were unavailable. Different licensed close-ups stand in for the work at the counter. No faces or outdoor market sequence are used. The indoor Telugu shop behind the phone is an illustrative generated set image. The hand and phone are moving stock footage with the original background removed. The display was tracked at all four corners and the mobile recording was mapped onto it in perspective.
+| Time | Story and evidence |
+| --- | --- |
+| 0–23 s | Radha orders groceries, receives a handwritten bill and asks about the discount. |
+| 23–45 s | The recorded [single-bill auditor](https://asliprice.vercel.app/?audit) asks for the overwritten soap rate. Three soaps at ₹25 cost ₹75. Charges total ₹360 before a ₹10 discount. Radha shows Uncle the ₹350 calculation and he corrects the slip in the dramatization. |
+| 45–68 s | The [shop workflow](https://asliprice.vercel.app) selects two supplier bills from a [controlled video](bill-eval/shop/controlled.mp4). Uncle reviews the oil rate and confirms the records. Of ₹960 in purchases dated 28 December, ₹470 was paid and ₹490 remains due. |
+| 68–88 s | Uncle asks in Telugu how much he still owes. The app speaks the ₹490 balance. He resumes serving customers and Radha heads home with her groceries. |
 
-The app sequence comes from Chrome mobile emulation running a local production build with live Sarvam calls. **Record bills** opened the file picker. Automation supplied the [synthetic eight-second clip](bill-eval/shop/controlled.mp4) rather than operating a physical camera. The input insert shows that clip separately from the browser interface. The video was assembled from two typeset bills, two blurred transitions and a repeat. Cuts and timing adjustments keep the figures readable. No customer transaction or measured savings are claimed.
+## Production notes
 
-The recording shows the first bill confirmed as paid, the oil rate checked against the second bill and entered at ₹120, followed by the saved khata and purchase history. The two confirmed bills total ₹960 on their invoice date. ₹490 remains due and 7 kg of rice was purchased. See the [first-run evidence and limits](bill-eval/shop/README.md).
+This 88-second film is an illustrated dramatization. Radha and Uncle are fictional. The scenes use AI-generated character poses, separate foreground layers, moving cameras and animated details. There is no stock footage, live customer filming or lip-synced performance. The English subtitles are burned in, with the closing line on the end card.
 
-Sarvam Bulbul v3 with the Ishita voice generated the English narration and Telugu test question. The question went through Chrome microphone emulation, Saaras and 105B. The response uses the actual in-app calculation, Mayura translation and Bulbul audio. The original Sound instrumental and foley from the previous production were remixed with new narration, paper sounds and taps. English subtitles are burned into both 87-second masters.
+The phone inserts use real mobile Chrome recordings. The consumer audit and shop review come from earlier live test runs. The camera scenes are illustrations. During testing the browser received a [synthetic receipt](public/kirana.png) or the controlled supplier clip through file inputs. The insert labelled **Test video input** shows the test clip itself. Timing is edited for clarity. Separate browser sessions represent the consumer and shop workflows. No account transfer is implied.
 
-## Sources
+Sarvam Bulbul v3 voices Ishita, Ritu and Aditya perform the narration, Radha and Uncle respectively. For the new Telugu recording the browser replayed the two archived supplier responses, saved the checked records in a test profile, and sent the synthesized question through the app’s live speech and intent services. The browser calculated the balance. The soundtrack includes the returned Telugu playback. The instrumental and ambience reuse the original Sound audio, with additional synthesized effects. [Shop verification and limitations](bill-eval/shop/README.md) document the earlier test.
 
-The [Pexels license](https://www.pexels.com/license/) permits edited use. [Attribution is optional](https://help.pexels.com/hc/en-us/articles/360042295174-What-is-the-license-of-the-photos-and-videos-on-Pexels). Only edited masters are distributed.
-
-- [Grocery counter and weighing scale, Pexels asset 12511385](https://www.pexels.com/download/video/12511385/)
-- [Calculator and handwritten figures, asset 9056542](https://www.pexels.com/video/a-person-typing-on-calculator-while-writing-on-a-paper-9056542/)
-- [Tracked hand and phone, asset 12039563](https://www.pexels.com/video/green-screen-on-cellhpone-12039563/)
-
-No YouTube media, customer records or paid video-generation services were used.
+[Previous landscape film](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/3ed27915f5cb417726556c676965fa0945dbcf74/AsliPrice.mp4) · [Previous social film](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/3ed27915f5cb417726556c676965fa0945dbcf74/AsliPrice-social.mp4) · [Previous production notes](https://github.com/RedYellowBit/AsliPrice/blob/3ed27915f5cb417726556c676965fa0945dbcf74/DEMO.md)

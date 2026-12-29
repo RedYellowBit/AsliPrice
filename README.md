@@ -1,6 +1,6 @@
 # AsliPrice · A digital khata for kirana shops
 
-[Open the app](https://asliprice.vercel.app) · [Submission and 87-second demo](SUBMISSION.md) · [Public repository](https://github.com/RedYellowBit/AsliPrice)
+[Open the app](https://asliprice.vercel.app) · [Submission and 88-second demo](SUBMISSION.md) · [Public repository](https://github.com/RedYellowBit/AsliPrice)
 
 Record supplier bills in one short video. Check uncertain entries and approve each purchase before it reaches your khata. Ask how much you bought today, how much you owe, or when you last bought rice.
 

@@ -1,6 +1,6 @@
 # AsliPrice · Your shop. Your language. Your khata.
 
-[Open AsliPrice](https://asliprice.vercel.app) · [87-second film](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4) · [4:5 version](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [GitHub](https://github.com/RedYellowBit/AsliPrice) · [Controlled evaluation](bill-eval/shop/README.md)
+[Open AsliPrice](https://asliprice.vercel.app) · [88-second film](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice.mp4) · [4:5 version](https://raw.githubusercontent.com/RedYellowBit/AsliPrice/main/AsliPrice-social.mp4) · [GitHub](https://github.com/RedYellowBit/AsliPrice) · [Controlled evaluation](bill-eval/shop/README.md)
 
 A rice delivery is paid. The oil supplier will collect later. By closing time, which bill still needs payment?
 
@@ -19,4 +19,4 @@ AsliPrice helps a kirana shopkeeper turn a short video of supplier bills into a 
 
 The [eight integration paths](README.md#live-integration-paths) serve document reading, interpretation, uncertainty review, speech and drafting. The browser decides whether arithmetic balances. No model can approve a record. The [auditor](https://asliprice.vercel.app/?audit) retains the editable Dictate message. [Compare offers](https://asliprice.vercel.app/?offers) remains available under Other tools.
 
-This prototype keeps a single INR purchase register per browser profile. Keep paper originals and export CSV regularly. Partial payments, sales and remaining stock are outside this release. The [film](DEMO.md) uses illustrative close-ups, a controlled video input and actual application responses. The [earlier ten-image comparison](bill-eval/comparison/README.md) and [other results](bill-eval/README.md) are separate from the shop exercise. Physical handwritten Indian bills and an independent ChatGPT comparison remain unverified.
+This prototype keeps a single INR purchase register per browser profile. Keep paper originals and export CSV regularly. Partial payments, sales and remaining stock are outside this release. [Radha’s evening at the kirana store](DEMO.md) is an illustrated dramatization with real application recordings and synthetic bills. The [earlier ten-image comparison](bill-eval/comparison/README.md) and [other results](bill-eval/README.md) are separate from the shop exercise. Physical handwritten Indian bills and an independent ChatGPT comparison remain unverified.
