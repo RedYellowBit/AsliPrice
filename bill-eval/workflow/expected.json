@@ -1,0 +1,362 @@
+[
+  {
+    "supplier": "Padma Stores",
+    "invoice": "K462",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        3,
+        "kg",
+        41,
+        123
+      ],
+      [
+        "Tea",
+        500,
+        "g",
+        0.6,
+        300
+      ]
+    ],
+    "discount": 0,
+    "total": 423,
+    "paid": 423
+  },
+  {
+    "supplier": "Surya Foods",
+    "invoice": "K907",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        3,
+        "pkt",
+        101,
+        303
+      ],
+      [
+        "Salt",
+        4,
+        "pkt",
+        126,
+        504
+      ]
+    ],
+    "discount": 5,
+    "total": 802,
+    "paid": 267
+  },
+  {
+    "supplier": "Lotus Supply",
+    "invoice": "K253",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        1,
+        "kg",
+        61,
+        61
+      ],
+      [
+        "Tea",
+        500,
+        "g",
+        0.6,
+        300
+      ]
+    ],
+    "discount": 5,
+    "total": 356,
+    "paid": 0
+  },
+  {
+    "supplier": "Surya Foods",
+    "invoice": "K571",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        5,
+        "kg",
+        125,
+        625
+      ],
+      [
+        "Tea",
+        500,
+        "g",
+        0.6,
+        300
+      ]
+    ],
+    "discount": 5,
+    "total": 920,
+    "paid": 920
+  },
+  {
+    "supplier": "Lotus Supply",
+    "invoice": "K972",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        6,
+        "pkt",
+        131,
+        786
+      ],
+      [
+        "Tea",
+        500,
+        "g",
+        0.6,
+        300
+      ]
+    ],
+    "discount": 10,
+    "total": 1076,
+    "paid": 358
+  },
+  {
+    "supplier": "Surya Foods",
+    "invoice": "K907",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        3,
+        "pkt",
+        101,
+        303
+      ],
+      [
+        "Salt",
+        4,
+        "pkt",
+        126,
+        504
+      ]
+    ],
+    "discount": 5,
+    "total": 802,
+    "paid": 267
+  },
+  {
+    "supplier": "Padma Stores",
+    "invoice": "K855",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        6,
+        "pkt",
+        50,
+        300
+      ],
+      [
+        "Dal",
+        7,
+        "kg",
+        45,
+        315
+      ]
+    ],
+    "discount": 10,
+    "total": 605,
+    "paid": 0
+  },
+  {
+    "supplier": "Surya Foods",
+    "invoice": "K599",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        2,
+        "kg",
+        109,
+        218
+      ],
+      [
+        "Dal",
+        3,
+        "kg",
+        45,
+        135
+      ]
+    ],
+    "discount": 10,
+    "total": 343,
+    "paid": 343
+  },
+  {
+    "supplier": "Padma Stores",
+    "invoice": "K528",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        4,
+        "pkt",
+        91,
+        364
+      ],
+      [
+        "Salt",
+        6,
+        "pkt",
+        76,
+        456
+      ]
+    ],
+    "discount": 5,
+    "total": 815,
+    "paid": 0
+  },
+  {
+    "supplier": "Surya Foods",
+    "invoice": "K571",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        5,
+        "kg",
+        125,
+        625
+      ],
+      [
+        "Tea",
+        500,
+        "g",
+        0.6,
+        300
+      ]
+    ],
+    "discount": 5,
+    "total": 920,
+    "paid": 920
+  },
+  {
+    "supplier": "Padma Stores",
+    "invoice": "K912",
+    "date": "2026-12-29",
+    "rows": [
+      [
+        "Rice",
+        2,
+        "kg",
+        104,
+        208
+      ],
+      [
+        "Tea",
+        500,
+        "g",
+        0.6,
+        300
+      ]
+    ],
+    "discount": 5,
+    "total": 503,
+    "paid": 0
+  },
+  {
+    "supplier": "Surya Foods",
+    "invoice": "K803",
+    "date": "2026-12-29",
+    "rows": [
+      [
+        "Rice",
+        1,
+        "pkt",
+        114,
+        114
+      ],
+      [
+        "Dal",
+        3,
+        "kg",
+        126,
+        378
+      ]
+    ],
+    "discount": 5,
+    "total": 487,
+    "paid": 162
+  },
+  {
+    "supplier": "Padma Stores",
+    "invoice": "K969",
+    "date": "2026-12-29",
+    "rows": [
+      [
+        "Rice",
+        6,
+        "kg",
+        127,
+        762
+      ],
+      [
+        "Tea",
+        150,
+        "g",
+        0.6,
+        90
+      ]
+    ],
+    "discount": 0,
+    "total": 852,
+    "paid": 852
+  },
+  {
+    "supplier": "Padma Stores",
+    "invoice": "K855",
+    "date": "2026-12-28",
+    "rows": [
+      [
+        "Rice",
+        6,
+        "pkt",
+        50,
+        300
+      ],
+      [
+        "Dal",
+        7,
+        "kg",
+        45,
+        315
+      ]
+    ],
+    "discount": 10,
+    "total": 605,
+    "paid": 0
+  },
+  {
+    "supplier": "Surya Foods",
+    "invoice": "K612",
+    "date": "2026-12-29",
+    "rows": [
+      [
+        "Rice",
+        5,
+        "pkt",
+        58,
+        290
+      ],
+      [
+        "Salt",
+        1,
+        "pkt",
+        108,
+        108
+      ]
+    ],
+    "discount": 10,
+    "total": 388,
+    "paid": 388
+  }
+]
